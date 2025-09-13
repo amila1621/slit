@@ -1,0 +1,111 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import { prisma } from '@/lib/prisma';
+
+const contactSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  email: z.string().email('Invalid email address'),
+  phone: z.string().optional(),
+  company: z.string().optional(),
+  message: z.string().min(10, 'Message must be at least 10 characters'),
+});
+
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    
+    // Validate the request data
+    const validatedData = contactSchema.parse(body);
+    
+    // Store the contact submission in the database
+    const contact = await prisma.contact.create({
+      data: {
+        name: validatedData.name,
+        email: validatedData.email,
+        phone: validatedData.phone || null,
+        company: validatedData.company || null,
+        message: validatedData.message,
+        status: 'NEW',
+        submittedAt: new Date(),
+      },
+    });
+
+    // TODO: Add email notification logic here
+    // This could integrate with services like:
+    // - Nodemailer for SMTP
+    // - SendGrid, Mailgun, or similar services
+    // - Slack webhook for instant notifications
+    
+    console.log('New contact submission:', {
+      id: contact.id,
+      name: contact.name,
+      email: contact.email,
+      company: contact.company,
+    });
+
+    return NextResponse.json(
+      { 
+        success: true, 
+        message: 'Contact form submitted successfully',
+        id: contact.id 
+      },
+      { status: 201 }
+    );
+    
+  } catch (error) {
+    console.error('Contact form submission error:', error);
+    
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        { 
+          error: 'Validation failed', 
+          details: error.errors 
+        },
+        { status: 400 }
+      );
+    }
+    
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
+  }
+}
+
+export async function GET(request: NextRequest) {
+  try {
+    // This endpoint is for admin use - get contact submissions
+    const searchParams = request.nextUrl.searchParams;
+    const status = searchParams.get('status');
+    const limit = parseInt(searchParams.get('limit') || '50');
+    const offset = parseInt(searchParams.get('offset') || '0');
+
+    const where = status ? { status } : {};
+
+    const contacts = await prisma.contact.findMany({
+      where,
+      orderBy: { submittedAt: 'desc' },
+      take: limit,
+      skip: offset,
+    });
+
+    const total = await prisma.contact.count({ where });
+
+    return NextResponse.json({
+      contacts,
+      pagination: {
+        total,
+        limit,
+        offset,
+        hasMore: offset + limit < total,
+      },
+    });
+
+  } catch (error) {
+    console.error('Error fetching contacts:', error);
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
+  }
+}
