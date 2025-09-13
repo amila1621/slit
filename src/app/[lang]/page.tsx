@@ -1,6 +1,11 @@
 import { Metadata } from 'next';
 import { getLanguageFromCode, t } from '@/lib/i18n';
 import { HeroSection } from '@/components/layout/HeroSection';
+import { YourStoryMattersSection } from '@/components/sections/YourStoryMattersSection';
+import { ConnectMethodSection } from '@/components/sections/ConnectMethodSection';
+import { SuccessStoriesPreviewSection } from '@/components/sections/SuccessStoriesPreviewSection';
+import { WhyChooseConnectSection } from '@/components/sections/WhyChooseConnectSection';
+import { ReadyToConnectSection } from '@/components/sections/ReadyToConnectSection';
 
 interface PageProps {
   params: Promise<{
@@ -15,8 +20,8 @@ export async function generateMetadata({
   const language = getLanguageFromCode(lang);
   
   return {
-    title: t('home.hero.title', language),
-    description: t('home.hero.subtitle', language),
+    title: "We build more than websites - we build the bridge between your authentic business story and the customers who need to hear it",
+    description: "The Finnish digital agency where software engineering meets storytelling. Transforming solo entrepreneurs and small businesses into digital leaders.",
   };
 }
 
@@ -26,22 +31,23 @@ export default async function HomePage({ params }: PageProps) {
 
   return (
     <main className="flex min-h-screen flex-col">
-      <HeroSection />
+      {/* Hero Section */}
+      <HeroSection language={language} />
       
-      {/* Temporary content to show the routing is working */}
-      <section className="py-16 px-4">
-        <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-2xl font-bold mb-4">
-            {t('home.hero.title', language)}
-          </h2>
-          <p className="text-lg text-gray-600 mb-8">
-            {t('home.hero.subtitle', language)}
-          </p>
-          <p className="text-base text-gray-500">
-            Language: {language} | Current route: /{lang}
-          </p>
-        </div>
-      </section>
+      {/* Section 2: Your Story Matters */}
+      <YourStoryMattersSection language={language} />
+      
+      {/* Section 3: The Connect Method */}
+      <ConnectMethodSection language={language} />
+      
+      {/* Section 4: Success Stories Preview */}
+      <SuccessStoriesPreviewSection language={language} />
+      
+      {/* Section 5: Why Finnish Businesses Choose Connect */}
+      <WhyChooseConnectSection language={language} />
+      
+      {/* Section 6: Ready to Connect? */}
+      <ReadyToConnectSection language={language} />
     </main>
   );
 }
