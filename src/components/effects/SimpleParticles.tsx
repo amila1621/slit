@@ -101,7 +101,7 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
           const dy = particles[i].y - particles[j].y;
           const distance = Math.sqrt(dx * dx + dy * dy);
           
-          if (distance < 100) {
+          if (distance < 200) {
             connections.push({
               from: particles[i],
               to: particles[j],
@@ -126,8 +126,8 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
         connectionsRef.current = generateConnections();
         animationStartTimeRef.current = currentTime;
       }
-      
-      ctx.strokeStyle = '#3B82F6'; // Blue connection lines
+
+      ctx.strokeStyle = '#2ecc71'; // Yellow connection lines
       ctx.lineWidth = 1;
       
       const timeSinceStart = currentTime - animationStartTimeRef.current;
@@ -145,7 +145,7 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
           const currentEndX = connection.from.x + (dx * animationProgress);
           const currentEndY = connection.from.y + (dy * animationProgress);
           
-          const opacity = (1 - (connection.distance / 100)) * 0.7;
+          const opacity = (1 - (connection.distance / 200)) * 0.7;
           ctx.save();
           ctx.globalAlpha = opacity;
           ctx.beginPath();
