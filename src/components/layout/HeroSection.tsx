@@ -1,15 +1,28 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
+import { SimpleParticles } from '@/components/effects/SimpleParticles';
 
 interface HeroSectionProps {
   language?: any;
 }
 
 export function HeroSection({ language }: HeroSectionProps) {
+  const [showConnections, setShowConnections] = useState(false);
+
+  const handleConnect = () => {
+    setShowConnections(true);
+    // Lines stay visible until page refresh
+  };
+
   return (
-    <section className="bg-gradient-to-br from-slate-50 to-gray-100 py-12 px-4 min-h-[700px] max-h-[700px] flex items-center">
-      <div className="container mx-auto max-w-6xl">
+    <section className="relative bg-gradient-to-br from-slate-50 to-gray-100 py-12 px-4 min-h-[700px] max-h-[700px] flex items-center overflow-hidden">
+      {/* Particles Background */}
+      <SimpleParticles className="opacity-80" showLines={showConnections} />
+      
+      {/* Content */}
+      <div className="relative z-10 container mx-auto max-w-6xl">
         <div className="flex flex-col lg:flex-row items-center gap-8">
           {/* Image on Left */}
           <div className="lg:w-1/2 flex justify-center lg:justify-start">
@@ -44,8 +57,13 @@ export function HeroSection({ language }: HeroSectionProps) {
             
             {/* Connect Button */}
             <div className="mb-6">
-              <button className="bg-blue-800 hover:bg-blue-900 text-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors" style={{backgroundColor: '#1E3A8A'}}>
-                Connect
+              <button 
+                className="bg-blue-800 hover:bg-blue-900 text-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors" 
+                style={{backgroundColor: '#1E3A8A'}}
+                onClick={handleConnect}
+                disabled={showConnections}
+              >
+                {showConnections ? 'Connected' : 'Connect'}
               </button>
             </div>
             
