@@ -3,21 +3,29 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { SimpleParticles } from '@/components/effects/SimpleParticles';
+import { ContactModal } from '@/components/forms/SlidingContactForm';
+import { t } from '@/lib/i18n';
+import type { Language } from '@/types/database';
 
 interface HeroSectionProps {
-  language?: any;
+  language: Language;
 }
 
 export function HeroSection({ language }: HeroSectionProps) {
   const [showConnections, setShowConnections] = useState(false);
+  const [showContactForm, setShowContactForm] = useState(false);
 
   const handleConnect = () => {
     setShowConnections(true);
-    // Lines stay visible until page refresh
+    setShowContactForm(true);
+  };
+
+  const handleCloseContactForm = () => {
+    setShowContactForm(false);
   };
 
   return (
-    <section className="relative bg-gradient-to-br from-slate-50 to-gray-100 min-h-[700px] max-h-[700px] flex items-center overflow-hidden">
+    <section className="relative bg-gradient-to-br from-slate-50 to-gray-100 min-h-[600px] max-h-[700px] flex items-center overflow-hidden">
       
       {/* Content */}
       <div className="relative z-10 w-full h-full">
@@ -42,17 +50,16 @@ export function HeroSection({ language }: HeroSectionProps) {
             <div>
               {/* Title */}
               <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 leading-tight">
-                Every business has a story worth sharing. Every customer has a need worth solving. {' '}
-                <span className="text-3xl md:text-4xl lg:text-5xl text-blue-800">We Connect them.</span>{' '}
-               
+                {t('home.hero.title', language)} {' '}
+                <span className="text-3xl md:text-4xl lg:text-5xl text-blue-800">{t('home.hero.title.highlight', language)}</span>{' '}
               </h1>
               
               {/* Subtitle and Description */}
               <p className="text-lg text-gray-600 mb-2 leading-relaxed">
-                The Finnish digital agency where software engineering meets storytelling
+                {t('home.hero.subtitle', language)}
               </p>
               <p className="text-base text-gray-500 mb-6">
-                Transforming solo entrepreneurs and small businesses into digital leaders
+                {t('home.hero.description', language)}
               </p>
               
               {/* Connect Button */}
@@ -61,15 +68,14 @@ export function HeroSection({ language }: HeroSectionProps) {
                   className="bg-blue-800 hover:bg-blue-900 text-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors" 
                   style={{backgroundColor: '#1E3A8A'}}
                   onClick={handleConnect}
-                  disabled={showConnections}
                 >
-                  {showConnections ? 'Connected' : 'Connect'}
+                  {showConnections ? t('home.hero.cta.connected', language) : t('home.hero.cta', language)}
                 </button>
               </div>
               
               {/* Trust Indicators */}
               <div className="pt-4 border-t border-gray-200">
-                <p className="text-xs text-gray-500 mb-3">Trusted by 50+ Finnish businesses</p>
+                <p className="text-xs text-gray-500 mb-3">{t('home.hero.trust', language)}</p>
                 {/* Placeholder for client logos */}
                 <div className="flex justify-center lg:justify-start space-x-4 opacity-60">
                   <div className="w-16 h-6 bg-gray-200 rounded"></div>
@@ -81,6 +87,13 @@ export function HeroSection({ language }: HeroSectionProps) {
           </div>
         </div>
       </div>
+      
+      {/* Contact Modal */}
+      <ContactModal
+        isOpen={showContactForm}
+        onClose={handleCloseContactForm}
+        language={language}
+      />
     </section>
   );
 }

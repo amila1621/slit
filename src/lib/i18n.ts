@@ -35,11 +35,13 @@ export const translations = {
     'common.previous': 'Edellinen',
     
     // Homepage
-    'home.hero.title': 'Rakennamme enemmän kuin verkkosivuja',
-    'home.hero.subtitle': 'Rakennamme sillan aitoon yritystarinaasi ja asiakkaisiin, jotka tarvitsevat kuulla sen',
-    'home.hero.description': 'Suomalainen digitaalinen toimisto, jossa ohjelmistokehitys kohtaa tarinankerronnan',
-    'home.hero.cta': 'Löydä tarinasi',
-    'home.hero.secondary_cta': 'Katso töitämme',
+    'home.hero.title': 'Jokaisella yrityksellä on tarina, joka ansaitsee tulla kerrotuksi. Jokaisella asiakkaalla on tarve, joka ansaitsee tulla ratkaistuksi.',
+    'home.hero.title.highlight': 'Me yhdistämme heidät.',
+    'home.hero.subtitle': 'Suomalainen digitaalinen toimisto, jossa ohjelmistokehitys kohtaa tarinankerronnan',
+    'home.hero.description': 'Muutamme yksityisyrittäjät ja pienet yritykset digitaalisiksi johtajiksi',
+    'home.hero.cta': 'Yhdistä',
+    'home.hero.cta.connected': 'Yhdistetty',
+    'home.hero.trust': 'Luotettu 50+ suomalaisyrityksen toimesta',
     
     // Forms
     'form.name': 'Nimi',
@@ -130,11 +132,13 @@ export const translations = {
     'common.previous': 'Previous',
     
     // Homepage
-    'home.hero.title': 'We build more than websites',
-    'home.hero.subtitle': 'We build the bridge between your authentic business story and the customers who need to hear it',
-    'home.hero.description': 'The Finnish digital agency where software engineering meets storytelling',
-    'home.hero.cta': 'Discover Your Story',
-    'home.hero.secondary_cta': 'See Our Work',
+    'home.hero.title': 'Every business has a story worth sharing. Every customer has a need worth solving.',
+    'home.hero.title.highlight': 'We Connect them.',
+    'home.hero.subtitle': 'The Finnish digital agency where software engineering meets storytelling',
+    'home.hero.description': 'Transforming solo entrepreneurs and small businesses into digital leaders',
+    'home.hero.cta': 'Connect',
+    'home.hero.cta.connected': 'Connected',
+    'home.hero.trust': 'Trusted by 50+ Finnish businesses',
     
     // Forms
     'form.name': 'Name',
@@ -225,11 +229,13 @@ export const translations = {
     'common.previous': 'Föregående',
     
     // Homepage
-    'home.hero.title': 'Vi bygger mer än webbsidor',
-    'home.hero.subtitle': 'Vi bygger bron mellan din autentiska företagsberättelse och kunderna som behöver höra den',
-    'home.hero.description': 'Den finska digitala byrån där mjukvaruutveckling möter berättande',
-    'home.hero.cta': 'Upptäck din berättelse',
-    'home.hero.secondary_cta': 'Se vårt arbete',
+    'home.hero.title': 'Varje företag har en berättelse värd att dela. Varje kund har ett behov värt att lösa.',
+    'home.hero.title.highlight': 'Vi kopplar ihop dem.',
+    'home.hero.subtitle': 'Den finska digitala byrån där mjukvaruutveckling möter berättande',
+    'home.hero.description': 'Förvandlar ensamföretagare och små företag till digitala ledare',
+    'home.hero.cta': 'Anslut',
+    'home.hero.cta.connected': 'Ansluten',
+    'home.hero.trust': 'Pålitlig för 50+ finska företag',
     
     // Forms
     'form.name': 'Namn',

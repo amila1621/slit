@@ -85,8 +85,9 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
       }
     }
 
-    // Initialize particles
-    for (let i = 0; i < 100; i++) {
+    // Initialize particles - reduce count on mobile for performance
+    const particleCount = window.innerWidth < 768 ? 50 : 100;
+    for (let i = 0; i < particleCount; i++) {
       particles.push(new Particle());
     }
 
@@ -145,7 +146,7 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
           const currentEndX = connection.from.x + (dx * animationProgress);
           const currentEndY = connection.from.y + (dy * animationProgress);
           
-          const opacity = (1 - (connection.distance / 200)) * 0.7;
+          const opacity = (1 - (connection.distance / 300)) * 0.7;
           ctx.save();
           ctx.globalAlpha = opacity;
           ctx.beginPath();
@@ -162,7 +163,9 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
       if (!ctx) return;
 
       // Clear canvas
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
 
       // Update and draw particles
       particles.forEach(particle => {
