@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { useScrollAnimation, useStaggeredScrollAnimation } from '@/hooks/useScrollAnimation';
+import { t } from '@/lib/i18n';
+import type { Language } from '@/types/database';
 
 interface SuccessStoriesPreviewSectionProps {
-  language?: any;
+  language: Language;
 }
 
 
@@ -36,23 +38,22 @@ export function SuccessStoriesPreviewSection({ language }: SuccessStoriesPreview
           <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 transition-all duration-800 ease-out ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
-We are <span 
+{t('success.title', language)} <span 
               style={{color: '#1E3A8A'}} 
               className={`inline-block transition-all duration-800 ease-out delay-300 ${
                 headerVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
               }`}
-            >NEW</span> but we are <span 
+            >{t('success.title.new', language)}</span> {t('success.title.but', language)} <span 
               style={{color: '#F97316'}} 
               className={`inline-block transition-all duration-800 ease-out delay-500 ${
                 headerVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
               }`}
-            >Promising</span>
+            >{t('success.title.promising', language)}</span>
           </h2>
           <p className={`text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed transition-all duration-800 ease-out delay-700 ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
           }`}>
-            As a new agency, we're committed to delivering results that matter. 
-            
+            {t('success.subtitle', language)}
           </p>
         </div>
 
@@ -63,7 +64,7 @@ We are <span
             <div ref={beliefsRef}>
               <h3 className={`text-2xl font-bold text-gray-900 mb-8 text-center md:text-left transition-all duration-800 ease-out ${
                 beliefVisibility[0] ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
-              }`}>What We Believe</h3>
+              }`}>{t('success.beliefs.title', language)}</h3>
               <div className="space-y-6">
                 <div className={`flex items-start space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-all duration-700 ease-out hover:transform hover:scale-105 hover:shadow-md ${
                   beliefVisibility[0] ? 'opacity-100 transform translate-x-0' : 'opacity-0 transform -translate-x-12'
@@ -74,8 +75,8 @@ We are <span
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Unique Stories Matter</h4>
-                    <p className="text-gray-600">Every business has a unique story worth telling</p>
+                    <h4 className="font-semibold text-gray-900 mb-1">{t('success.beliefs.unique.title', language)}</h4>
+                    <p className="text-gray-600">{t('success.beliefs.unique.desc', language)}</p>
                   </div>
                 </div>
                 
@@ -88,8 +89,8 @@ We are <span
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Authenticity Wins</h4>
-                    <p className="text-gray-600">Authentic storytelling beats generic marketing every time</p>
+                    <h4 className="font-semibold text-gray-900 mb-1">{t('success.beliefs.authenticity.title', language)}</h4>
+                    <p className="text-gray-600">{t('success.beliefs.authenticity.desc', language)}</p>
                   </div>
                 </div>
                 
@@ -102,8 +103,8 @@ We are <span
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Quality for All</h4>
-                    <p className="text-gray-600">Small businesses deserve the same quality as big corporations</p>
+                    <h4 className="font-semibold text-gray-900 mb-1">{t('success.beliefs.quality.title', language)}</h4>
+                    <p className="text-gray-600">{t('success.beliefs.quality.desc', language)}</p>
                   </div>
                 </div>
                 
@@ -117,8 +118,8 @@ We are <span
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Story-First Technology</h4>
-                    <p className="text-gray-600">Technology should serve your story, not overshadow it</p>
+                    <h4 className="font-semibold text-gray-900 mb-1">{t('success.beliefs.story_tech.title', language)}</h4>
+                    <p className="text-gray-600">{t('success.beliefs.story_tech.desc', language)}</p>
                   </div>
                 </div>
               </div>
@@ -128,7 +129,7 @@ We are <span
             <div ref={promiseRef} className="flex flex-col">
               <h3 className={`text-2xl font-bold text-gray-900 mb-8 text-center md:text-left transition-all duration-800 ease-out ${
                 promiseVisibility[0] ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
-              }`}>Our Promise to You</h3>
+              }`}>{t('success.promise.title', language)}</h3>
               <div className={`bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-xl shadow-lg border border-blue-100 flex-1 flex flex-col justify-center transition-all duration-800 ease-out ${
                 promiseVisibility[0] ? 'opacity-100 transform scale-100' : 'opacity-0 transform scale-95'
               }`}>
@@ -140,8 +141,8 @@ We are <span
                       </svg>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900 mb-2">Results-Focused</h4>
-                      <p className="text-gray-700">We measure success by your business growth</p>
+                      <h4 className="font-semibold text-gray-900 mb-2">{t('success.promise.results.title', language)}</h4>
+                      <p className="text-gray-700">{t('success.promise.results.desc', language)}</p>
                     </div>
                   </div>
                   
@@ -152,8 +153,8 @@ We are <span
                       </svg>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900 mb-2">True Partnership</h4>
-                      <p className="text-gray-700">Your success is our Story - we're in this together</p>
+                      <h4 className="font-semibold text-gray-900 mb-2">{t('success.promise.partnership.title', language)}</h4>
+                      <p className="text-gray-700">{t('success.promise.partnership.desc', language)}</p>
                     </div>
                   </div>
                   
@@ -164,8 +165,8 @@ We are <span
                       </svg>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900 mb-2">Future-Ready Solutions</h4>
-                      <p className="text-gray-700">Modern technology that grows with your business</p>
+                      <h4 className="font-semibold text-gray-900 mb-2">{t('success.promise.future.title', language)}</h4>
+                      <p className="text-gray-700">{t('success.promise.future.desc', language)}</p>
                     </div>
                   </div>
                   
@@ -176,8 +177,8 @@ We are <span
                       </svg>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900 mb-2">Ongoing Support</h4>
-                      <p className="text-gray-700">We don't disappear after launch - we're here when you need us</p>
+                      <h4 className="font-semibold text-gray-900 mb-2">{t('success.promise.support.title', language)}</h4>
+                      <p className="text-gray-700">{t('success.promise.support.desc', language)}</p>
                     </div>
                   </div>
                 </div>
@@ -191,16 +192,15 @@ We are <span
           quoteVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-12 scale-95'
         }`} style={{backgroundColor: '#F8FAFC'}}>
           <blockquote className="text-xl italic text-gray-700 mb-6">
-            "We're building Connect with one mission: to help Finnish businesses discover and share 
-            the stories that make customers choose them over their competitors."
+            "{t('success.quote', language)}"
           </blockquote>
           <div className="flex items-center justify-center space-x-4">
             <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
               <span className="text-white font-bold text-lg">C</span>
             </div>
             <div className="text-left">
-              <p className="font-semibold text-gray-900">The Connect Team</p>
-              <p className="text-sm text-gray-600">Dedicated to Finnish Business Success</p>
+              <p className="font-semibold text-gray-900">{t('success.quote.author', language)}</p>
+              <p className="text-sm text-gray-600">{t('success.quote.subtitle', language)}</p>
             </div>
           </div>
         </div>
@@ -210,10 +210,10 @@ We are <span
           ctaVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
         }`}>
           <button className="text-white font-semibold py-4 px-8 rounded-lg text-lg transition-colors mr-4" style={{backgroundColor: '#1E3A8A'}} onMouseEnter={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#1E40AF'}} onMouseLeave={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#1E3A8A'}}>
-            Learn About Our Approach
+            {t('success.cta.approach', language)}
           </button>
           <button className="border-2 font-semibold py-4 px-8 rounded-lg text-lg transition-colors" style={{borderColor: '#F97316', color: '#F97316'}} onMouseEnter={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = '#F97316'; target.style.color = 'white'}} onMouseLeave={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'transparent'; target.style.color = '#F97316'}}>
-            Partner With Us
+            {t('success.cta.partner', language)}
           </button>
         </div>
       </div>

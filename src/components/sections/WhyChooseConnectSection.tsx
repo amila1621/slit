@@ -1,66 +1,68 @@
 'use client';
 
 import { useScrollAnimation, useStaggeredScrollAnimation } from '@/hooks/useScrollAnimation';
+import { t } from '@/lib/i18n';
+import type { Language } from '@/types/database';
 
 interface WhyChooseConnectSectionProps {
-  language?: any;
+  language: Language;
 }
 
 interface Advantage {
   id: number;
-  title: string;
-  description: string;
+  titleKey: string;
+  descriptionKey: string;
   icon: React.ReactNode;
-  details: string[];
+  detailKeys: string[];
 }
 
-const advantages: Advantage[] = [
+const getAdvantages = (language: Language): Advantage[] => [
   {
     id: 1,
-    title: "Fresh Perspective",
-    description: "New agency bringing innovative ideas and modern approaches",
+    titleKey: "why.mistake1.title",
+    descriptionKey: "why.mistake1.desc",
     icon: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>,
-    details: [
-      "Latest industry trends and technologies",
-      "Unbiased approach without outdated methods",
-      "Creative solutions tailored to your needs",
-      "Agile mindset for rapid adaptation"
+    detailKeys: [
+      "why.mistake1.detail1",
+      "why.mistake1.detail2",
+      "why.mistake1.detail3",
+      "why.mistake1.detail4"
     ]
   },
   {
     id: 2,
-    title: "Technical Excellence", 
-    description: "Software engineers, SEO specialists, and marketing experts",
+    titleKey: "why.mistake2.title",
+    descriptionKey: "why.mistake2.desc",
     icon: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>,
-    details: [
-      "Full-stack development capabilities",
-      "Advanced SEO and performance optimization",
-      "Modern frameworks and best practices",
-      "Scalable, secure solutions"
+    detailKeys: [
+      "why.mistake2.detail1",
+      "why.mistake2.detail2",
+      "why.mistake2.detail3",
+      "why.mistake2.detail4"
     ]
   },
   {
     id: 3,
-    title: "Integrated Approach",
-    description: "Complete digital transformation, not just websites",
+    titleKey: "why.mistake3.title",
+    descriptionKey: "why.mistake3.desc",
     icon: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>,
-    details: [
-      "Brand strategy and storytelling",
-      "Website development and design",
-      "Content marketing and SEO", 
-      "Analytics and conversion optimization"
+    detailKeys: [
+      "why.mistake3.detail1",
+      "why.mistake3.detail2",
+      "why.mistake3.detail3", 
+      "why.mistake3.detail4"
     ]
   },
   {
     id: 4,
-    title: "Proven Foundation",
-    description: "Built by experienced professionals with track records",
+    titleKey: "why.mistake4.title",
+    descriptionKey: "why.mistake4.desc",
     icon: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>,
-    details: [
-      "Team with years of industry experience",
-      "Proven methodologies and frameworks",
-      "Strong technical and creative backgrounds",
-      "Commitment to measurable results"
+    detailKeys: [
+      "why.mistake4.detail1",
+      "why.mistake4.detail2",
+      "why.mistake4.detail3",
+      "why.mistake4.detail4"
     ]
   }
 ];
@@ -76,6 +78,8 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
     threshold: 0.3, 
     delay: 600 
   });
+  
+  const advantages = getAdvantages(language);
 
   return (
     <section className="py-20 px-4" style={{backgroundColor: '#F8FAFC'}}>
@@ -84,14 +88,13 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
           <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 transition-all duration-800 ease-out ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
-            Why You Should Choose{' '}
-            <span style={{color: '#1E3A8A'}}>Connect</span>
+            {t('why.title', language)}{' '}
+            <span style={{color: '#1E3A8A'}}>{t('why.title.highlight', language)}</span>
           </h2>
           <p className={`text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed transition-all duration-800 ease-out delay-300 ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
           }`}>
-            We're a new agency with experienced professionals, fresh ideas, and a proven foundation. 
-            Here's why you should trust us with your digital transformation.
+            {t('why.subtitle', language)}
           </p>
         </div>
 
@@ -107,18 +110,18 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
               <div className="text-center mb-6">
                 <div className="mb-4 flex justify-center text-gray-700">{advantage.icon}</div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-3">
-                  {advantage.title}
+                  {t(advantage.titleKey, language)}
                 </h3>
                 <p className="text-lg text-gray-700">
-                  {advantage.description}
+                  {t(advantage.descriptionKey, language)}
                 </p>
               </div>
               
               <ul className="space-y-3">
-                {advantage.details.map((detail, index) => (
+                {advantage.detailKeys.map((detailKey, index) => (
                   <li key={index} className="flex items-start space-x-3">
                     <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{backgroundColor: '#1E3A8A'}}></div>
-                    <span className="text-gray-600">{detail}</span>
+                    <span className="text-gray-600">{t(detailKey, language)}</span>
                   </li>
                 ))}
               </ul>

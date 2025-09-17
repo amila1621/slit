@@ -1,9 +1,11 @@
 'use client';
 
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { t } from '@/lib/i18n';
+import type { Language } from '@/types/database';
 
 interface ReadyToConnectSectionProps {
-  language?: any;
+  language: Language;
 }
 
 export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) {
@@ -18,13 +20,12 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
           <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold mb-6 transition-all duration-800 ease-out ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
-            Ready to Bridge the Gap Between Your Story and Your Customers?
+            {t('ready.title', language)}
           </h2>
           <p className={`text-xl mb-12 opacity-90 leading-relaxed transition-all duration-800 ease-out delay-300 ${
             headerVisible ? 'opacity-90 transform translate-y-0' : 'opacity-0 transform translate-y-8'
           }`}>
-            Start with a free 30-minute consultation where we'll assess your business story, 
-            review market opportunities, and provide personalized recommendations.
+            {t('ready.subtitle', language)}
           </p>
           
           
@@ -33,10 +34,10 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
             ctaVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
           }`}>
             <button className="bg-white font-semibold py-4 px-8 rounded-lg text-lg transition-colors" style={{color: '#1E3A8A'}} onMouseEnter={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#F8FAFC'}} onMouseLeave={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = 'white'}}>
-              Book Your Free Consultation
+              {t('ready.cta.primary', language)}
             </button>
             <button className="border-2 border-white text-white font-semibold py-4 px-8 rounded-lg text-lg transition-colors" onMouseEnter={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'white'; target.style.color = '#1E3A8A'}} onMouseLeave={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'transparent'; target.style.color = 'white'}}>
-              Download Our Story Discovery Guide
+              {t('ready.cta.secondary', language)}
             </button>
           </div>
           
@@ -51,19 +52,19 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636" />
                 </svg>
-                <span>No sales pitch</span>
+                <span>{t('ready.trust.no_pitch', language)}</span>
               </div>
               <div className="flex items-center justify-center space-x-2">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
-                <span>Just valuable insights</span>
+                <span>{t('ready.trust.insights', language)}</span>
               </div>
               <div className="flex items-center justify-center space-x-2">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                 </svg>
-                <span>Actionable recommendations</span>
+                <span>{t('ready.trust.actionable', language)}</span>
               </div>
             </div>
           </div>
