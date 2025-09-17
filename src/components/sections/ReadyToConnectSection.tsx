@@ -1,25 +1,37 @@
 'use client';
 
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+
 interface ReadyToConnectSectionProps {
   language?: any;
 }
 
 export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) {
+  const { elementRef: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.2 });
+  const { elementRef: ctaRef, isVisible: ctaVisible } = useScrollAnimation({ threshold: 0.3, delay: 300 });
+  const { elementRef: trustRef, isVisible: trustVisible } = useScrollAnimation({ threshold: 0.5, delay: 500 });
+
   return (
     <section className="py-20 px-4" style={{background: 'linear-gradient(to bottom right, #1E3A8A, #1E40AF)'}}>
-      <div className="container mx-auto max-w-4xl text-center">
+      <div ref={headerRef} className="container mx-auto max-w-4xl text-center">
         <div className="text-white">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+          <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold mb-6 transition-all duration-800 ease-out ${
+            headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
+          }`}>
             Ready to Bridge the Gap Between Your Story and Your Customers?
           </h2>
-          <p className="text-xl mb-12 opacity-90 leading-relaxed">
+          <p className={`text-xl mb-12 opacity-90 leading-relaxed transition-all duration-800 ease-out delay-300 ${
+            headerVisible ? 'opacity-90 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`}>
             Start with a free 30-minute consultation where we'll assess your business story, 
             review market opportunities, and provide personalized recommendations.
           </p>
           
           
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <div ref={ctaRef} className={`flex flex-col sm:flex-row gap-4 justify-center mb-8 transition-all duration-800 ease-out ${
+            ctaVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
+          }`}>
             <button className="bg-white font-semibold py-4 px-8 rounded-lg text-lg transition-colors" style={{color: '#1E3A8A'}} onMouseEnter={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#F8FAFC'}} onMouseLeave={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = 'white'}}>
               Book Your Free Consultation
             </button>
@@ -29,8 +41,12 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
           </div>
           
           {/* Trust & No Pressure */}
-          <div className="pt-8" style={{borderTop: '1px solid rgba(255, 255, 255, 0.2)'}}>
-            <div className="grid md:grid-cols-3 gap-6 text-sm opacity-90">
+          <div ref={trustRef} className={`pt-8 transition-all duration-800 ease-out ${
+            trustVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`} style={{borderTop: '1px solid rgba(255, 255, 255, 0.2)'}}>
+            <div className={`grid md:grid-cols-3 gap-6 text-sm transition-all duration-800 ease-out delay-200 ${
+              trustVisible ? 'opacity-90' : 'opacity-0'
+            }`}>
               <div className="flex items-center justify-center space-x-2">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636" />

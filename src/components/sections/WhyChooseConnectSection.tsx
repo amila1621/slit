@@ -1,5 +1,7 @@
 'use client';
 
+import { useScrollAnimation, useStaggeredScrollAnimation } from '@/hooks/useScrollAnimation';
+
 interface WhyChooseConnectSectionProps {
   language?: any;
 }
@@ -64,26 +66,43 @@ const advantages: Advantage[] = [
 ];
 
 export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionProps) {
+  const { elementRef: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.2 });
+  const { containerRef: advantagesRef, visibleItems: advantageVisibility } = useStaggeredScrollAnimation(4, { 
+    threshold: 0.1, 
+    staggerDelay: 200, 
+    delay: 300 
+  });
+  const { elementRef: testimonialsRef, isVisible: testimonialsVisible } = useScrollAnimation({ 
+    threshold: 0.3, 
+    delay: 600 
+  });
+
   return (
     <section className="py-20 px-4" style={{backgroundColor: '#F8FAFC'}}>
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+        <div ref={headerRef} className="text-center mb-16">
+          <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 transition-all duration-800 ease-out ${
+            headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
+          }`}>
             Why You Should Choose{' '}
             <span style={{color: '#1E3A8A'}}>Connect</span>
           </h2>
-          <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+          <p className={`text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed transition-all duration-800 ease-out delay-300 ${
+            headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`}>
             We're a new agency with experienced professionals, fresh ideas, and a proven foundation. 
             Here's why you should trust us with your digital transformation.
           </p>
         </div>
 
         {/* Advantages Grid */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
-          {advantages.map((advantage) => (
+        <div ref={advantagesRef} className="grid md:grid-cols-2 gap-8 mb-16">
+          {advantages.map((advantage, index) => (
             <div 
               key={advantage.id}
-              className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow duration-300"
+              className={`bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-all duration-700 ease-out ${
+                advantageVisibility[index] ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-12 scale-95'
+              }`}
             >
               <div className="text-center mb-6">
                 <div className="mb-4 flex justify-center text-gray-700">{advantage.icon}</div>
@@ -109,7 +128,9 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
 
 
         {/* Testimonial Grid */}
-        <div className="mt-16 grid md:grid-cols-2 gap-8">
+        <div ref={testimonialsRef} className={`mt-16 grid md:grid-cols-2 gap-8 transition-all duration-800 ease-out ${
+          testimonialsVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
+        }`}>
           <div className="bg-white rounded-lg p-6 shadow-lg">
             <blockquote className="text-gray-700 mb-4 italic">
               "Connect understood our Finnish values from day one. They didn't try to change 

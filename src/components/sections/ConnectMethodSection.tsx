@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 
 import { Language } from '@/types/database';
 import { t } from '@/lib/i18n';
+import { useScrollAnimation, useStaggeredScrollAnimation } from '@/hooks/useScrollAnimation';
 
 interface ConnectMethodSectionProps {
   language: Language;
@@ -35,8 +36,8 @@ const getPhases = (language: Language): Phase[] => [
     description: t('method.concept.description', language),
     details: t('method.concept.details', language),
     icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>,
-    color: "bg-green-600",
-    colorStyle: "#059669"
+    color: "bg-orange-500",
+    colorStyle: "#F97316"
   },
   {
     id: 3,
@@ -44,8 +45,8 @@ const getPhases = (language: Language): Phase[] => [
     description: t('method.create.description', language), 
     details: t('method.create.details', language),
     icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4" /></svg>,
-    color: "bg-orange-500",
-    colorStyle: "#F97316"
+    color: "bg-blue-800",
+    colorStyle: "#1E3A8A"
   },
   {
     id: 4,
@@ -53,23 +54,30 @@ const getPhases = (language: Language): Phase[] => [
     description: t('method.connect.description', language),
     details: t('method.connect.details', language),
     icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>,
-    color: "bg-purple-600",
-    colorStyle: "#9333EA"
+    color: "bg-orange-500",
+    colorStyle: "#F97316"
   }
 ];
 
 export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
   const [activePhase, setActivePhase] = useState<number>(1);
-  const [isLoaded, setIsLoaded] = useState(false);
   const [hoveredPhase, setHoveredPhase] = useState<number | null>(null);
   const phases = getPhases(language);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoaded(true);
-    }, 200);
-    return () => clearTimeout(timer);
-  }, []);
+  
+  const { elementRef: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.2 });
+  const { containerRef: phasesRef, visibleItems: phaseVisibility } = useStaggeredScrollAnimation(4, { 
+    threshold: 0.1, 
+    staggerDelay: 200, 
+    delay: 300 
+  });
+  const { elementRef: detailsRef, isVisible: detailsVisible } = useScrollAnimation({ 
+    threshold: 0.3, 
+    delay: 800 
+  });
+  const { elementRef: ctaRef, isVisible: ctaVisible } = useScrollAnimation({ 
+    threshold: 0.5, 
+    delay: 1000 
+  });
 
   return (
     <>
@@ -127,43 +135,40 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
       `}</style>
       <section className="py-20 px-4 bg-gray-50">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
+        <div ref={headerRef} className="text-center mb-16">
           <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 transition-all duration-800 ease-out ${
-            isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+            headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
             The <span 
               style={{color: '#1E3A8A'}} 
-              className={`inline-block transition-all duration-800 ease-out delay-200 ${
-                isLoaded ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
+              className={`inline-block transition-all duration-800 ease-out delay-300 ${
+                headerVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
               }`}
             >
               {t('method.title', language)}
             </span>
           </h2>
-          <p className={`text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed transition-all duration-800 ease-out delay-400 ${
-            isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          <p className={`text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed transition-all duration-800 ease-out delay-600 ${
+            headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
           }`}>
             {t('method.subtitle', language)}
           </p>
         </div>
 
         {/* Phase Timeline */}
-        <div className="mb-12">
+        <div ref={phasesRef} className="mb-12">
           <div className="flex flex-col md:flex-row justify-between items-center md:items-start space-y-8 md:space-y-0 md:space-x-4">
             {phases.map((phase, index) => (
               <div key={phase.id} className="relative flex-1">
                 {/* Phase Card */}
                 <div 
-                  className={`cursor-pointer transition-all duration-500 ease-out ${
-                    isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
+                  className={`cursor-pointer transition-all duration-700 ease-out ${
+                    phaseVisibility[index] ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-16 scale-95'
                   } ${
                     activePhase === phase.id 
                       ? 'transform scale-105 -translate-y-2' 
                       : 'hover:transform hover:scale-102 hover:-translate-y-1'
                   }`}
-                  style={{
-                    transitionDelay: isLoaded ? `${600 + index * 150}ms` : '0ms'
-                  }}
                   onClick={() => setActivePhase(phase.id)}
                   onMouseEnter={() => setHoveredPhase(phase.id)}
                   onMouseLeave={() => setHoveredPhase(null)}
@@ -207,9 +212,9 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
         </div>
 
         {/* Active Phase Details */}
-        <div className={`bg-white rounded-lg shadow-lg p-8 transition-all duration-700 ease-out ${
-          isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
-        }`} style={{transitionDelay: '1400ms'}}>
+        <div ref={detailsRef} className={`bg-white rounded-lg shadow-lg p-8 transition-all duration-800 ease-out ${
+          detailsVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-12 scale-95'
+        }`}>
           {phases.map((phase) => (
             activePhase === phase.id && (
               <div 
@@ -253,9 +258,9 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
         </div>
 
         {/* CTA */}
-        <div className={`text-center mt-12 transition-all duration-700 ease-out ${
-          isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
-        }`} style={{transitionDelay: '1600ms'}}>
+        <div ref={ctaRef} className={`text-center mt-12 transition-all duration-800 ease-out ${
+          ctaVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
+        }`}>
           <button 
             className="text-white font-semibold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:-translate-y-1 active:scale-95" 
             style={{backgroundColor: '#1E3A8A'}} 
