@@ -15,14 +15,14 @@ interface Advantage {
 const advantages: Advantage[] = [
   {
     id: 1,
-    title: "Local Understanding",
-    description: "Deep knowledge of Finnish business culture and values",
-    icon: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>,
+    title: "Fresh Perspective",
+    description: "New agency bringing innovative ideas and modern approaches",
+    icon: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>,
     details: [
-      "Native understanding of Finnish communication style",
-      "Experience with local market dynamics",
-      "Knowledge of Finnish business regulations",
-      "Cultural sensitivity in messaging"
+      "Latest industry trends and technologies",
+      "Unbiased approach without outdated methods",
+      "Creative solutions tailored to your needs",
+      "Agile mindset for rapid adaptation"
     ]
   },
   {
@@ -51,14 +51,14 @@ const advantages: Advantage[] = [
   },
   {
     id: 4,
-    title: "Long-term Partnership",
-    description: "Ongoing support for sustainable growth",
-    icon: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" /></svg>,
+    title: "Proven Foundation",
+    description: "Built by experienced professionals with track records",
+    icon: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>,
     details: [
-      "Monthly performance reviews",
-      "Continuous optimization",
-      "Strategic growth planning",
-      "Dedicated account management"
+      "Team with years of industry experience",
+      "Proven methodologies and frameworks",
+      "Strong technical and creative backgrounds",
+      "Commitment to measurable results"
     ]
   }
 ];
@@ -69,12 +69,12 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-            Why Finnish Businesses Choose{' '}
+            Why You Should Choose{' '}
             <span style={{color: '#1E3A8A'}}>Connect</span>
           </h2>
           <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
-            We're not just another digital agency. We're your local partners who understand 
-            what it takes to succeed in the Finnish market.
+            We're a new agency with experienced professionals, fresh ideas, and a proven foundation. 
+            Here's why you should trust us with your digital transformation.
           </p>
         </div>
 
@@ -107,27 +107,6 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
           ))}
         </div>
 
-        {/* Stats/Proof Section */}
-        <div className="bg-white rounded-lg shadow-lg p-8">
-          <div className="grid md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-3xl font-bold mb-2" style={{color: '#1E3A8A'}}>50+</div>
-              <p className="text-gray-700">Finnish Businesses Served</p>
-            </div>
-            <div>
-              <div className="text-3xl font-bold mb-2" style={{color: '#059669'}}>200%</div>
-              <p className="text-gray-700">Average Growth in Leads</p>
-            </div>
-            <div>
-              <div className="text-3xl font-bold mb-2" style={{color: '#0891B2'}}>95%</div>
-              <p className="text-gray-700">Client Satisfaction Rate</p>
-            </div>
-            <div>
-              <div className="text-3xl font-bold mb-2" style={{color: '#D97706'}}>3x</div>
-              <p className="text-gray-700">Faster Time to Market</p>
-            </div>
-          </div>
-        </div>
 
         {/* Testimonial Grid */}
         <div className="mt-16 grid md:grid-cols-2 gap-8">

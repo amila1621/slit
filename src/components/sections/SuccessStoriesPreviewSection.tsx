@@ -1,147 +1,188 @@
 'use client';
 
+import { useState, useEffect } from 'react';
+
 interface SuccessStoriesPreviewSectionProps {
   language?: any;
 }
 
-interface CaseStudy {
-  id: number;
-  industry: string;
-  challenge: string;
-  solution: string;
-  result: string;
-  image: React.ReactNode;
-  metrics: {
-    primary: string;
-    secondary: string;
-  };
-}
-
-const caseStudies: CaseStudy[] = [
-  {
-    id: 1,
-    industry: "Local Restaurant",
-    challenge: "Invisible online despite 20 years of excellence",
-    solution: "Authentic storytelling highlighting family heritage and local ingredients",
-    result: "150% increase in online reservations",
-    image: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>,
-    metrics: {
-      primary: "150% increase in reservations",
-      secondary: "200% social media growth"
-    }
-  },
-  {
-    id: 2,
-    industry: "Consulting Firm", 
-    challenge: "Generic website that didn't reflect expertise",
-    solution: "Thought leadership positioning and content strategy",
-    result: "300% increase in qualified leads",
-    image: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2V6" /></svg>,
-    metrics: {
-      primary: "300% increase in qualified leads",
-      secondary: "50% higher conversion rate"
-    }
-  },
-  {
-    id: 3,
-    industry: "E-commerce Artisan",
-    challenge: "Beautiful products but poor online sales",
-    solution: "Brand storytelling and optimized e-commerce platform", 
-    result: "400% increase in online revenue",
-    image: <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM7 21h16M5 5l6 6m-6 0l6-6" /></svg>,
-    metrics: {
-      primary: "400% increase in online revenue",
-      secondary: "International expansion achieved"
-    }
-  }
-];
 
 export function SuccessStoriesPreviewSection({ language }: SuccessStoriesPreviewSectionProps) {
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <section className="py-20 px-4 bg-white">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-            Real Finnish Businesses, <span style={{color: '#1E3A8A'}}>Real Results</span>
+          <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 transition-all duration-800 ease-out ${
+            isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`}>
+We are <span 
+              style={{color: '#1E3A8A'}} 
+              className={`inline-block transition-all duration-800 ease-out delay-200 ${
+                isLoaded ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
+              }`}
+            >NEW</span> but we are <span 
+              style={{color: '#F97316'}} 
+              className={`inline-block transition-all duration-800 ease-out delay-300 ${
+                isLoaded ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
+              }`}
+            >Promising</span>
           </h2>
-          <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
-            See how we've helped businesses like yours bridge the gap between 
-            their authentic story and their ideal customers
+          <p className={`text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed transition-all duration-800 ease-out delay-400 ${
+            isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`}>
+            As a new agency, we're committed to delivering results that matter. 
+            
           </p>
         </div>
 
-        {/* Case Studies Grid */}
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
-          {caseStudies.map((study) => (
-            <div 
-              key={study.id}
-              className="bg-white border border-gray-200 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"
-            >
-              {/* Industry Header */}
-              <div className="p-6" style={{background: 'linear-gradient(to right, #F8FAFC, #E2E8F0)'}}>
-                <div className="text-center">
-                  <div className="mb-3 flex justify-center text-gray-700">{study.image}</div>
-                  <h3 className="text-lg font-semibold text-gray-900">
-                    {study.industry}
-                  </h3>
-                </div>
-              </div>
-              
-              {/* Content */}
-              <div className="p-6">
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="font-semibold mb-2" style={{color: '#DC2626'}}>Challenge:</h4>
-                    <p className="text-sm text-gray-600">
-                      {study.challenge}
-                    </p>
+        {/* Our Values & Promises */}
+        <div className="max-w-6xl mx-auto mb-12">
+          <div className="grid md:grid-cols-2 gap-16 items-stretch">
+            {/* Left: Our Values */}
+            <div>
+              <h3 className={`text-2xl font-bold text-gray-900 mb-8 text-center md:text-left transition-all duration-800 ease-out delay-600 ${
+                isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+              }`}>What We Believe</h3>
+              <div className="space-y-6">
+                <div className={`flex items-start space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-all duration-500 ease-out hover:transform hover:scale-105 hover:shadow-md ${
+                  isLoaded ? 'opacity-100 transform translate-x-0' : 'opacity-0 transform -translate-x-8'
+                }`} style={{transitionDelay: '800ms'}}>
+                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
                   </div>
-                  
                   <div>
-                    <h4 className="font-semibold mb-2" style={{color: '#1E3A8A'}}>Solution:</h4>
-                    <p className="text-sm text-gray-600">
-                      {study.solution}
-                    </p>
-                  </div>
-                  
-                  <div className="pt-4 border-t border-gray-200">
-                    <h4 className="font-semibold mb-3" style={{color: '#059669'}}>Results:</h4>
-                    <div className="space-y-2">
-                      <div className="p-3 rounded-lg" style={{backgroundColor: '#ECFDF5'}}>
-                        <p className="text-sm font-semibold" style={{color: '#059669'}}>
-                          {study.metrics.primary}
-                        </p>
-                      </div>
-                      <div className="p-3 rounded-lg" style={{backgroundColor: '#F8FAFC'}}>
-                        <p className="text-sm font-semibold" style={{color: '#1E3A8A'}}>
-                          {study.metrics.secondary}
-                        </p>
-                      </div>
-                    </div>
+                    <h4 className="font-semibold text-gray-900 mb-1">Unique Stories Matter</h4>
+                    <p className="text-gray-600">Every business has a unique story worth telling</p>
                   </div>
                 </div>
                 
-                <div className="mt-6">
-                  <button className="w-full font-semibold text-sm border py-2 px-4 rounded transition-colors" style={{color: '#0891B2', borderColor: '#0891B2'}} onMouseEnter={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = '#F0F9FF'; target.style.color = '#0891B2'}} onMouseLeave={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'transparent'; target.style.color = '#0891B2'}}>
-                    Read Full Story →
-                  </button>
+                <div className={`flex items-start space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-all duration-500 ease-out hover:transform hover:scale-105 hover:shadow-md ${
+                  isLoaded ? 'opacity-100 transform translate-x-0' : 'opacity-0 transform -translate-x-8'
+                }`} style={{transitionDelay: '1000ms'}}>
+                  <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-1">Authenticity Wins</h4>
+                    <p className="text-gray-600">Authentic storytelling beats generic marketing every time</p>
+                  </div>
+                </div>
+                
+                <div className={`flex items-start space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-all duration-500 ease-out hover:transform hover:scale-105 hover:shadow-md ${
+                  isLoaded ? 'opacity-100 transform translate-x-0' : 'opacity-0 transform -translate-x-8'
+                }`} style={{transitionDelay: '1200ms'}}>
+                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-1">Quality for All</h4>
+                    <p className="text-gray-600">Small businesses deserve the same quality as big corporations</p>
+                  </div>
+                </div>
+                
+                <div className={`flex items-start space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-all duration-500 ease-out hover:transform hover:scale-105 hover:shadow-md ${
+                  isLoaded ? 'opacity-100 transform translate-x-0' : 'opacity-0 transform -translate-x-8'
+                }`} style={{transitionDelay: '1400ms'}}>
+                  <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-1">Story-First Technology</h4>
+                    <p className="text-gray-600">Technology should serve your story, not overshadow it</p>
+                  </div>
                 </div>
               </div>
             </div>
-          ))}
+
+            {/* Right: Our Promise */}
+            <div className="flex flex-col">
+              <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center md:text-left">Our Promise to You</h3>
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-xl shadow-lg border border-blue-100 flex-1 flex flex-col justify-center">
+                <div className="space-y-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-2">Results-Focused</h4>
+                      <p className="text-gray-700">We measure success by your business growth</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-gradient-to-br from-green-600 to-green-700 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-2">True Partnership</h4>
+                      <p className="text-gray-700">Your success is our Story - we're in this together</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-purple-700 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-2">Future-Ready Solutions</h4>
+                      <p className="text-gray-700">Modern technology that grows with your business</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-2">Ongoing Support</h4>
+                      <p className="text-gray-700">We don't disappear after launch - we're here when you need us</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Social Proof Quote */}
+        {/* Our Commitment */}
         <div className="rounded-lg p-8 text-center" style={{backgroundColor: '#F8FAFC'}}>
           <blockquote className="text-xl italic text-gray-700 mb-6">
-            "Connect didn't just build us a website - they helped us discover and share 
-            the story that made customers choose us over our competitors."
+            "We're building Connect with one mission: to help Finnish businesses discover and share 
+            the stories that make customers choose them over their competitors."
           </blockquote>
           <div className="flex items-center justify-center space-x-4">
-            <div className="w-12 h-12 bg-gray-300 rounded-full"></div>
+            <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+              <span className="text-white font-bold text-lg">C</span>
+            </div>
             <div className="text-left">
-              <p className="font-semibold text-gray-900">Maria Virtanen</p>
-              <p className="text-sm text-gray-600">CEO, Helsinki Artisan Foods</p>
+              <p className="font-semibold text-gray-900">The Connect Team</p>
+              <p className="text-sm text-gray-600">Dedicated to Finnish Business Success</p>
             </div>
           </div>
         </div>
@@ -149,10 +190,10 @@ export function SuccessStoriesPreviewSection({ language }: SuccessStoriesPreview
         {/* CTA */}
         <div className="text-center mt-12">
           <button className="text-white font-semibold py-4 px-8 rounded-lg text-lg transition-colors mr-4" style={{backgroundColor: '#1E3A8A'}} onMouseEnter={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#1E40AF'}} onMouseLeave={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#1E3A8A'}}>
-            See All Success Stories
+            Learn About Our Approach
           </button>
           <button className="border-2 font-semibold py-4 px-8 rounded-lg text-lg transition-colors" style={{borderColor: '#F97316', color: '#F97316'}} onMouseEnter={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = '#F97316'; target.style.color = 'white'}} onMouseLeave={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'transparent'; target.style.color = '#F97316'}}>
-            Start Your Story
+            Partner With Us
           </button>
         </div>
       </div>
