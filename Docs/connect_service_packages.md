@@ -9,15 +9,15 @@
 
 **What's Included:**
 - 5-8 page responsive website (Home, About, Services, Contact, etc.)
-- Mobile-first design with Finnish aesthetics
+- Mobile-first design
 - Basic SEO setup and optimization
 - Contact form integration
 - Google Analytics setup
-- 1 month post-launch support
+- 3 month post-launch support
 - Content management training
 
 **Technical Specs:**
-- Next.js or WordPress development
+- Next.js 
 - Custom design (no templates)
 - SSL certificate and security setup
 - Basic performance optimization
@@ -37,7 +37,7 @@
 - Blog/news system integration
 - Newsletter signup integration
 - Social media integration
-- Multi-language support (Finnish/English)
+- Multi-language support (Automation Ai translation )
 - 3 months post-launch support
 - Advanced analytics setup
 
@@ -62,7 +62,7 @@
 - Custom integrations (CRM, ERP, etc.)
 - Advanced analytics and reporting
 - A/B testing setup
-- 6 months premium support
+- 4 months premium support
 - Staff training and documentation
 - Custom admin dashboard
 
@@ -83,7 +83,7 @@
 **Perfect for:** New businesses, rebranding needs
 
 **What's Included:**
-- Business story discovery workshop (1 day)
+- Business story discovery 
 - Competitor analysis and market research
 - Brand messaging framework
 - Value proposition development
@@ -92,7 +92,7 @@
 - Logo concept and feedback session
 
 **Deliverables:**
-- Brand Strategy Document (20-30 pages)
+- Brand Strategy Document 
 - Messaging Framework
 - Basic Brand Guidelines
 - Competitor Analysis Report
@@ -106,7 +106,7 @@
 **Perfect for:** Established businesses, market expansion
 
 **Everything in Foundation PLUS:**
-- Extended story discovery (2 days)
+- Extended story discovery 
 - Customer journey mapping
 - Brand voice and tone guidelines
 - Content strategy framework
@@ -116,7 +116,7 @@
 - Brand implementation plan
 
 **Deliverables:**
-- Comprehensive Brand Strategy (40-60 pages)
+- Comprehensive Brand Strategy 
 - Content Strategy Document
 - Marketing Message Templates
 - Brand Implementation Timeline
@@ -140,7 +140,7 @@
 - Ongoing brand consulting (3 months)
 
 **Deliverables:**
-- Master Brand Strategy (80+ pages)
+- Master Brand Strategy 
 - Brand Architecture Framework
 - Employee Brand Guidelines
 - Crisis Communication Plan
@@ -158,7 +158,7 @@
 
 **What's Included:**
 - Google My Business optimization
-- Local directory submissions (20+ directories)
+- Local directory submissions 
 - On-page SEO audit and fixes
 - Local keyword research and optimization
 - Review management setup

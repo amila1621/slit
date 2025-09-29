@@ -1,0 +1,121 @@
+'use client';
+
+import Link from 'next/link';
+import { ServicePackage } from '@/data/servicePackages';
+import { Language } from '@/types/database';
+
+interface ServicePackageCardProps {
+  package: ServicePackage;
+  language: Language;
+  categorySlug: string;
+}
+
+export function ServicePackageCard({ package: pkg, language, categorySlug }: ServicePackageCardProps) {
+  const formatFeatures = (features: string[]) => {
+    return features.slice(0, 4);
+  };
+
+  const getPriorityBadge = (priority: number) => {
+    switch (priority) {
+      case 1:
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+            Starter
+          </span>
+        );
+      case 2:
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+            Popular
+          </span>
+        );
+      case 3:
+        return (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+            Premium
+          </span>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group">
+      {/* Header */}
+      <div className="p-6 pb-4">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+            {pkg.name}
+          </h3>
+          {getPriorityBadge(pkg.priority)}
+        </div>
+        
+        <div className="space-y-2 mb-4">
+          <div className="flex items-center text-sm text-gray-600">
+            <span className="font-medium text-blue-600">Investment:</span>
+            <span className="ml-2">{pkg.investment}</span>
+          </div>
+          <div className="flex items-center text-sm text-gray-600">
+            <span className="font-medium text-blue-600">Timeline:</span>
+            <span className="ml-2">{pkg.timeline}</span>
+          </div>
+          <div className="flex items-center text-sm text-gray-600">
+            <span className="font-medium text-blue-600">Perfect for:</span>
+            <span className="ml-2">{pkg.perfectFor}</span>
+          </div>
+        </div>
+
+        <p className="text-gray-700 text-sm leading-relaxed mb-4">
+          {pkg.description}
+        </p>
+      </div>
+
+      {/* Features */}
+      <div className="px-6 pb-6">
+        <h4 className="font-semibold text-gray-900 mb-3 text-sm">Key Features:</h4>
+        <ul className="space-y-2">
+          {formatFeatures(pkg.features).map((feature, index) => (
+            <li key={index} className="flex items-start text-sm text-gray-600">
+              <svg className="w-4 h-4 text-green-500 mt-0.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+              </svg>
+              {feature}
+            </li>
+          ))}
+          {pkg.features.length > 4 && (
+            <li className="text-sm text-blue-600 font-medium">
+              + {pkg.features.length - 4} more features
+            </li>
+          )}
+        </ul>
+
+        {pkg.ongoingOption && (
+          <div className="mt-4 p-3 bg-gray-50 rounded-lg">
+            <p className="text-xs text-gray-600">
+              <span className="font-medium">Ongoing Option:</span> {pkg.ongoingOption}
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Footer */}
+      <div className="px-6 py-4 bg-gray-50 border-t border-gray-100">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Link
+            href={`/${language.toLowerCase()}/palvelut/${categorySlug}/${pkg.slug}`}
+            className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-center px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+          >
+            Learn More
+          </Link>
+          <Link
+            href={`/${language.toLowerCase()}/yhteystiedot?service=${pkg.slug}`}
+            className="flex-1 border border-blue-600 text-blue-600 hover:bg-blue-50 text-center px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+          >
+            Get Quote
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
