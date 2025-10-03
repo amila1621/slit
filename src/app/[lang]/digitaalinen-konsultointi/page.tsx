@@ -59,7 +59,7 @@ export default async function DigitalConsultingPage({ params }: PageProps) {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href={`/${language.toLowerCase()}/palvelut/digital-consulting`}
+                href={`/${language.toLowerCase()}/digitaalinen-konsultointi`}
                 className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
               >
                 View Consulting Packages
@@ -270,7 +270,7 @@ export default async function DigitalConsultingPage({ params }: PageProps) {
               Start Digital Assessment
             </Link>
             <Link
-              href={`/${language.toLowerCase()}/palvelut/digital-consulting`}
+              href={`/${language.toLowerCase()}/digitaalinen-konsultointi`}
               className="border border-white text-white hover:bg-white hover:text-gray-900 font-semibold py-3 px-8 rounded-lg transition-colors"
             >
               Compare Packages

@@ -59,7 +59,7 @@ export default async function BrandPositioningPage({ params }: PageProps) {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href={`/${language.toLowerCase()}/palvelut/brand-positioning`}
+                href={`/${language.toLowerCase()}/brandi`}
                 className="bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
               >
                 View Packages
@@ -240,7 +240,7 @@ export default async function BrandPositioningPage({ params }: PageProps) {
               Start Brand Strategy
             </Link>
             <Link
-              href={`/${language.toLowerCase()}/palvelut/brand-positioning`}
+              href={`/${language.toLowerCase()}/brandi`}
               className="border border-white text-white hover:bg-white hover:text-gray-900 font-semibold py-3 px-8 rounded-lg transition-colors"
             >
               Compare Packages

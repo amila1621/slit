@@ -1,6 +1,9 @@
 'use client';
 
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { ContactModal } from '@/components/forms/SlidingContactForm';
 import { t } from '@/lib/i18n';
 import type { Language } from '@/types/database';
 
@@ -9,9 +12,30 @@ interface ReadyToConnectSectionProps {
 }
 
 export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) {
+  const [showContactForm, setShowContactForm] = useState(false);
+  const router = useRouter();
   const { elementRef: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.2 });
   const { elementRef: ctaRef, isVisible: ctaVisible } = useScrollAnimation({ threshold: 0.3, delay: 300 });
   const { elementRef: trustRef, isVisible: trustVisible } = useScrollAnimation({ threshold: 0.5, delay: 500 });
+
+  const handleConnect = () => {
+    setShowContactForm(true);
+  };
+
+  const handleCloseContactForm = () => {
+    setShowContactForm(false);
+  };
+
+  const handleSuccessStories = () => {
+    const langPrefix = language.toLowerCase();
+    if (langPrefix === 'fi') {
+      router.push('/fi/tarinat');
+    } else if (langPrefix === 'sv') {
+      router.push('/sv/tarinat'); // Assuming same path for Swedish
+    } else {
+      router.push('/en/tarinat'); // Default to English
+    }
+  };
 
   return (
     <section className="py-20 px-4" style={{background: 'linear-gradient(to bottom right, #1E3A8A, #1E40AF)'}}>
@@ -33,11 +57,22 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
           <div ref={ctaRef} className={`flex flex-col sm:flex-row gap-4 justify-center mb-8 transition-all duration-800 ease-out ${
             ctaVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
           }`}>
-            <button className="bg-white font-semibold py-4 px-8 rounded-lg text-lg transition-colors" style={{color: '#1E3A8A'}} onMouseEnter={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#F8FAFC'}} onMouseLeave={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = 'white'}}>
-              {t('ready.cta.primary', language)}
+            <button 
+              className="bg-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors" 
+              style={{color: '#1E3A8A'}} 
+              onClick={handleConnect}
+              onMouseEnter={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#F8FAFC'}} 
+              onMouseLeave={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = 'white'}}
+            >
+              {t('home.hero.cta', language)}
             </button>
-            <button className="border-2 border-white text-white font-semibold py-4 px-8 rounded-lg text-lg transition-colors" onMouseEnter={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'white'; target.style.color = '#1E3A8A'}} onMouseLeave={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'transparent'; target.style.color = 'white'}}>
-              {t('ready.cta.secondary', language)}
+            <button 
+              className="border-2 border-white text-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors" 
+              onClick={handleSuccessStories}
+              onMouseEnter={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'white'; target.style.color = '#1E3A8A'}} 
+              onMouseLeave={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'transparent'; target.style.color = 'white'}}
+            >
+              {t('nav.stories', language)}
             </button>
           </div>
           
@@ -71,6 +106,13 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
           
         </div>
       </div>
+      
+      {/* Contact Modal */}
+      <ContactModal
+        isOpen={showContactForm}
+        onClose={handleCloseContactForm}
+        language={language}
+      />
     </section>
   );
 }

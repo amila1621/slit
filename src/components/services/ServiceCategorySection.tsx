@@ -56,7 +56,7 @@ export function ServiceCategorySection({
         {hasMorePackages && (
           <div className="text-center">
             <Link
-              href={`/${language.toLowerCase()}/palvelut/${category.slug}`}
+              href={`/${language.toLowerCase()}/${category.slug === 'website-development' ? 'verkkosivut' : category.slug === 'brand-positioning' ? 'brandi' : 'digitaalinen-konsultointi'}`}
               className="inline-flex items-center px-6 py-3 border border-blue-600 text-blue-600 hover:bg-blue-50 rounded-lg font-medium transition-colors"
             >
               View All {category.name} Packages

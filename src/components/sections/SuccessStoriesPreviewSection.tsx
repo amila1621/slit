@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useScrollAnimation, useStaggeredScrollAnimation } from '@/hooks/useScrollAnimation';
+import { ContactModal } from '@/components/forms/SlidingContactForm';
 import { t } from '@/lib/i18n';
 import type { Language } from '@/types/database';
 
@@ -11,6 +13,8 @@ interface SuccessStoriesPreviewSectionProps {
 
 
 export function SuccessStoriesPreviewSection({ language }: SuccessStoriesPreviewSectionProps) {
+  const [showContactForm, setShowContactForm] = useState(false);
+  const router = useRouter();
   const { elementRef: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.2 });
   const { containerRef: beliefsRef, visibleItems: beliefVisibility } = useStaggeredScrollAnimation(4, { 
     threshold: 0.1, 
@@ -31,10 +35,30 @@ export function SuccessStoriesPreviewSection({ language }: SuccessStoriesPreview
     delay: 800 
   });
 
+  const handleConnect = () => {
+    setShowContactForm(true);
+  };
+
+  const handleCloseContactForm = () => {
+    setShowContactForm(false);
+  };
+
+  const handleSuccessStories = () => {
+    const langPrefix = language.toLowerCase();
+    if (langPrefix === 'fi') {
+      router.push('/fi/tarinat');
+    } else if (langPrefix === 'sv') {
+      router.push('/sv/tarinat');
+    } else {
+      router.push('/en/tarinat');
+    }
+  };
+
   return (
     <section className="py-20 px-4 bg-white">
       <div className="container mx-auto max-w-6xl">
         <div ref={headerRef} className="text-center mb-16">
+        
           <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 transition-all duration-800 ease-out ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
@@ -55,6 +79,7 @@ export function SuccessStoriesPreviewSection({ language }: SuccessStoriesPreview
           }`}>
             {t('success.subtitle', language)}
           </p>
+        
         </div>
 
         {/* Our Values & Promises */}
@@ -92,6 +117,7 @@ export function SuccessStoriesPreviewSection({ language }: SuccessStoriesPreview
                     <h4 className="font-semibold text-gray-900 mb-1">{t('success.beliefs.authenticity.title', language)}</h4>
                     <p className="text-gray-600">{t('success.beliefs.authenticity.desc', language)}</p>
                   </div>
+                  
                 </div>
                 
                 <div className={`flex items-start space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-all duration-700 ease-out hover:transform hover:scale-105 hover:shadow-md ${
@@ -191,17 +217,14 @@ export function SuccessStoriesPreviewSection({ language }: SuccessStoriesPreview
         <div ref={quoteRef} className={`rounded-lg p-8 text-center transition-all duration-800 ease-out ${
           quoteVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-12 scale-95'
         }`} style={{backgroundColor: '#F8FAFC'}}>
-          <blockquote className="text-xl italic text-gray-700 mb-6">
-            "{t('success.quote', language)}"
-          </blockquote>
+        
           <div className="flex items-center justify-center space-x-4">
-            <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-lg">C</span>
-            </div>
-            <div className="text-left">
-              <p className="font-semibold text-gray-900">{t('success.quote.author', language)}</p>
-              <p className="text-sm text-gray-600">{t('success.quote.subtitle', language)}</p>
-            </div>
+                <p className={`text-4xl font-bold mb-2 transition-all duration-800 ease-out delay-900 ${
+            headerVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
+          }`} style={{color: '#F97316'}}>
+            {t('success.help_grow', language)}
+          </p>
+
           </div>
         </div>
 
@@ -209,14 +232,31 @@ export function SuccessStoriesPreviewSection({ language }: SuccessStoriesPreview
         <div ref={ctaRef} className={`text-center mt-12 transition-all duration-800 ease-out ${
           ctaVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
         }`}>
-          <button className="text-white font-semibold py-4 px-8 rounded-lg text-lg transition-colors mr-4" style={{backgroundColor: '#1E3A8A'}} onMouseEnter={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#1E40AF'}} onMouseLeave={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#1E3A8A'}}>
-            {t('success.cta.approach', language)}
+          <button 
+            className="bg-blue-800 hover:bg-blue-900 text-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors mr-4" 
+            style={{backgroundColor: '#1E3A8A'}}
+            onClick={handleConnect}
+          >
+            {t('home.hero.cta', language)}
           </button>
-          <button className="border-2 font-semibold py-4 px-8 rounded-lg text-lg transition-colors" style={{borderColor: '#F97316', color: '#F97316'}} onMouseEnter={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = '#F97316'; target.style.color = 'white'}} onMouseLeave={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'transparent'; target.style.color = '#F97316'}}>
-            {t('success.cta.partner', language)}
+          <button 
+            className="border-2 font-semibold py-3 px-10 rounded-lg text-lg transition-colors" 
+            style={{borderColor: '#F97316', color: '#F97316'}} 
+            onClick={handleSuccessStories}
+            onMouseEnter={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = '#F97316'; target.style.color = 'white'}} 
+            onMouseLeave={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'transparent'; target.style.color = '#F97316'}}
+          >
+            {t('nav.stories', language)}
           </button>
         </div>
       </div>
+      
+      {/* Contact Modal */}
+      <ContactModal
+        isOpen={showContactForm}
+        onClose={handleCloseContactForm}
+        language={language}
+      />
     </section>
   );
 }

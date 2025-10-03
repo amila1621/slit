@@ -59,7 +59,7 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href={`/${language.toLowerCase()}/palvelut/website-development`}
+                href={`/${language.toLowerCase()}/verkkosivut`}
                 className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
               >
                 View Packages
@@ -226,7 +226,7 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
               Start Your Project
             </Link>
             <Link
-              href={`/${language.toLowerCase()}/palvelut/website-development`}
+              href={`/${language.toLowerCase()}/verkkosivut`}
               className="border border-white text-white hover:bg-white hover:text-gray-900 font-semibold py-3 px-8 rounded-lg transition-colors"
             >
               Compare Packages

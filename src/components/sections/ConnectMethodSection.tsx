@@ -139,7 +139,7 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
           <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 transition-all duration-800 ease-out ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
-            The <span 
+             <span 
               style={{color: '#1E3A8A'}} 
               className={`inline-block transition-all duration-800 ease-out delay-300 ${
                 headerVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'

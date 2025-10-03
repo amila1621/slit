@@ -9,7 +9,7 @@ interface SimpleParticlesProps {
 
 export function SimpleParticles({ className = '', showLines = false }: SimpleParticlesProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number>(0);
   const particlesRef = useRef<any[]>([]);
   const connectionsRef = useRef<any[]>([]);
   const animationStartTimeRef = useRef<number>(0);
@@ -24,8 +24,15 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
     // Set canvas size
     const resizeCanvas = () => {
       const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
+      const dpr = window.devicePixelRatio || 1;
+      
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+      
+      ctx.scale(dpr, dpr);
     };
 
     resizeCanvas();
@@ -44,8 +51,11 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
       color: string;
 
       constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
+        const canvasWidth = canvas?.style.width ? parseInt(canvas.style.width) : (canvas?.width || 800);
+        const canvasHeight = canvas?.style.height ? parseInt(canvas.style.height) : (canvas?.height || 600);
+        
+        this.x = Math.random() * canvasWidth;
+        this.y = Math.random() * canvasHeight;
         this.vx = (Math.random() - 0.5) * 0.5;
         this.vy = (Math.random() - 0.5) * 0.5;
         this.size = Math.random() * 3 + 1;
@@ -60,16 +70,19 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
         this.y += this.vy;
 
         // Bounce off edges
-        if (this.x < 0 || this.x > canvas.width) {
+        const canvasWidth = canvas?.style.width ? parseInt(canvas.style.width) : (canvas?.width || 800);
+        const canvasHeight = canvas?.style.height ? parseInt(canvas.style.height) : (canvas?.height || 600);
+        
+        if (this.x < 0 || this.x > canvasWidth) {
           this.vx = -this.vx;
         }
-        if (this.y < 0 || this.y > canvas.height) {
+        if (this.y < 0 || this.y > canvasHeight) {
           this.vy = -this.vy;
         }
 
         // Keep within bounds
-        this.x = Math.max(0, Math.min(canvas.width, this.x));
-        this.y = Math.max(0, Math.min(canvas.height, this.y));
+        this.x = Math.max(0, Math.min(canvasWidth, this.x));
+        this.y = Math.max(0, Math.min(canvasHeight, this.y));
       }
 
       draw() {

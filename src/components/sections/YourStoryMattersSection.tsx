@@ -29,12 +29,12 @@ export function YourStoryMattersSection({ language }: YourStoryMattersSectionPro
             <span className={`inline-block transition-all duration-800 ease-out delay-200 ${
               headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
             }`}>
-              {t(`story.section.title.${titleVariation}`, language)}{' '}
+              {t(`story.section.title.${titleVariation}`, language)}{'  '}
             </span>
-            <span className={`inline-block transition-all duration-800 ease-out delay-400 ${
+            <span className={`inline-block transition-all ml-2 duration-800 ease-out delay-400 ${
               headerVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
             }`} style={{color: '#1E3A8A'}}>
-              {t(`story.section.title.highlight.${titleVariation}`, language)}
+               {t(`story.section.title.highlight.${titleVariation}`, language)}
             </span>
           </h2>
           <div className="max-w-4xl mx-auto">

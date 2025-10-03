@@ -36,6 +36,9 @@ export default async function HomePage({ params }: PageProps) {
       
       {/* Section 2: Your Story Matters */}
       <YourStoryMattersSection language={language} />
+
+       {/* Section 5: Why Finnish Businesses Choose Connect */}
+      <WhyChooseConnectSection language={language} />
       
       {/* Section 3: The Connect Method */}
       <ConnectMethodSection language={language} />
@@ -43,8 +46,7 @@ export default async function HomePage({ params }: PageProps) {
       {/* Section 4: Success Stories Preview */}
       <SuccessStoriesPreviewSection language={language} />
       
-      {/* Section 5: Why Finnish Businesses Choose Connect */}
-      <WhyChooseConnectSection language={language} />
+     
       
       {/* Section 6: Ready to Connect? */}
       <ReadyToConnectSection language={language} />

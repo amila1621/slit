@@ -103,7 +103,7 @@ export function ServicePackageCard({ package: pkg, language, categorySlug }: Ser
       <div className="px-6 py-4 bg-gray-50 border-t border-gray-100">
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href={`/${language.toLowerCase()}/palvelut/${categorySlug}/${pkg.slug}`}
+            href={`/${language.toLowerCase()}/yhteystiedot?service=${pkg.slug}`}
             className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-center px-4 py-2 rounded-lg font-medium transition-colors text-sm"
           >
             Learn More

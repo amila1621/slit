@@ -19,10 +19,15 @@ export const translations = {
     // Navigation
     'nav.home': 'Etusivu',
     'nav.services': 'Palvelut',
+    'nav.services.all': 'Kaikki palvelut',
+    'nav.services.websites': 'Verkkosivut',
+    'nav.services.branding': 'Brändi',
+    'nav.services.consulting': 'Digitaalinen konsultointi',
     'nav.method': 'Metodimme',
     'nav.stories': 'Tarinat',
     'nav.about': 'Tietoa',
     'nav.contact': 'Yhteystiedot',
+    'nav.connect': 'Yhdistä',
     
     // Common
     'common.loading': 'Ladataan...',
@@ -35,8 +40,9 @@ export const translations = {
     'common.previous': 'Edellinen',
     
     // Homepage
-    'home.hero.title': 'Jokaisella yrityksellä on tarina, joka ansaitsee tulla kerrotuksi. Jokaisella asiakkaalla on tarve, joka ansaitsee tulla ratkaistuksi.',
-    'home.hero.title.highlight': 'Me yhdistämme heidät.',
+    'home.hero.line1': 'Jokaisella yrityksellä on tarina, joka ansaitsee tulla kerrotuksi.',
+    'home.hero.line2': 'Jokaisella asiakkaalla on tarve, joka ansaitsee tulla ratkaistuksi.',
+    'home.hero.line3': 'Me yhdistämme heidät.',
     'home.hero.subtitle': 'Olemme digitaalinen toimisto, jossa ohjelmistokehitys kohtaa tarinankerronnan',
     'home.hero.description': 'Muutamme yksityisyrittäjät ja pienet yritykset digitaalisiksi johtajiksi',
     'home.hero.cta': 'Yhdistä',
@@ -150,6 +156,7 @@ export const translations = {
     'success.title.but': 'mutta olemme',
     'success.title.promising': 'Lupaavia',
     'success.subtitle': 'Uutena toimistona olemme sitoutuneita tuottamaan tuloksia, jotka merkitsevät.',
+    'success.help_grow': 'Auta meitä kasvamaan',
     'success.beliefs.title': 'Mitä uskomme',
     'success.beliefs.unique.title': 'Ainutlaatuiset tarinat merkitsevät',
     'success.beliefs.unique.desc': 'Jokaisella yrityksellä on ainutlaatuinen tarina, joka ansaitsee tulla kerrotuksi',
@@ -222,10 +229,15 @@ export const translations = {
     // Navigation
     'nav.home': 'Home',
     'nav.services': 'Services',
+    'nav.services.all': 'All Services',
+    'nav.services.websites': 'Website Development',
+    'nav.services.branding': 'Brand Positioning',
+    'nav.services.consulting': 'Digital Consulting',
     'nav.method': 'Our Method',
     'nav.stories': 'Success Stories',
     'nav.about': 'About',
     'nav.contact': 'Contact',
+    'nav.connect': 'Connect',
     
     // Common
     'common.loading': 'Loading...',
@@ -238,10 +250,11 @@ export const translations = {
     'common.previous': 'Previous',
     
     // Homepage
-    'home.hero.title': 'Every business has a story worth sharing. Every customer has a need worth solving.',
-    'home.hero.title.highlight': 'We Connect them.',
+    'home.hero.line1': 'Every business has a story worth sharing.',
+    'home.hero.line2': 'Every customer has a need worth solving.',
+    'home.hero.line3': 'We Connect them.',
     'home.hero.subtitle': 'We are a digital agency where software engineering meets storytelling',
-    'home.hero.description': 'Transforming solo entrepreneurs and small businesses into digital leaders',
+    // 'home.hero.description': 'Transforming solo entrepreneurs and small businesses into digital leaders',
     'home.hero.cta': 'Connect',
     'home.hero.cta.connected': 'Connected',
     'home.hero.trust': 'Trusted by 50+ Finnish businesses',
@@ -331,7 +344,7 @@ export const translations = {
     'story.after.authentic': 'What makes you unique',
     
     // Connect Method Section
-    'method.title': 'Connect Method',
+    'method.title': 'How We can help you with our Connect Method',
     'method.subtitle': 'Our proven 4C methodology transforms businesses from invisible to irresistible',
     'method.cta': 'Learn More About Our Method',
     'method.consult.title': 'Consult',
@@ -353,6 +366,7 @@ export const translations = {
     'success.title.but': 'but we are',
     'success.title.promising': 'Promising',
     'success.subtitle': 'As a new agency, we\'re committed to delivering results that matter.',
+    'success.help_grow': 'Help us grow',
     'success.beliefs.title': 'What We Believe',
     'success.beliefs.unique.title': 'Unique Stories Matter',
     'success.beliefs.unique.desc': 'Every business has a unique story worth telling',
@@ -425,10 +439,15 @@ export const translations = {
     // Navigation
     'nav.home': 'Hem',
     'nav.services': 'Tjänster',
+    'nav.services.all': 'Alla tjänster',
+    'nav.services.websites': 'Webbutveckling',
+    'nav.services.branding': 'Varumärkespositionering',
+    'nav.services.consulting': 'Digital konsultation',
     'nav.method': 'Vår metod',
     'nav.stories': 'Framgångsberättelser',
     'nav.about': 'Om oss',
     'nav.contact': 'Kontakt',
+    'nav.connect': 'Anslut',
     
     // Common
     'common.loading': 'Laddar...',
@@ -441,8 +460,9 @@ export const translations = {
     'common.previous': 'Föregående',
     
     // Homepage
-    'home.hero.title': 'Varje företag har en berättelse värd att dela. Varje kund har ett behov värt att lösa.',
-    'home.hero.title.highlight': 'Vi kopplar ihop dem.',
+    'home.hero.line1': 'Varje företag har en berättelse värd att dela.',
+    'home.hero.line2': 'Varje kund har ett behov värt att lösa.',
+    'home.hero.line3': 'Vi kopplar ihop dem.',
     'home.hero.subtitle': 'Vi är en digital byrå där mjukvaruutveckling möter berättande',
     'home.hero.description': 'Förvandlar ensamföretagare och små företag till digitala ledare',
     'home.hero.cta': 'Anslut',
@@ -556,6 +576,7 @@ export const translations = {
     'success.title.but': 'men vi är',
     'success.title.promising': 'Lovande',
     'success.subtitle': 'Som en ny byrå är vi engagerade i att leverera resultat som betyder något.',
+    'success.help_grow': 'Hjälp oss växa',
     'success.beliefs.title': 'Vad vi tror på',
     'success.beliefs.unique.title': 'Unika berättelser betyder något',
     'success.beliefs.unique.desc': 'Varje företag har en unik berättelse värd att berätta',
