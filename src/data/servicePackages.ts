@@ -29,8 +29,8 @@ export const serviceCategories: ServiceCategory[] = [
     id: 'website-development',
     name: 'Website Development',
     title: 'Custom Websites',
-    subtitle: 'Built for Finnish Businesses',
-    description: 'Professional websites that tell your story and grow your business with authentic Finnish design and quality',
+    subtitle: 'Built for Businesses',
+    description: 'Professional websites that tell your story and grow your business with authentic design and quality',
     icon: '<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>',
     slug: 'website-development'
   },
@@ -38,7 +38,7 @@ export const serviceCategories: ServiceCategory[] = [
     id: 'brand-positioning',
     name: 'Brand Positioning',
     title: 'Strategic Branding',
-    subtitle: 'Authentic Finnish Identity',
+    subtitle: 'Authentic Identity',
     description: 'Define your unique position in the market and connect with customers who share your values',
     icon: '<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>',
     slug: 'brand-positioning'
@@ -48,7 +48,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'SEO Optimization',
     title: 'Search Excellence',
     subtitle: 'Get Found by Customers',
-    description: 'Comprehensive SEO strategies that help Finnish businesses rank higher and attract qualified customers',
+    description: 'Comprehensive SEO strategies that help businesses rank higher and attract qualified customers',
     icon: '<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>',
     slug: 'seo-optimization'
   },
@@ -63,10 +63,10 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'it-infrastructure',
-    name: 'IT Infrastructure',
-    title: 'Reliable Support',
-    subtitle: 'Always Available',
-    description: 'Professional IT infrastructure management that keeps your business running smoothly and securely',
+    name: 'Tourism IT Support',
+    title: 'Tourism-Ready Technology',
+    subtitle: 'Seasonal Support Excellence',
+    description: 'Specialized IT support for tourism businesses with seasonal demands, guest technology, and industry-specific software needs',
     icon: '<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" /></svg>',
     slug: 'it-infrastructure'
   },
@@ -93,7 +93,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'Digital Consulting',
     title: 'Strategic Guidance',
     subtitle: 'Navigate Digital Change',
-    description: 'Expert digital transformation consulting that helps Finnish businesses grow sustainably in the digital age',
+    description: 'Expert digital transformation consulting that helps businesses grow sustainably in the digital age',
     icon: '<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>',
     slug: 'digital-consulting'
   }
@@ -410,20 +410,20 @@ export const servicePackages: ServicePackage[] = [
   {
     id: 'basic-it-support',
     category: 'it-infrastructure',
-    name: 'Basic IT Support Package',
+    name: 'Starter',
     investment: '€300 - €600/month',
     timeline: 'Ongoing',
-    perfectFor: 'Small businesses (5-15 employees)',
-    description: 'Essential IT support and infrastructure management for small teams.',
+    perfectFor: 'Small tourism operations (1-10 employees)',
+    description: 'Essential IT support tailored for small tourism businesses with basic technology needs.',
     features: [
-      'Server monitoring and maintenance',
-      'Basic security management',
-      'Backup monitoring',
-      'Email system management',
-      'Domain and hosting management',
+      'Tourism booking system support',
+      'Guest WiFi network management', 
+      'Basic cybersecurity protection',
+      'Email and communication tools',
+      'Payment system basic support',
       'Monthly system health reports',
-      '8-hour response time for issues',
-      'Basic help desk support'
+      'Remote troubleshooting support',
+      'Basic tourism software assistance'
     ],
     slug: 'basic-it-support',
     priority: 1
@@ -431,21 +431,21 @@ export const servicePackages: ServicePackage[] = [
   {
     id: 'professional-it-management',
     category: 'it-infrastructure',
-    name: 'Professional IT Management Package',
+    name: 'Professional',
     investment: '€600 - €1,200/month',
     timeline: 'Ongoing',
-    perfectFor: 'Medium businesses (15-50 employees)',
-    description: 'Advanced IT management with 24/7 monitoring and priority support.',
+    perfectFor: 'Established tourism businesses (10-50 employees)',
+    description: 'Comprehensive IT management designed for growing tourism operations with seasonal demands.',
     features: [
-      'Everything in Basic PLUS:',
-      '24/7 system monitoring',
-      'Advanced security measures',
-      'Cloud infrastructure management',
-      'Performance optimization',
-      'Compliance monitoring',
-      'Advanced backup solutions',
-      '4-hour response time',
-      'Priority support and consulting'
+      'Everything in Starter PLUS:',
+      '24/7 priority support during peak season',
+      'Property management system integration',
+      'Advanced guest data security',
+      'Seasonal capacity planning',
+      'Multi-language technical support',
+      'Tourism software optimization',
+      'Staff technology training',
+      'Backup and disaster recovery'
     ],
     slug: 'professional-it-management',
     priority: 2
@@ -453,21 +453,21 @@ export const servicePackages: ServicePackage[] = [
   {
     id: 'enterprise-it-management',
     category: 'it-infrastructure',
-    name: 'Enterprise IT Management Package',
+    name: 'Premium',
     investment: '€1,200 - €2,500/month',
     timeline: 'Ongoing',
-    perfectFor: 'Large businesses (50+ employees)',
-    description: 'Enterprise-grade IT management with dedicated consulting and strategic planning.',
+    perfectFor: 'Large tourism enterprises (50+ employees)',
+    description: 'Enterprise-grade IT solutions for major tourism operations with complex multi-location needs.',
     features: [
       'Everything in Professional PLUS:',
-      'Dedicated IT consultant',
-      'Strategic IT planning',
+      'Dedicated tourism IT specialist',
+      'Multi-location system management',
       'Advanced analytics and reporting',
-      'Custom integrations management',
-      'Disaster recovery management',
-      '1-hour response time',
-      'On-site support options',
-      'Quarterly IT strategy reviews'
+      'Custom tourism software integrations',
+      'Arctic-ready technology solutions',
+      '1-hour emergency response guarantee',
+      'On-site support availability',
+      'Quarterly strategic technology reviews'
     ],
     slug: 'enterprise-it-management',
     priority: 3

@@ -92,20 +92,20 @@ export function ContactForm({ language }: ContactFormProps) {
         </div>
       )}
       
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
         {submitError && (
           <div className="bg-red-50 border border-red-200 rounded-md p-4">
             <p className="text-red-600 text-sm">{submitError}</p>
           </div>
         )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="space-y-4 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-4">
         <div>
           <input
             {...register('name')}
             type="text"
             id="name"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent text-blue-800 transition-all duration-300 hover:border-blue-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
+            className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent text-blue-800 transition-all duration-300 hover:border-blue-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
             placeholder={`${t('form.name', language)} *`}
           />
           {errors.name && (
@@ -118,7 +118,7 @@ export function ContactForm({ language }: ContactFormProps) {
             {...register('email')}
             type="email"
             id="email"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent text-blue-800 transition-all duration-300 hover:border-blue-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
+            className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent text-blue-800 transition-all duration-300 hover:border-blue-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
             placeholder={`${t('form.email', language)} *`}
           />
           {errors.email && (
@@ -127,13 +127,13 @@ export function ContactForm({ language }: ContactFormProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="space-y-4 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-4">
         <div>
           <input
             {...register('phone')}
             type="tel"
             id="phone"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent text-blue-800 transition-all duration-300 hover:border-blue-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
+            className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent text-blue-800 transition-all duration-300 hover:border-blue-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
             placeholder={t('form.phone', language)}
           />
         </div>
@@ -143,7 +143,7 @@ export function ContactForm({ language }: ContactFormProps) {
             {...register('company')}
             type="text"
             id="company"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent text-blue-800 transition-all duration-300 hover:border-blue-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
+            className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent text-blue-800 transition-all duration-300 hover:border-blue-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
             placeholder={t('form.company', language)}
           />
         </div>
@@ -154,7 +154,7 @@ export function ContactForm({ language }: ContactFormProps) {
           {...register('message')}
           id="message"
           rows={6}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent text-blue-800 transition-all duration-300 hover:border-blue-400 transform hover:scale-[1.02] focus:scale-[1.02] resize-none hover:shadow-md focus:shadow-lg"
+          className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-transparent text-blue-800 transition-all duration-300 hover:border-blue-400 transform hover:scale-[1.02] focus:scale-[1.02] resize-none hover:shadow-md focus:shadow-lg"
           placeholder={`${t('form.message', language)} *`}
         />
         {errors.message && (

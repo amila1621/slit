@@ -53,9 +53,9 @@ export default function AboutPage({ params }: PageProps) {
               {t('nav.about', language)}
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-700 mb-8 max-w-4xl mx-auto">
-              We are a team of energetic, creative individuals working together towards one goal: <strong>"Do More, Be More"</strong>
-            </p>
+            <p className="text-xl md:text-2xl text-gray-700 mb-8 max-w-4xl mx-auto" dangerouslySetInnerHTML={{
+              __html: t('about.hero.subtitle', language)
+            }}></p>
           </div>
         </div>
       </section>
@@ -68,44 +68,39 @@ export default function AboutPage({ params }: PageProps) {
           }`}>
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Who We Are
+                {t('about.story.title', language)}
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Born from a shared vision to bridge the digital divide and empower businesses worldwide
+                {t('about.story.subtitle', language)}
               </p>
             </div>
 
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">Our Beginning</h3>
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">{t('about.story.beginning.title', language)}</h3>
                 <p className="text-gray-700 mb-6 leading-relaxed">
-                  Connect Digital Agency emerged from a simple yet powerful belief: every business deserves to thrive in the digital age, 
-                  regardless of size, location, or resources. We are a collective of passionate creatives, strategic thinkers, 
-                  and technical innovators who saw an opportunity to democratize digital excellence.
+                  {t('about.story.beginning.p1', language)}
                 </p>
-                <p className="text-gray-700 mb-6 leading-relaxed">
-                  What started as a small group of like-minded professionals has evolved into a dynamic, global team united by 
-                  our core philosophy: <span className="text-blue-600 font-semibold">"Do More, Be More."</span> This isn't just our motto—it's 
-                  our commitment to pushing boundaries, exceeding expectations, and continuously evolving.
-                </p>
+                <p className="text-gray-700 mb-6 leading-relaxed" dangerouslySetInnerHTML={{
+                  __html: t('about.story.beginning.p2', language)
+                }}></p>
                 <p className="text-gray-700 leading-relaxed">
-                  We believe that when businesses do more and become more, entire communities flourish. Every project we undertake 
-                  is an opportunity to create ripple effects of positive change.
+                  {t('about.story.beginning.p3', language)}
                 </p>
               </div>
               
               <div className="relative">
                 <div className="bg-blue-50 rounded-2xl p-8 border border-blue-100">
                   <blockquote className="text-xl italic text-gray-800 mb-4">
-                    "We don't just build digital solutions—we craft experiences that transform how businesses connect with their audiences."
+                    "{t('about.story.quote', language)}"
                   </blockquote>
                   <div className="flex items-center">
                     <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
                       C
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900">Connect Team</p>
-                      <p className="text-gray-600 text-sm">Digital Transformation Specialists</p>
+                      <p className="font-semibold text-gray-900">{t('about.story.team', language)}</p>
+                      <p className="text-gray-600 text-sm">{t('about.story.team.role', language)}</p>
                     </div>
                   </div>
                 </div>
@@ -123,10 +118,10 @@ export default function AboutPage({ params }: PageProps) {
           }`}>
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                What We Do
+                {t('about.mission.title', language)}
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                We connect people, businesses, and opportunities through innovative digital solutions
+                {t('about.mission.subtitle', language)}
               </p>
             </div>
 
@@ -137,8 +132,8 @@ export default function AboutPage({ params }: PageProps) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Connect Businesses</h3>
-                <p className="text-gray-600">We bridge the gap between businesses and their digital potential, creating meaningful connections that drive growth.</p>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">{t('about.mission.connect_businesses.title', language)}</h3>
+                <p className="text-gray-600">{t('about.mission.connect_businesses.desc', language)}</p>
               </div>
 
               <div className="text-center p-6 bg-white rounded-lg shadow-sm border border-gray-100">
@@ -147,8 +142,8 @@ export default function AboutPage({ params }: PageProps) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Connect People</h3>
-                <p className="text-gray-600">Through compelling storytelling and user-centered design, we help businesses create authentic connections with their audiences.</p>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">{t('about.mission.connect_people.title', language)}</h3>
+                <p className="text-gray-600">{t('about.mission.connect_people.desc', language)}</p>
               </div>
 
               <div className="text-center p-6 bg-white rounded-lg shadow-sm border border-gray-100">
@@ -157,20 +152,18 @@ export default function AboutPage({ params }: PageProps) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Connect Opportunities</h3>
-                <p className="text-gray-600">We identify and unlock digital opportunities that transform challenges into competitive advantages.</p>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">{t('about.mission.connect_opportunities.title', language)}</h3>
+                <p className="text-gray-600">{t('about.mission.connect_opportunities.desc', language)}</p>
               </div>
             </div>
 
             <div className="bg-blue-600 rounded-2xl p-8 md:p-12 text-white text-center">
-              <h3 className="text-2xl md:text-3xl font-bold mb-4">Our Mission</h3>
+              <h3 className="text-2xl md:text-3xl font-bold mb-4">{t('about.mission.our_mission.title', language)}</h3>
               <p className="text-xl mb-6 opacity-90">
-                To empower businesses worldwide by connecting them with digital solutions that amplify their unique stories, 
-                expand their reach, and accelerate their growth.
+                {t('about.mission.our_mission.p1', language)}
               </p>
               <p className="text-lg opacity-80">
-                We believe every business has a story worth telling and an audience waiting to connect. 
-                Our job is to make that connection happen.
+                {t('about.mission.our_mission.p2', language)}
               </p>
             </div>
           </div>
@@ -185,14 +178,14 @@ export default function AboutPage({ params }: PageProps) {
           }`}>
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Our Global Presence
+                {t('about.locations.title', language)}
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Three strategic locations, one unified mission—delivering exceptional digital solutions around the clock
+                {t('about.locations.subtitle', language)}
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
               {/* Sri Lanka - Back Office */}
               <div className="text-center p-8 bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl border border-green-100">
                 <div className="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -200,100 +193,57 @@ export default function AboutPage({ params }: PageProps) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 7.172V5L8 4z" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">Sri Lanka</h3>
-                <p className="text-green-600 font-semibold mb-4">Back Office Hub</p>
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">{t('about.locations.sri_lanka.title', language)}</h3>
+                <p className="text-green-600 font-semibold mb-4">{t('about.locations.sri_lanka.role', language)}</p>
                 <p className="text-gray-700 mb-4">
-                  Our technical powerhouse where innovation meets execution. Home to our development teams, 
-                  quality assurance specialists, and operational support.
+                  {t('about.locations.sri_lanka.desc', language)}
                 </p>
                 <ul className="text-sm text-gray-600 space-y-2">
                   <li className="flex items-center justify-center">
                     <svg className="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    Technical Development
+                    {t('about.locations.sri_lanka.feature1', language)}
                   </li>
                   <li className="flex items-center justify-center">
                     <svg className="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    Quality Assurance
-                  </li>
-                  <li className="flex items-center justify-center">
-                    <svg className="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    24/7 Support Operations
+                    {t('about.locations.sri_lanka.feature2', language)}
                   </li>
                 </ul>
               </div>
 
-              {/* Finland - Business Hub */}
+              {/* Finland - Command Center */}
               <div className="text-center p-8 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border border-blue-100">
                 <div className="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
                   <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">Finland</h3>
-                <p className="text-blue-600 font-semibold mb-4">Business Hub</p>
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">{t('about.locations.finland.title', language)}</h3>
+                <p className="text-blue-600 font-semibold mb-4">{t('about.locations.finland.role', language)}</p>
                 <p className="text-gray-700 mb-4">
-                  Our strategic command center where business vision meets market reality. Leading client relationships, 
-                  strategic planning, and market development.
+                  {t('about.locations.finland.desc', language)}
                 </p>
                 <ul className="text-sm text-gray-600 space-y-2">
                   <li className="flex items-center justify-center">
                     <svg className="w-4 h-4 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    Strategic Consulting
+                    {t('about.locations.finland.feature1', language)}
                   </li>
                   <li className="flex items-center justify-center">
                     <svg className="w-4 h-4 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    Client Relations
+                    {t('about.locations.finland.feature2', language)}
                   </li>
                   <li className="flex items-center justify-center">
                     <svg className="w-4 h-4 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    Market Development
-                  </li>
-                </ul>
-              </div>
-
-              {/* Australia - Business Hub */}
-              <div className="text-center p-8 bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl border border-orange-100">
-                <div className="w-20 h-20 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">Australia</h3>
-                <p className="text-orange-600 font-semibold mb-4">Business Hub</p>
-                <p className="text-gray-700 mb-4">
-                  Our Asia-Pacific gateway where innovation meets opportunity. Driving regional expansion, 
-                  partnerships, and delivering localized solutions.
-                </p>
-                <ul className="text-sm text-gray-600 space-y-2">
-                  <li className="flex items-center justify-center">
-                    <svg className="w-4 h-4 text-orange-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    Regional Expansion
-                  </li>
-                  <li className="flex items-center justify-center">
-                    <svg className="w-4 h-4 text-orange-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    Partnership Development
-                  </li>
-                  <li className="flex items-center justify-center">
-                    <svg className="w-4 h-4 text-orange-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    Local Market Insights
+                    {t('about.locations.finland.feature3', language)}
                   </li>
                 </ul>
               </div>
@@ -301,8 +251,7 @@ export default function AboutPage({ params }: PageProps) {
 
             <div className="mt-12 text-center">
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                This global setup enables us to provide round-the-clock service, combine diverse perspectives, 
-                and deliver solutions that are both technically excellent and culturally relevant.
+                {t('about.locations.conclusion', language)}
               </p>
             </div>
           </div>
@@ -317,56 +266,56 @@ export default function AboutPage({ params }: PageProps) {
           }`}>
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Our Values
+                {t('about.values.title', language)}
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                The principles that guide everything we do and every decision we make
+                {t('about.values.subtitle', language)}
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="text-center p-6">
-                <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-white font-bold text-xl">DO</span>
+            <div className="flex flex-col items-center">
+              {/* Do + Be = Connection Formula */}
+              <div className="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+                {/* Do More */}
+                <div className="text-center p-6">
+                  <div className="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span className="text-white font-bold text-2xl">{t('about.values.do.badge', language)}</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">{t('about.values.do.title', language)}</h3>
+                  <p className="text-gray-600 max-w-xs">
+                    {t('about.values.do.desc', language)}
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Do More</h3>
-                <p className="text-gray-600">
-                  We consistently exceed expectations, going beyond the brief to deliver extraordinary results.
-                </p>
-              </div>
 
-              <div className="text-center p-6">
-                <div className="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-white font-bold text-xl">BE</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Be More</h3>
-                <p className="text-gray-600">
-                  We continuously evolve, learn, and push boundaries to become better versions of ourselves.
-                </p>
-              </div>
+                {/* Plus Sign */}
+                <div className="text-4xl font-bold text-gray-400 mx-4">+</div>
 
-              <div className="text-center p-6">
-                <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
+                {/* Be More */}
+                <div className="text-center p-6">
+                  <div className="w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span className="text-white font-bold text-2xl">{t('about.values.be.badge', language)}</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">{t('about.values.be.title', language)}</h3>
+                  <p className="text-gray-600 max-w-xs">
+                    {t('about.values.be.desc', language)}
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Innovation</h3>
-                <p className="text-gray-600">
-                  We embrace new technologies and creative approaches to solve complex challenges.
-                </p>
-              </div>
 
-              <div className="text-center p-6">
-                <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                  </svg>
+                {/* Equals Sign */}
+                <div className="text-4xl font-bold text-gray-400 mx-4">=</div>
+
+                {/* Connection */}
+                <div className="text-center p-6">
+                  <div className="w-20 h-20 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">{t('about.values.connection.title', language)}</h3>
+                  <p className="text-gray-600 max-w-xs">
+                    {t('about.values.connection.desc', language)}
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Connection</h3>
-                <p className="text-gray-600">
-                  We build meaningful relationships and create authentic connections between brands and people.
-                </p>
               </div>
             </div>
           </div>
@@ -380,26 +329,26 @@ export default function AboutPage({ params }: PageProps) {
             ctaVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Ready to Connect with Us?
+              {t('about.cta.title', language)}
             </h2>
             
-            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-              Join the growing community of businesses who have chosen to <span className="text-white font-semibold">Do More and Be More</span> with Connect Digital Agency.
-            </p>
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto" dangerouslySetInnerHTML={{
+              __html: t('about.cta.subtitle', language)
+            }}></p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button 
                 onClick={handleConnect}
                 className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
               >
-                Start Your Journey
+                {t('about.cta.primary_button', language)}
               </button>
               
               <Link
                 href={`/${language.toLowerCase()}/metodimme`}
                 className="border border-white text-white hover:bg-white hover:text-gray-900 font-semibold py-3 px-8 rounded-lg transition-colors"
               >
-                Learn Our Method
+                {t('about.cta.secondary_button', language)}
               </Link>
             </div>
           </div>

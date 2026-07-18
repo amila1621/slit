@@ -4,6 +4,7 @@ import { ServiceCategory, ServicePackage } from '@/data/servicePackages';
 import { ServicePackageCard } from './ServicePackageCard';
 import { ServiceIcon } from '@/components/ui/ServiceIcon';
 import { Language } from '@/types/database';
+import { t } from '@/lib/i18n';
 import Link from 'next/link';
 
 interface ServiceCategorySectionProps {
@@ -32,11 +33,11 @@ export function ServiceCategorySection({
               <ServiceIcon iconSvg={category.icon} className="w-12 h-12" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-              {category.name}
+              {t(`category.${category.id}.name`, language)}
             </h2>
           </div>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            {category.description}
+            {t(`category.${category.id}.description`, language)}
           </p>
         </div>
 
@@ -59,7 +60,7 @@ export function ServiceCategorySection({
               href={`/${language.toLowerCase()}/${category.slug === 'website-development' ? 'verkkosivut' : category.slug === 'brand-positioning' ? 'brandi' : 'digitaalinen-konsultointi'}`}
               className="inline-flex items-center px-6 py-3 border border-blue-600 text-blue-600 hover:bg-blue-50 rounded-lg font-medium transition-colors"
             >
-              View All {category.name} Packages
+              {t('category.view_all_packages', language).replace('{name}', t(`category.${category.id}.name`, language))}
               <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>

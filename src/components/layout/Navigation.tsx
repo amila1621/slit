@@ -42,6 +42,7 @@ export function Navigation() {
     { href: `/${currentLang}/verkkosivut`, label: t('nav.services.websites') },
     { href: `/${currentLang}/brandi`, label: t('nav.services.branding') },
     { href: `/${currentLang}/digitaalinen-konsultointi`, label: t('nav.services.consulting') },
+    { href: `/${currentLang}/it-tuki`, label: t('nav.services.it_support') },
   ];
 
   const isActivePath = (href: string) => {
@@ -56,7 +57,7 @@ export function Navigation() {
       <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
         <Link href={`/${currentLang}`} className="text-2xl font-bold text-blue-600">
-          Connect
+          Silt Digital
         </Link>
 
         {/* Navigation Links */}

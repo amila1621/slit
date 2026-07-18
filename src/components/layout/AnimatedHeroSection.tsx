@@ -388,7 +388,7 @@ export function AnimatedHeroSection({ }: AnimatedHeroSectionProps) {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
         >
-          The Finnish digital agency where software engineering meets storytelling
+          The digital agency where software engineering meets storytelling
         </motion.p>
 
         {/* Business Person Illustration */}

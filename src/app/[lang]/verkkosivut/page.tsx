@@ -18,8 +18,8 @@ export async function generateMetadata({
   const language = getLanguageFromCode(lang);
   
   return {
-    title: 'Website Development - Custom Web Solutions',
-    description: 'Professional website development services from essential business sites to enterprise solutions. Built with Finnish precision and storytelling excellence.',
+    title: t('websites.meta.title', language),
+    description: t('websites.meta.description', language),
   };
 }
 
@@ -38,10 +38,10 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
           <div className="text-center">
             <nav className="flex items-center justify-center text-sm text-gray-600 mb-6">
               <Link href={`/${language.toLowerCase()}`} className="hover:text-blue-600">
-                Home
+                {t('nav.home', language)}
               </Link>
               <span className="mx-2">/</span>
-              <span className="text-gray-900">Website Development</span>
+              <span className="text-gray-900">{t('websites.hero.title', language)}</span>
             </nav>
 
             <div className="flex items-center justify-center mb-6">
@@ -49,12 +49,12 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
                 <ServiceIcon iconSvg={category.icon} className="w-16 h-16" />
               </div>
               <h1 className="text-4xl md:text-6xl font-bold text-gray-900">
-                Website Development
+                {t('websites.hero.title', language)}
               </h1>
             </div>
             
             <p className="text-xl md:text-2xl text-gray-700 mb-8 max-w-4xl mx-auto">
-              We build more than websites - we build digital experiences that tell your authentic Finnish business story and connect with customers who need to hear it.
+              {t('websites.hero.subtitle', language)}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -62,13 +62,13 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
                 href={`/${language.toLowerCase()}/verkkosivut`}
                 className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
               >
-                View Packages
+                {t('websites.hero.cta.packages', language)}
               </Link>
               <Link
                 href={`/${language.toLowerCase()}/yhteystiedot?service=website`}
                 className="border border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold py-3 px-8 rounded-lg transition-colors"
               >
-                Get Custom Quote
+                {t('websites.hero.cta.quote', language)}
               </Link>
             </div>
           </div>
@@ -80,10 +80,10 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Why Finnish Businesses Choose Our Websites
+              {t('websites.why.title', language)}
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We understand Finnish business culture, values, and customer expectations. Every website we create reflects authentic Finnish quality and reliability.
+              {t('websites.why.subtitle', language)}
             </p>
           </div>
 
@@ -94,8 +94,8 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Story-First Approach</h3>
-              <p className="text-gray-600">Every website starts with your authentic business story, ensuring genuine connection with your audience.</p>
+              <h3 className="text-xl font-semibold text-gray-900 mb-3">{t('websites.features.story.title', language)}</h3>
+              <p className="text-gray-600">{t('websites.features.story.desc', language)}</p>
             </div>
 
             <div className="text-center p-6">
@@ -104,8 +104,8 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Finnish Quality Standards</h3>
-              <p className="text-gray-600">Built with the precision and reliability that Finnish businesses are known for globally.</p>
+              <h3 className="text-xl font-semibold text-gray-900 mb-3">{t('websites.features.quality.title', language)}</h3>
+              <p className="text-gray-600">{t('websites.features.quality.desc', language)}</p>
             </div>
 
             <div className="text-center p-6">
@@ -114,8 +114,8 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Modern Technology</h3>
-              <p className="text-gray-600">Next.js, responsive design, and cutting-edge development practices for superior performance.</p>
+              <h3 className="text-xl font-semibold text-gray-900 mb-3">{t('websites.features.technical.title', language)}</h3>
+              <p className="text-gray-600">{t('websites.features.technical.desc', language)}</p>
             </div>
           </div>
         </div>
@@ -138,70 +138,70 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Technical Excellence You Can Trust
+              {t('websites.technical.title', language)}
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Our websites are built with modern technology and best practices, ensuring they perform reliably for years to come.
+              {t('websites.technical.subtitle', language)}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Modern Development Stack</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">{t('websites.technical.stack.title', language)}</h3>
               <ul className="space-y-4">
                 <li className="flex items-start">
                   <svg className="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">Next.js React framework for optimal performance</span>
+                  <span className="text-gray-700">{t('websites.technical.stack.nextjs', language)}</span>
                 </li>
                 <li className="flex items-start">
                   <svg className="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">TypeScript for reliable, maintainable code</span>
+                  <span className="text-gray-700">{t('websites.technical.stack.typescript', language)}</span>
                 </li>
                 <li className="flex items-start">
                   <svg className="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">Responsive design that works on all devices</span>
+                  <span className="text-gray-700">{t('websites.technical.stack.responsive', language)}</span>
                 </li>
                 <li className="flex items-start">
                   <svg className="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">SEO optimization built-in from day one</span>
+                  <span className="text-gray-700">{t('websites.technical.stack.seo', language)}</span>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Security & Performance</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">{t('websites.technical.security.title', language)}</h3>
               <ul className="space-y-4">
                 <li className="flex items-start">
                   <svg className="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">SSL certificates and security headers</span>
+                  <span className="text-gray-700">{t('websites.technical.security.ssl', language)}</span>
                 </li>
                 <li className="flex items-start">
                   <svg className="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">Image optimization and CDN integration</span>
+                  <span className="text-gray-700">{t('websites.technical.security.optimization', language)}</span>
                 </li>
                 <li className="flex items-start">
                   <svg className="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">Regular security updates and monitoring</span>
+                  <span className="text-gray-700">{t('websites.technical.security.updates', language)}</span>
                 </li>
                 <li className="flex items-start">
                   <svg className="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">99.9% uptime guarantee with reliable hosting</span>
+                  <span className="text-gray-700">{t('websites.technical.security.uptime', language)}</span>
                 </li>
               </ul>
             </div>
@@ -213,23 +213,23 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
       <section className="bg-gray-900 text-white py-20 px-4">
         <div className="container mx-auto max-w-4xl text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Ready to Build Your Professional Website?
+            {t('websites.cta.title', language)}
           </h2>
           <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            Let's create a website that tells your authentic Finnish business story and connects with customers who need to hear it.
+            {t('websites.cta.subtitle', language)}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href={`/${language.toLowerCase()}/yhteystiedot?service=website`}
               className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
             >
-              Start Your Project
+              {t('websites.cta.start', language)}
             </Link>
             <Link
               href={`/${language.toLowerCase()}/verkkosivut`}
               className="border border-white text-white hover:bg-white hover:text-gray-900 font-semibold py-3 px-8 rounded-lg transition-colors"
             >
-              Compare Packages
+              {t('websites.cta.compare', language)}
             </Link>
           </div>
         </div>

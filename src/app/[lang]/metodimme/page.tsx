@@ -52,15 +52,15 @@ export default function MethodPage({ params }: PageProps) {
                 {t('nav.home', language)}
               </Link>
               <span className="mx-2">/</span>
-              <span className="text-gray-900">Our Method</span>
+              <span className="text-gray-900">{t('method.hero.breadcrumb', language)}</span>
             </nav>
 
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Our Method
+              {t('method.hero.title', language)}
             </h1>
             
             <p className="text-xl md:text-2xl text-gray-700 mb-8 max-w-4xl mx-auto">
-              How we help transform your business from invisible to irresistible through our proven four-phase process combining strategic storytelling and technical excellence.
+              {t('method.hero.subtitle', language)}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -94,13 +94,13 @@ export default function MethodPage({ params }: PageProps) {
             overviewVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
             <span className="inline-block px-4 py-2 bg-blue-500/10 text-blue-600 rounded-full text-sm font-semibold mb-6">
-              OUR METHODOLOGY
+              {t('method.overview.badge', language)}
             </span>
             <h2 className="text-4xl md:text-6xl font-black text-gray-900 mb-8 leading-tight">
-              The 4C Framework
+              {t('method.overview.title', language)}
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Our proven four-phase process transforms businesses from invisible to irresistible through strategic storytelling and technical excellence.
+              {t('method.overview.subtitle', language)}
             </p>
           </div>
 
@@ -117,11 +117,11 @@ export default function MethodPage({ params }: PageProps) {
                   </div>
                 </div>
                 <div className="pt-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors">Consult</h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">Deep dive into your business story, market position, and unique strengths to create a solid foundation.</p>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors">{t('method.phase1.title', language)}</h3>
+                  <p className="text-gray-600 mb-6 leading-relaxed">{t('method.phase1.description', language)}</p>
                   <div className="flex items-center text-blue-600 font-semibold text-sm">
                     <div className="w-2 h-2 bg-blue-600 rounded-full mr-2"></div>
-                    WEEKS 1-2
+                    {t('method.phase1.timeline', language)}
                   </div>
                 </div>
               </div>
@@ -138,11 +138,11 @@ export default function MethodPage({ params }: PageProps) {
                   </div>
                 </div>
                 <div className="pt-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-orange-600 transition-colors">Concept</h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">Transform insights into clear brand strategy and compelling visual identity that resonates with your audience.</p>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-orange-600 transition-colors">{t('method.phase2.title', language)}</h3>
+                  <p className="text-gray-600 mb-6 leading-relaxed">{t('method.phase2.description', language)}</p>
                   <div className="flex items-center text-orange-600 font-semibold text-sm">
                     <div className="w-2 h-2 bg-orange-600 rounded-full mr-2"></div>
-                    WEEKS 3-5
+                    {t('method.phase2.timeline', language)}
                   </div>
                 </div>
               </div>
@@ -159,11 +159,11 @@ export default function MethodPage({ params }: PageProps) {
                   </div>
                 </div>
                 <div className="pt-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-green-600 transition-colors">Deploy</h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">Launch your digital presence with precision and performance optimization for maximum impact.</p>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-green-600 transition-colors">{t('method.phase3.title', language)}</h3>
+                  <p className="text-gray-600 mb-6 leading-relaxed">{t('method.phase3.description', language)}</p>
                   <div className="flex items-center text-green-600 font-semibold text-sm">
                     <div className="w-2 h-2 bg-green-600 rounded-full mr-2"></div>
-                    WEEKS 6-8
+                    {t('method.phase3.timeline', language)}
                   </div>
                 </div>
               </div>
@@ -180,11 +180,11 @@ export default function MethodPage({ params }: PageProps) {
                   </div>
                 </div>
                 <div className="pt-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-purple-600 transition-colors">Develop</h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">Continuous growth through optimization and strategic improvements that evolve with your business.</p>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-purple-600 transition-colors">{t('method.phase4.title', language)}</h3>
+                  <p className="text-gray-600 mb-6 leading-relaxed">{t('method.phase4.description', language)}</p>
                   <div className="flex items-center text-purple-600 font-semibold text-sm">
                     <div className="w-2 h-2 bg-purple-600 rounded-full mr-2"></div>
-                    ONGOING
+                    {t('method.phase4.timeline', language)}
                   </div>
                 </div>
               </div>
@@ -198,10 +198,10 @@ export default function MethodPage({ params }: PageProps) {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              How Each Phase Helps Your Business
+              {t('method.breakdown.title', language)}
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Deep dive into each phase of our Connect Method and see exactly how we help transform your business at every step.
+              {t('method.breakdown.subtitle', language)}
             </p>
           </div>
 
@@ -218,8 +218,8 @@ export default function MethodPage({ params }: PageProps) {
                       01
                     </div>
                     <div className="ml-6">
-                      <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Consult & Discover</h3>
-                      <p className="text-blue-600 text-lg">Foundation Phase • Weeks 1-2</p>
+                      <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">{t('method.phase1.detail.title', language)}</h3>
+                      <p className="text-blue-600 text-lg">{t('method.phase1.detail.subtitle', language)}</p>
                     </div>
                   </div>
                 </div>
@@ -230,14 +230,14 @@ export default function MethodPage({ params }: PageProps) {
                   <div className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
                     <h4 className="text-xl font-bold text-gray-900 mb-6 flex items-center">
                       <div className="w-6 h-6 bg-blue-600 rounded-full mr-3"></div>
-                      What We Do
+                      {t('method.phase1.what_we_do', language)}
                     </h4>
                     <div className="space-y-3">
                       {[
-                        'Business Heritage Interview',
-                        'Market Analysis & Competition Review', 
-                        'Brand Audit & Positioning',
-                        'Technical Assessment'
+                        t('method.phase1.activities.0', language),
+                        t('method.phase1.activities.1', language), 
+                        t('method.phase1.activities.2', language),
+                        t('method.phase1.activities.3', language)
                       ].map((item, index) => (
                         <div key={index} className="flex items-start">
                           <svg className="w-4 h-4 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -254,14 +254,14 @@ export default function MethodPage({ params }: PageProps) {
                     <div className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
                       <h4 className="text-xl font-bold text-gray-900 mb-6 flex items-center">
                         <div className="w-6 h-6 bg-green-600 rounded-full mr-3"></div>
-                        You Receive
+                        {t('method.phase1.you_receive', language)}
                       </h4>
                       <div className="space-y-3">
                         {[
-                          'Business Story Document',
-                          'Market Positioning Report',
-                          'Technical Roadmap', 
-                          'Strategic Direction Plan'
+                          t('method.phase1.deliverables.0', language),
+                          t('method.phase1.deliverables.1', language),
+                          t('method.phase1.deliverables.2', language), 
+                          t('method.phase1.deliverables.3', language)
                         ].map((item, index) => (
                           <div key={index} className="flex items-start">
                             <svg className="w-4 h-4 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -276,8 +276,7 @@ export default function MethodPage({ params }: PageProps) {
                     {/* Quote/Details */}
                     <div className="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-600">
                       <p className="text-blue-800 italic leading-relaxed">
-                        "The first phase focuses on understanding your business heritage, story, and market position. 
-                        This phase creates the foundation for all future work."
+                        "{t('method.phase1.quote', language)}"
                       </p>
                     </div>
                   </div>
@@ -297,8 +296,8 @@ export default function MethodPage({ params }: PageProps) {
                       02
                     </div>
                     <div className="ml-6">
-                      <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Concept & Design</h3>
-                      <p className="text-blue-600 text-lg">Strategy Phase • Weeks 3-5</p>
+                      <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">{t('method.phase2.detail.title', language)}</h3>
+                      <p className="text-blue-600 text-lg">{t('method.phase2.detail.subtitle', language)}</p>
                     </div>
                   </div>
                 </div>
@@ -309,14 +308,14 @@ export default function MethodPage({ params }: PageProps) {
                   <div className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
                     <h4 className="text-xl font-bold text-gray-900 mb-6 flex items-center">
                       <div className="w-6 h-6 bg-blue-600 rounded-full mr-3"></div>
-                      What We Do
+                      {t('method.phase2.what_we_do', language)}
                     </h4>
                     <div className="space-y-3">
                       {[
-                        'Brand Story Development',
-                        'Website Architecture Design',
-                        'SEO Strategy Planning',
-                        'Visual Identity Creation'
+                        t('method.phase2.activities.0', language),
+                        t('method.phase2.activities.1', language),
+                        t('method.phase2.activities.2', language),
+                        t('method.phase2.activities.3', language)
                       ].map((item, index) => (
                         <div key={index} className="flex items-start">
                           <svg className="w-4 h-4 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -333,14 +332,14 @@ export default function MethodPage({ params }: PageProps) {
                     <div className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
                       <h4 className="text-xl font-bold text-gray-900 mb-6 flex items-center">
                         <div className="w-6 h-6 bg-green-600 rounded-full mr-3"></div>
-                        You Receive
+                        {t('method.phase2.you_receive', language)}
                       </h4>
                       <div className="space-y-3">
                         {[
-                          'Brand Messaging Guide',
-                          'Website Wireframes & Design',
-                          'SEO Strategy Document',
-                          'Content Calendar'
+                          t('method.phase2.deliverables.0', language),
+                          t('method.phase2.deliverables.1', language),
+                          t('method.phase2.deliverables.2', language),
+                          t('method.phase2.deliverables.3', language)
                         ].map((item, index) => (
                           <div key={index} className="flex items-start">
                             <svg className="w-4 h-4 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -355,8 +354,7 @@ export default function MethodPage({ params }: PageProps) {
                     {/* Quote/Details */}
                     <div className="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-600">
                       <p className="text-blue-800 italic leading-relaxed">
-                        "The design phase develops your brand story and creates visual identity that resonates with your target audience. 
-                        This phase includes everything from wireframes to SEO strategy."
+                        "{t('method.phase2.quote', language)}"
                       </p>
                     </div>
                   </div>
@@ -376,8 +374,8 @@ export default function MethodPage({ params }: PageProps) {
                       03
                     </div>
                     <div className="ml-6">
-                      <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Deploy & Launch</h3>
-                      <p className="text-blue-600 text-lg">Implementation Phase • Weeks 6-8</p>
+                      <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">{t('method.phase3.detail.title', language)}</h3>
+                      <p className="text-blue-600 text-lg">{t('method.phase3.detail.subtitle', language)}</p>
                     </div>
                   </div>
                 </div>
@@ -388,14 +386,14 @@ export default function MethodPage({ params }: PageProps) {
                   <div className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
                     <h4 className="text-xl font-bold text-gray-900 mb-6 flex items-center">
                       <div className="w-6 h-6 bg-blue-600 rounded-full mr-3"></div>
-                      What We Do
+                      {t('method.phase3.what_we_do', language)}
                     </h4>
                     <div className="space-y-3">
                       {[
-                        'Full Website Development',
-                        'Security & Performance Optimization',
-                        'SEO Implementation',
-                        'Content Integration'
+                        t('method.phase3.activities.0', language),
+                        t('method.phase3.activities.1', language),
+                        t('method.phase3.activities.2', language),
+                        t('method.phase3.activities.3', language)
                       ].map((item, index) => (
                         <div key={index} className="flex items-start">
                           <svg className="w-4 h-4 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -412,14 +410,14 @@ export default function MethodPage({ params }: PageProps) {
                     <div className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
                       <h4 className="text-xl font-bold text-gray-900 mb-6 flex items-center">
                         <div className="w-6 h-6 bg-green-600 rounded-full mr-3"></div>
-                        You Receive
+                        {t('method.phase3.you_receive', language)}
                       </h4>
                       <div className="space-y-3">
                         {[
-                          'Live Professional Website',
-                          'Google Analytics Setup',
-                          'SSL Certificate & Security',
-                          'Training Materials'
+                          t('method.phase3.deliverables.0', language),
+                          t('method.phase3.deliverables.1', language),
+                          t('method.phase3.deliverables.2', language),
+                          t('method.phase3.deliverables.3', language)
                         ].map((item, index) => (
                           <div key={index} className="flex items-start">
                             <svg className="w-4 h-4 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -434,8 +432,7 @@ export default function MethodPage({ params }: PageProps) {
                     {/* Quote/Details */}
                     <div className="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-600">
                       <p className="text-blue-800 italic leading-relaxed">
-                        "Launch phase focuses on technical excellence and search visibility. We ensure your website is fast, secure, 
-                        and optimized for Finnish search patterns while maintaining authentic storytelling."
+                        "{t('method.phase3.quote', language)}"
                       </p>
                     </div>
                   </div>
@@ -455,8 +452,8 @@ export default function MethodPage({ params }: PageProps) {
                       04
                     </div>
                     <div className="ml-6">
-                      <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Develop & Grow</h3>
-                      <p className="text-blue-600 text-lg">Growth Phase • Ongoing</p>
+                      <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">{t('method.phase4.detail.title', language)}</h3>
+                      <p className="text-blue-600 text-lg">{t('method.phase4.detail.subtitle', language)}</p>
                     </div>
                   </div>
                 </div>
@@ -467,14 +464,14 @@ export default function MethodPage({ params }: PageProps) {
                   <div className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
                     <h4 className="text-xl font-bold text-gray-900 mb-6 flex items-center">
                       <div className="w-6 h-6 bg-blue-600 rounded-full mr-3"></div>
-                      What We Do
+                      {t('method.phase4.what_we_do', language)}
                     </h4>
                     <div className="space-y-3">
                       {[
-                        'Performance Monitoring',
-                        'Content Strategy Evolution',
-                        'Feature Enhancement',
-                        'Market Adaptation'
+                        t('method.phase4.activities.0', language),
+                        t('method.phase4.activities.1', language),
+                        t('method.phase4.activities.2', language),
+                        t('method.phase4.activities.3', language)
                       ].map((item, index) => (
                         <div key={index} className="flex items-start">
                           <svg className="w-4 h-4 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -491,14 +488,14 @@ export default function MethodPage({ params }: PageProps) {
                     <div className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
                       <h4 className="text-xl font-bold text-gray-900 mb-6 flex items-center">
                         <div className="w-6 h-6 bg-green-600 rounded-full mr-3"></div>
-                        You Receive
+                        {t('method.phase4.you_receive', language)}
                       </h4>
                       <div className="space-y-3">
                         {[
-                          'Monthly Performance Reports',
-                          'New Content Recommendations',
-                          'Technical Updates',
-                          'Strategic Growth Guidance'
+                          t('method.phase4.deliverables.0', language),
+                          t('method.phase4.deliverables.1', language),
+                          t('method.phase4.deliverables.2', language),
+                          t('method.phase4.deliverables.3', language)
                         ].map((item, index) => (
                           <div key={index} className="flex items-start">
                             <svg className="w-4 h-4 text-green-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -513,8 +510,7 @@ export default function MethodPage({ params }: PageProps) {
                     {/* Quote/Details */}
                     <div className="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-600">
                       <p className="text-blue-800 italic leading-relaxed">
-                        "Development never stops. We continuously optimize your digital presence based on real user data and market changes, 
-                        ensuring your story stays relevant and your business keeps growing."
+                        "{t('method.phase4.quote', language)}"
                       </p>
                     </div>
                   </div>
@@ -532,27 +528,26 @@ export default function MethodPage({ params }: PageProps) {
             ctaVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Ready to Experience Our Method?
+              {t('method.cta.title', language)}
             </h2>
             
-            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-              Let's start with a <span className="text-white font-semibold">free consultation</span> to see how our method 
-              can transform your business and create a roadmap for digital success.
-            </p>
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto" dangerouslySetInnerHTML={{
+              __html: t('method.cta.subtitle', language)
+            }}></p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button 
                 onClick={handleConnect}
                 className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
               >
-                Start Your Transformation
+                {t('method.cta.start', language)}
               </button>
               
               <Link
                 href={`/${language.toLowerCase()}/tarinat`}
                 className="border border-white text-white hover:bg-white hover:text-gray-900 font-semibold py-3 px-8 rounded-lg transition-colors"
               >
-                See Success Stories
+                {t('method.cta.stories', language)}
               </Link>
             </div>
           </div>

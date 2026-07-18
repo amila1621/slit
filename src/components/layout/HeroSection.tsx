@@ -34,6 +34,10 @@ export function HeroSection({ language }: HeroSectionProps) {
     setShowContactForm(true);
   };
 
+  const handleConnectionAnimation = () => {
+    setShowConnections(true);
+  };
+
   const handleCloseContactForm = () => {
     setShowContactForm(false);
   };
@@ -45,38 +49,78 @@ export function HeroSection({ language }: HeroSectionProps) {
       <SimpleParticles className="opacity-80 absolute inset-0" showLines={showConnections} />
       
       {/* Centered Content */}
-      <div className="relative z-10 w-full max-w-4xl mx-auto px-8">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-8">
         <div className="text-center space-y-2">
           
-          {/* Title - 3 Sections */}
-          <div className="space-y-4">
-            <div className={`flex flex-col md:flex-row md:justify-center md:gap-8 text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight transition-all duration-800 ease-out delay-200 ${
+          {/* Title with Image in Center */}
+          <div className="space-y-8">
+            <div className={`flex flex-col lg:flex-row lg:items-center lg:justify-center lg:gap-8 transition-all duration-800 ease-out delay-200 ${
               isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
             }`}>
-              <h1 className="text-center">{t('home.hero.line1', language)}</h1>
-              <h1 className="text-center">{t('home.hero.line2', language)}</h1>
+              <div className="text-center bg-white/60 backdrop-blur-sm rounded-xl p-8 shadow-lg border border-gray-200/60 hover:shadow-xl transition-shadow duration-300 lg:flex-1">
+                <h1 className="text-lg md:text-xl lg:text-2xl font-extrabold text-gray-800 leading-tight tracking-tight">
+                  {t('home.hero.line1', language)}
+                </h1>
+              </div>
+              
+              {/* Image in Center */}
+              <div className={`relative w-full max-w-sm mx-auto lg:flex-shrink-0 transition-all duration-800 ease-out delay-400 ${
+                isLoaded ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
+              }`}>
+                {heroImage && (
+                  <Image
+                    src={heroImage}
+                    alt="Connect Digital Agency Hero"
+                    width={300}
+                    height={225}
+                    className="w-full h-auto rounded-lg"
+                    priority
+                  />
+                )}
+              </div>
+              
+              <div className="text-center bg-white/60 backdrop-blur-sm rounded-xl p-8 shadow-lg border border-gray-200/60 hover:shadow-xl transition-shadow duration-300 lg:flex-1">
+                <h1 className="text-lg md:text-xl lg:text-2xl font-extrabold text-gray-800 leading-tight tracking-tight">
+                  {t('home.hero.line2', language)}
+                </h1>
+              </div>
             </div>
-            <h1 className={`text-2xl md:text-3xl lg:text-4xl font-bold text-center transition-all duration-800 ease-out delay-400 ${
+            
+            {/* Connection Visual */}
+            <div className={`flex items-center justify-center transition-all duration-800 ease-out delay-600 cursor-pointer ${
+              isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+            }`} onClick={handleConnectionAnimation}>
+              <div className="flex items-center gap-4 hover:scale-105 transition-transform duration-200">
+                <div className="w-16 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600"></div>
+                
+                {/* Power Button Icon */}
+                <div className="w-8 h-8 flex items-center justify-center bg-gradient-to-r from-blue-500 to-blue-700 rounded-full shadow-lg hover:shadow-xl transition-shadow duration-200">
+                  <svg 
+                    width="16" 
+                    height="16" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="white" 
+                    strokeWidth="2.5" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                    className={showConnections ? "animate-pulse" : ""}
+                  >
+                    <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                    <line x1="12" y1="2" x2="12" y2="12"></line>
+                  </svg>
+                </div>
+                
+                <div className="w-16 h-0.5 bg-gradient-to-r from-blue-600 to-blue-400"></div>
+              </div>
+            </div>
+            
+            {/* Connect Phrase */}
+            <h1 className={`text-3xl md:text-4xl lg:text-5xl font-black text-center transition-all duration-800 ease-out delay-800 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 bg-clip-text text-transparent tracking-tight ${
               isLoaded ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
-            }`} style={{color: '#1E3A8A'}}>
+            }`}>
               {t('home.hero.line3', language)}
             </h1>
-          </div>
-          
-          {/* Image */}
-          <div className={`relative w-full max-w-md mx-auto transition-all duration-800 ease-out delay-600 ${
-            isLoaded ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
-          }`}>
-            {heroImage && (
-              <Image
-                src={heroImage}
-                alt="Connect Digital Agency Hero"
-                width={400}
-                height={300}
-                className="w-full h-auto rounded-lg"
-                priority
-              />
-            )}
           </div>
           
           {/* Subtitle and Description */}

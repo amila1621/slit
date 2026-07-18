@@ -159,7 +159,7 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
           const currentEndX = connection.from.x + (dx * animationProgress);
           const currentEndY = connection.from.y + (dy * animationProgress);
           
-          const opacity = (1 - (connection.distance / 300)) * 0.7;
+          const opacity = (1 - (connection.distance / 200)) * 0.3 * animationProgress; // Fade in based on distance and progress
           ctx.save();
           ctx.globalAlpha = opacity;
           ctx.beginPath();

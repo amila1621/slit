@@ -11,7 +11,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Connect - Digital Agency",
-  description: "The Finnish digital agency where software engineering meets storytelling",
+  description: "The digital agency where software engineering meets storytelling",
 };
 
 export default function RootLayout({

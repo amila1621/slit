@@ -3,6 +3,7 @@
 import { useScrollAnimation, useStaggeredScrollAnimation } from '@/hooks/useScrollAnimation';
 import { t } from '@/lib/i18n';
 import type { Language } from '@/types/database';
+import { TestimonialSlider } from '@/components/ui/TestimonialSlider';
 
 interface WhyChooseConnectSectionProps {
   language: Language;
@@ -130,38 +131,12 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
         </div>
 
 
-        {/* Testimonial Grid */}
-        <div ref={testimonialsRef} className={`mt-16 grid md:grid-cols-2 gap-8 transition-all duration-800 ease-out ${
-          testimonialsVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
-        }`}>
-          <div className="bg-white rounded-lg p-6 shadow-lg">
-            <blockquote className="text-gray-700 mb-4 italic">
-              "Connect understood our Finnish values from day one. They didn't try to change 
-              who we are - they helped us express it better online."
-            </blockquote>
-            <div className="flex items-center space-x-4">
-              <div className="w-10 h-10 bg-gray-300 rounded-full"></div>
-              <div>
-                <p className="font-semibold text-gray-900">Jukka Manner</p>
-                <p className="text-sm text-gray-600">CEO, Nordic Consulting</p>
-              </div>
-            </div>
-          </div>
-          
-          <div className="bg-white rounded-lg p-6 shadow-lg">
-            <blockquote className="text-gray-700 mb-4 italic">
-              "The technical quality is exceptional, but what sets them apart is their 
-              deep understanding of Finnish business culture."
-            </blockquote>
-            <div className="flex items-center space-x-4">
-              <div className="w-10 h-10 bg-gray-300 rounded-full"></div>
-              <div>
-                <p className="font-semibold text-gray-900">Sanna Korhonen</p>
-                <p className="text-sm text-gray-600">Founder, Helsinki Designs</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Testimonial Slider */}
+        <TestimonialSlider 
+          ref={testimonialsRef} 
+          isVisible={testimonialsVisible}
+          language={language}
+        />
       </div>
     </section>
   );
