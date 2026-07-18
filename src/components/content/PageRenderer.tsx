@@ -2,6 +2,7 @@
 
 import { Language } from '@/types/database';
 import { formatDate } from '@/lib/utils';
+import { sanitizeHtml } from '@/lib/sanitize';
 
 interface ContentData {
   id: string;
@@ -77,7 +78,7 @@ export function PageRenderer({ content, data, language }: PageRendererProps) {
               {section.content && (
                 <div 
                   className="prose prose-lg max-w-none"
-                  dangerouslySetInnerHTML={{ __html: section.content }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(section.content) }}
                 />
               )}
               
@@ -96,8 +97,8 @@ export function PageRenderer({ content, data, language }: PageRendererProps) {
           // Render simple content body
           <div 
             className="prose prose-lg max-w-none"
-            dangerouslySetInnerHTML={{ 
-              __html: data.body || data.content || content.data 
+            dangerouslySetInnerHTML={{
+              __html: sanitizeHtml(data.body || data.content || content.data)
             }}
           />
         )}

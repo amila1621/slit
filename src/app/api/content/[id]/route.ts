@@ -10,8 +10,20 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await getServerSession(authOptions);
+
+    if (
+      !session?.user ||
+      (session.user.role !== 'ADMIN' && session.user.role !== 'EDITOR')
+    ) {
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 401 }
+      );
+    }
+
     const { id } = await params;
-    
+
     const content = await prisma.content.findUnique({
       where: { id },
       include: {
@@ -62,7 +74,10 @@ export async function PUT(
   try {
     const session = await getServerSession(authOptions);
     
-    if (!session?.user?.id) {
+    if (
+      !session?.user?.id ||
+      (session.user.role !== 'ADMIN' && session.user.role !== 'EDITOR')
+    ) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }
@@ -163,7 +178,10 @@ export async function DELETE(
   try {
     const session = await getServerSession(authOptions);
     
-    if (!session?.user?.id) {
+    if (
+      !session?.user?.id ||
+      (session.user.role !== 'ADMIN' && session.user.role !== 'EDITOR')
+    ) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }

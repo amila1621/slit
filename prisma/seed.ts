@@ -5,9 +5,15 @@ const prisma = new PrismaClient();
 
 async function main() {
   console.log('🌱 Seeding database...');
-  
+
   // Create default admin user
-  const hashedPassword = await bcrypt.hash('***REDACTED_PASSWORD***', 12);
+  const seedAdminPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!seedAdminPassword) {
+    throw new Error(
+      'SEED_ADMIN_PASSWORD environment variable is not set. Refusing to seed a default admin user without an explicitly chosen password.'
+    );
+  }
+  const hashedPassword = await bcrypt.hash(seedAdminPassword, 12);
   
   const admin = await prisma.user.upsert({
     where: { email: 'admin@connect.fi' },

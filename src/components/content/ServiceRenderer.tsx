@@ -2,6 +2,7 @@
 
 import { Language } from '@/types/database';
 import { t } from '@/lib/i18n';
+import { sanitizeHtml } from '@/lib/sanitize';
 import Link from 'next/link';
 
 interface ContentData {
@@ -66,7 +67,7 @@ export function ServiceRenderer({ content, data, language }: ServiceRendererProp
               </h2>
               <div 
                 className="prose prose-lg max-w-none text-center"
-                dangerouslySetInnerHTML={{ __html: data.overview.content }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.overview.content) }}
               />
             </div>
           )}
@@ -82,7 +83,7 @@ export function ServiceRenderer({ content, data, language }: ServiceRendererProp
                   <div key={index} className="bg-white rounded-lg shadow-lg p-6">
                     {feature.icon && (
                       <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                        <div dangerouslySetInnerHTML={{ __html: feature.icon }} />
+                        <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(feature.icon) }} />
                       </div>
                     )}
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">

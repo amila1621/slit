@@ -3,6 +3,7 @@
 import { Language } from '@/types/database';
 import { formatDate } from '@/lib/utils';
 import { t } from '@/lib/i18n';
+import { sanitizeHtml } from '@/lib/sanitize';
 
 interface ContentData {
   id: string;
@@ -98,8 +99,8 @@ export function BlogRenderer({ content, data, language }: BlogRendererProps) {
       {/* Content Body */}
       <div className="prose prose-lg max-w-none mb-12">
         <div 
-          dangerouslySetInnerHTML={{ 
-            __html: data.body || data.content || content.data 
+          dangerouslySetInnerHTML={{
+            __html: sanitizeHtml(data.body || data.content || content.data)
           }}
         />
       </div>

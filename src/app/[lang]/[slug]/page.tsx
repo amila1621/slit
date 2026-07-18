@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLanguageFromCode, t } from '@/lib/i18n';
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/lib/database';
 import { ContentRenderer } from '@/components/content/ContentRenderer';
 
 interface PageProps {

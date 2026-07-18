@@ -7,6 +7,18 @@ import { contentSchema } from '@/lib/validations';
 // GET /api/content - List content
 export async function GET(request: NextRequest) {
   try {
+    const session = await getServerSession(authOptions);
+
+    if (
+      !session?.user ||
+      (session.user.role !== 'ADMIN' && session.user.role !== 'EDITOR')
+    ) {
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 401 }
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const type = searchParams.get('type');
     const language = searchParams.get('language') || 'FI';
@@ -59,14 +71,17 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
-    
-    if (!session?.user?.id) {
+
+    if (
+      !session?.user?.id ||
+      (session.user.role !== 'ADMIN' && session.user.role !== 'EDITOR')
+    ) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }
       );
     }
-    
+
     const body = await request.json();
     const validation = contentSchema.safeParse(body);
     
