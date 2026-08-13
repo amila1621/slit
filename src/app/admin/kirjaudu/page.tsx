@@ -81,7 +81,7 @@ export default function LoginPage() {
                 {...register('email')}
                 type="email"
                 className="mt-1 appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10"
-                placeholder="admin@connect.fi"
+                placeholder="email@example.com"
               />
               {errors.email && (
                 <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
@@ -114,11 +114,6 @@ export default function LoginPage() {
             </button>
           </div>
           
-          <div className="text-center">
-            <p className="text-xs text-gray-500">
-              Test user: admin@connect.fi / ***REDACTED_PASSWORD***
-            </p>
-          </div>
         </form>
       </div>
     </div>
