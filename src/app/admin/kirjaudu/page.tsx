@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { loginSchema, type LoginFormData } from '@/lib/validations';
+import { site } from '@/config/site';
 
 export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -55,7 +56,7 @@ export default function LoginPage() {
       <div className="max-w-md w-full space-y-8">
         <div>
           <h1 className="text-center text-3xl font-bold text-gray-900">
-            Connect
+            {site.name}
           </h1>
           <h2 className="mt-4 text-center text-2xl font-semibold text-gray-700">
             Sign In
@@ -81,7 +82,7 @@ export default function LoginPage() {
                 {...register('email')}
                 type="email"
                 className="mt-1 appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10"
-                placeholder="admin@connect.fi"
+                placeholder="you@example.com"
               />
               {errors.email && (
                 <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
@@ -112,12 +113,6 @@ export default function LoginPage() {
             >
               {isLoading ? 'Signing in...' : 'Sign In'}
             </button>
-          </div>
-          
-          <div className="text-center">
-            <p className="text-xs text-gray-500">
-              Test user: admin@connect.fi / ***REDACTED_PASSWORD***
-            </p>
           </div>
         </form>
       </div>

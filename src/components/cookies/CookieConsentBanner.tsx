@@ -2,14 +2,12 @@
 
 import { useCookieConsent } from '@/contexts/CookieConsentContext';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export function CookieConsentBanner() {
   const { showBanner, acceptAll, rejectAll, openSettings } = useCookieConsent();
-  const pathname = usePathname();
-  
-  // Extract language from pathname
-  const language = pathname.split('/')[1] || 'en';
+  const { language, t } = useLanguage();
+  const langPrefix = language.toLowerCase();
 
   if (!showBanner) return null;
 
@@ -20,16 +18,15 @@ export function CookieConsentBanner() {
           {/* Content */}
           <div className="flex-1">
             <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              We value your privacy
+              {t('cookie.banner.title')}
             </h3>
             <p className="text-gray-700 text-sm leading-relaxed">
-              We use cookies to enhance your browsing experience, analyze site traffic, and provide personalized content. 
-              Some cookies are essential for the site to function, while others help us improve our services.{' '}
+              {t('cookie.banner.text')}{' '}
               <Link 
-                href={`/${language}/cookies`}
-                className="text-blue-600 hover:text-blue-800 underline"
+                href={`/${langPrefix}/cookies`}
+                className="text-brand-600 hover:text-brand-800 underline"
               >
-                Learn more about our cookie policy
+                {t('cookie.banner.learn_more')}
               </Link>
             </p>
           </div>
@@ -40,19 +37,19 @@ export function CookieConsentBanner() {
               onClick={openSettings}
               className="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium"
             >
-              Customize
+              {t('cookie.customize')}
             </button>
             <button
               onClick={rejectAll}
               className="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium"
             >
-              Reject All
+              {t('cookie.reject_all')}
             </button>
             <button
               onClick={acceptAll}
-              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
+              className="px-6 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors text-sm font-medium"
             >
-              Accept All
+              {t('cookie.accept_all')}
             </button>
           </div>
         </div>

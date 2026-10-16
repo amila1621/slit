@@ -1,6 +1,6 @@
 'use client';
 
-import { Language } from '@/types/database';
+import { Language, ContentFields } from '@/types/database';
 import { formatDate } from '@/lib/utils';
 import { sanitizeHtml } from '@/lib/sanitize';
 
@@ -26,7 +26,7 @@ interface ContentData {
 
 interface PageRendererProps {
   content: ContentData;
-  data: any;
+  data: ContentFields;
   language: Language;
 }
 
@@ -55,6 +55,7 @@ export function PageRenderer({ content, data, language }: PageRendererProps) {
       {/* Hero Image */}
       {data.heroImage && (
         <div className="mb-12">
+          {/* eslint-disable-next-line @next/next/no-img-element -- CMS image URLs can point at any host, so next/image remotePatterns cannot cover them */}
           <img
             src={data.heroImage}
             alt={data.heroImageAlt || content.title}
@@ -67,7 +68,7 @@ export function PageRenderer({ content, data, language }: PageRendererProps) {
       <div className="prose prose-lg max-w-none">
         {data.sections ? (
           // Render structured content with sections
-          data.sections.map((section: any, index: number) => (
+          data.sections.map((section, index) => (
             <section key={index} className="mb-12">
               {section.heading && (
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
@@ -84,6 +85,7 @@ export function PageRenderer({ content, data, language }: PageRendererProps) {
               
               {section.image && (
                 <div className="my-8">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- CMS image URLs can point at any host, so next/image remotePatterns cannot cover them */}
                   <img
                     src={section.image}
                     alt={section.imageAlt || section.heading || ''}
@@ -106,16 +108,16 @@ export function PageRenderer({ content, data, language }: PageRendererProps) {
 
       {/* Call to Action */}
       {data.cta && (
-        <div className="mt-16 bg-blue-50 rounded-lg p-8 text-center">
-          <h3 className="text-2xl font-bold text-blue-900 mb-4">
+        <div className="mt-16 bg-brand-50 rounded-lg p-8 text-center">
+          <h3 className="text-2xl font-bold text-brand-900 mb-4">
             {data.cta.title}
           </h3>
-          <p className="text-blue-800 mb-6">
+          <p className="text-brand-800 mb-6">
             {data.cta.description}
           </p>
           <a
             href={data.cta.link}
-            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
+            className="inline-block bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
           >
             {data.cta.buttonText}
           </a>

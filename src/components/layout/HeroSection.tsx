@@ -6,6 +6,7 @@ import { SimpleParticles } from '@/components/effects/SimpleParticles';
 import { ContactModal } from '@/components/forms/SlidingContactForm';
 import { t } from '@/lib/i18n';
 import type { Language } from '@/types/database';
+import { site } from '@/config/site';
 
 interface HeroSectionProps {
   language: Language;
@@ -43,7 +44,7 @@ export function HeroSection({ language }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative bg-gradient-to-br from-slate-50 to-gray-100 min-h-[600px] pt-20 pb-20 flex items-center justify-center overflow-hidden">
+    <section className="relative bg-gradient-to-br from-brand-50 to-gray-100 min-h-[600px] pt-20 pb-20 flex items-center justify-center overflow-hidden">
       
       {/* Background Animation */}
       <SimpleParticles className="opacity-80 absolute inset-0" showLines={showConnections} />
@@ -70,7 +71,7 @@ export function HeroSection({ language }: HeroSectionProps) {
                 {heroImage && (
                   <Image
                     src={heroImage}
-                    alt="Connect Digital Agency Hero"
+                    alt={site.name}
                     width={300}
                     height={225}
                     className="w-full h-auto rounded-lg"
@@ -91,10 +92,10 @@ export function HeroSection({ language }: HeroSectionProps) {
               isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
             }`} onClick={handleConnectionAnimation}>
               <div className="flex items-center gap-4 hover:scale-105 transition-transform duration-200">
-                <div className="w-16 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600"></div>
+                <div className="w-16 h-0.5 bg-gradient-to-r from-brand-400 to-brand-600"></div>
                 
                 {/* Power Button Icon */}
-                <div className="w-8 h-8 flex items-center justify-center bg-gradient-to-r from-blue-500 to-blue-700 rounded-full shadow-lg hover:shadow-xl transition-shadow duration-200">
+                <div className="w-8 h-8 flex items-center justify-center bg-gradient-to-r from-brand-500 to-brand-700 rounded-full shadow-lg hover:shadow-xl transition-shadow duration-200">
                   <svg 
                     width="16" 
                     height="16" 
@@ -111,12 +112,12 @@ export function HeroSection({ language }: HeroSectionProps) {
                   </svg>
                 </div>
                 
-                <div className="w-16 h-0.5 bg-gradient-to-r from-blue-600 to-blue-400"></div>
+                <div className="w-16 h-0.5 bg-gradient-to-r from-brand-600 to-brand-400"></div>
               </div>
             </div>
             
             {/* Connect Phrase */}
-            <h1 className={`text-3xl md:text-4xl lg:text-5xl font-black text-center transition-all duration-800 ease-out delay-800 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 bg-clip-text text-transparent tracking-tight ${
+            <h1 className={`text-3xl md:text-4xl lg:text-5xl font-black text-center transition-all duration-800 ease-out delay-800 bg-gradient-to-r from-brand-600 via-brand-700 to-brand-800 bg-clip-text text-transparent tracking-tight ${
               isLoaded ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
             }`}>
               {t('home.hero.line3', language)}
@@ -130,11 +131,6 @@ export function HeroSection({ language }: HeroSectionProps) {
             }`}>
               {t('home.hero.subtitle', language)}
             </p>
-            {/* <p className={`text-base text-gray-500 transition-all duration-800 ease-out delay-1000 ${
-              isLoaded ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
-            }`}>
-              {t('home.hero.description', language)}
-            </p> */}
           </div>
           
           {/* Connect Button */}
@@ -142,8 +138,8 @@ export function HeroSection({ language }: HeroSectionProps) {
             isLoaded ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
           }`}>
             <button 
-              className="bg-blue-800 hover:bg-blue-900 text-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors" 
-              style={{backgroundColor: '#1E3A8A'}}
+              className="bg-brand-800 hover:bg-brand-900 text-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors" 
+              style={{backgroundColor: '#0327CD'}}
               onClick={handleConnect}
             >
               {showConnections ? t('home.hero.cta.connected', language) : t('home.hero.cta', language)}

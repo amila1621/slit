@@ -20,8 +20,6 @@ export function ServiceIcon({ iconSvg, className = "w-8 h-8", animated = false }
     const pathData = pathMatch[1];
     const strokeWidth = strokeWidthMatch ? parseInt(strokeWidthMatch[1]) : 2;
     
-    const animationClass = animated ? 'animate-bounce-slow' : '';
-    
     return (
       <>
         <style jsx>{`

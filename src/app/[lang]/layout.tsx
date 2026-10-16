@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { getLanguageFromCode, t } from '@/lib/i18n';
+import { site } from '@/config/site';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { CookieConsentProvider } from '@/contexts/CookieConsentContext';
 import { Navigation } from '@/components/layout/Navigation';
@@ -14,27 +15,33 @@ export async function generateMetadata({
   const { lang } = await params;
   const language = getLanguageFromCode(lang);
   
+  const title = `${site.name} – ${t('meta.tagline', language)}`;
+  const description = t('meta.description', language);
+
   return {
     title: {
-      default: 'Silt Digital - ' + t('home.hero.description', language),
-      template: '%s | Silt Digital'
+      default: title,
+      template: `%s | ${site.name}`,
     },
-    description: t('home.hero.subtitle', language),
-    keywords: language === 'FI' ? 
-      'digitaalinen toimisto, web-suunnittelu, Helsinki, Suomi, verkkosivut' :
-      'digital agency, web design, Helsinki, Finland, websites',
+    description,
+    ...(site.url && {
+      alternates: {
+        canonical: `${site.url}/${lang}`,
+        languages: { fi: `${site.url}/fi`, en: `${site.url}/en`, sv: `${site.url}/sv` },
+      },
+    }),
     openGraph: {
-      title: 'Silt Digital - ' + t('home.hero.description', language),
-      description: t('home.hero.subtitle', language),
-      url: `https://connect.fi/${lang}`,
-      siteName: 'Silt Digital',
-      locale: language === 'FI' ? 'fi_FI' : language === 'SV' ? 'sv_SE' : 'en_US',
+      title,
+      description,
+      ...(site.url && { url: `${site.url}/${lang}` }),
+      siteName: site.name,
+      locale: language === 'FI' ? 'fi_FI' : language === 'SV' ? 'sv_FI' : 'en_US',
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Silt Digital - ' + t('home.hero.description', language),
-      description: t('home.hero.subtitle', language),
+      title,
+      description,
     },
     robots: {
       index: true,

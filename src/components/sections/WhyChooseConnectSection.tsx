@@ -3,7 +3,6 @@
 import { useScrollAnimation, useStaggeredScrollAnimation } from '@/hooks/useScrollAnimation';
 import { t } from '@/lib/i18n';
 import type { Language } from '@/types/database';
-import { TestimonialSlider } from '@/components/ui/TestimonialSlider';
 
 interface WhyChooseConnectSectionProps {
   language: Language;
@@ -17,7 +16,7 @@ interface Advantage {
   detailKeys: string[];
 }
 
-const getAdvantages = (language: Language): Advantage[] => [
+const getAdvantages = (): Advantage[] => [
   {
     id: 1,
     titleKey: "why.mistake1.title",
@@ -75,22 +74,18 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
     staggerDelay: 200, 
     delay: 300 
   });
-  const { elementRef: testimonialsRef, isVisible: testimonialsVisible } = useScrollAnimation({ 
-    threshold: 0.3, 
-    delay: 600 
-  });
   
-  const advantages = getAdvantages(language);
+  const advantages = getAdvantages();
 
   return (
-    <section className="py-20 px-4" style={{backgroundColor: '#F8FAFC'}}>
+    <section className="py-20 px-4" style={{backgroundColor: '#E7F8FC'}}>
       <div className="container mx-auto max-w-6xl">
         <div ref={headerRef} className="text-center mb-16">
           <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 transition-all duration-800 ease-out ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
             {t('why.title', language)}{' '}
-            <span style={{color: '#1E3A8A'}}>{t('why.title.highlight', language)}</span>
+            <span style={{color: '#0327CD'}}>{t('why.title.highlight', language)}</span>
           </h2>
           <p className={`text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed transition-all duration-800 ease-out delay-300 ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
@@ -100,7 +95,7 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
         </div>
 
         {/* Advantages Grid */}
-        <div ref={advantagesRef} className="grid md:grid-cols-2 gap-8 mb-16">
+        <div ref={advantagesRef} className="grid md:grid-cols-2 gap-8">
           {advantages.map((advantage, index) => (
             <div 
               key={advantage.id}
@@ -121,7 +116,7 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
               <ul className="space-y-3">
                 {advantage.detailKeys.map((detailKey, index) => (
                   <li key={index} className="flex items-start space-x-3">
-                    <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{backgroundColor: '#1E3A8A'}}></div>
+                    <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{backgroundColor: '#0327CD'}}></div>
                     <span className="text-gray-600">{t(detailKey, language)}</span>
                   </li>
                 ))}
@@ -129,14 +124,6 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
             </div>
           ))}
         </div>
-
-
-        {/* Testimonial Slider */}
-        <TestimonialSlider 
-          ref={testimonialsRef} 
-          isVisible={testimonialsVisible}
-          language={language}
-        />
       </div>
     </section>
   );

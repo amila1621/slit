@@ -1,6 +1,6 @@
 'use client';
 
-import { Language } from '@/types/database';
+import { Language, ContentFields } from '@/types/database';
 import { PageRenderer } from './PageRenderer';
 import { BlogRenderer } from './BlogRenderer';
 import { ServiceRenderer } from './ServiceRenderer';
@@ -32,10 +32,10 @@ interface ContentRendererProps {
 
 export function ContentRenderer({ content, language }: ContentRendererProps) {
   // Parse the JSON data
-  let parsedData = {};
+  let parsedData: ContentFields;
   try {
     parsedData = JSON.parse(content.data);
-  } catch (error) {
+  } catch {
     // Fallback to treating data as plain text
     parsedData = { body: content.data };
   }

@@ -24,7 +24,7 @@ export function YourStoryMattersSection({ language }: YourStoryMattersSectionPro
             <span className="inline-block">
               {t(`story.section.title.${titleVariation}`, language)}{'  '}
             </span>
-            <span className="inline-block ml-2" style={{color: '#1E3A8A'}}>
+            <span className="inline-block ml-2" style={{color: '#0327CD'}}>
                {t(`story.section.title.highlight.${titleVariation}`, language)}
             </span>
           </h2>
@@ -44,7 +44,7 @@ export function YourStoryMattersSection({ language }: YourStoryMattersSectionPro
           <div className="text-center">
             <div className="bg-gray-100 p-8 rounded-lg mb-6 relative">
               <div className="absolute top-4 right-4">
-                <span className="text-white px-3 py-1 rounded-full text-sm font-semibold" style={{backgroundColor: '#F97316'}}>
+                <span className="text-white px-3 py-1 rounded-full text-sm font-semibold" style={{backgroundColor: '#0C86D9'}}>
                   {t('story.before.label', language)}
                 </span>
               </div>
@@ -56,8 +56,8 @@ export function YourStoryMattersSection({ language }: YourStoryMattersSectionPro
                   <div className="w-12 h-12 bg-gray-400 rounded-full flex items-center justify-center">
                     <span className="text-white text-lg">💰</span>
                   </div>
-                  <div className="flex-1 h-8 rounded flex items-center px-3" style={{backgroundColor: '#FED7AA', color: '#D97706'}}>
-                    <span className="font-medium text-sm">Lowest Price</span>
+                  <div className="flex-1 h-8 rounded flex items-center px-3" style={{backgroundColor: '#88DAF0', color: '#0A6ED6'}}>
+                    <span className="font-medium text-sm">{t('story.before.badge', language)}</span>
                   </div>
                 </div>
               </div>
@@ -72,22 +72,22 @@ export function YourStoryMattersSection({ language }: YourStoryMattersSectionPro
 
           {/* After - Story-Driven */}
           <div className="text-center">
-            <div className="p-8 rounded-lg mb-6 relative" style={{background: 'linear-gradient(to bottom right, #EBF8FF, #DBEAFE)'}}>
+            <div className="p-8 rounded-lg mb-6 relative" style={{background: 'linear-gradient(to bottom right, #E7F8FC, #BCEBF6)'}}>
               <div className="absolute top-4 right-4">
-                <span className="text-white px-3 py-1 rounded-full text-sm font-semibold" style={{backgroundColor: '#1E3A8A'}}>
+                <span className="text-white px-3 py-1 rounded-full text-sm font-semibold" style={{backgroundColor: '#0327CD'}}>
                   {t('story.after.label', language)}
                 </span>
               </div>
               <div className="space-y-4">
-                <div className="h-4 rounded w-4/5 mx-auto" style={{backgroundColor: '#1E3A8A'}}></div>
-                <div className="h-3 rounded w-full" style={{backgroundColor: '#3B82F6'}}></div>
-                <div className="h-3 rounded w-3/4 mx-auto" style={{backgroundColor: '#3B82F6'}}></div>
+                <div className="h-4 rounded w-4/5 mx-auto" style={{backgroundColor: '#0327CD'}}></div>
+                <div className="h-3 rounded w-full" style={{backgroundColor: '#0C86D9'}}></div>
+                <div className="h-3 rounded w-3/4 mx-auto" style={{backgroundColor: '#0C86D9'}}></div>
                 <div className="flex items-center justify-center mt-6 space-x-2">
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{backgroundColor: '#1E3A8A'}}>
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{backgroundColor: '#0327CD'}}>
                     <span className="text-white text-lg">⭐</span>
                   </div>
-                  <div className="flex-1 h-8 rounded flex items-center px-3" style={{backgroundColor: '#BFDBFE', color: '#1E3A8A'}}>
-                    <span className="font-medium text-sm">Unique Value</span>
+                  <div className="flex-1 h-8 rounded flex items-center px-3" style={{backgroundColor: '#88DAF0', color: '#0327CD'}}>
+                    <span className="font-medium text-sm">{t('story.after.badge', language)}</span>
                   </div>
                 </div>
               </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { ContactModal } from '@/components/forms/SlidingContactForm';
 import { t } from '@/lib/i18n';
@@ -13,7 +13,6 @@ interface ReadyToConnectSectionProps {
 
 export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) {
   const [showContactForm, setShowContactForm] = useState(false);
-  const router = useRouter();
   const { elementRef: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.2 });
   const { elementRef: ctaRef, isVisible: ctaVisible } = useScrollAnimation({ threshold: 0.3, delay: 300 });
   const { elementRef: trustRef, isVisible: trustVisible } = useScrollAnimation({ threshold: 0.5, delay: 500 });
@@ -24,17 +23,6 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
 
   const handleCloseContactForm = () => {
     setShowContactForm(false);
-  };
-
-  const handleSuccessStories = () => {
-    const langPrefix = language.toLowerCase();
-    if (langPrefix === 'fi') {
-      router.push('/fi/tarinat');
-    } else if (langPrefix === 'sv') {
-      router.push('/sv/tarinat'); // Assuming same path for Swedish
-    } else {
-      router.push('/en/tarinat'); // Default to English
-    }
   };
 
   return (
@@ -64,16 +52,14 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
               onMouseEnter={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#F8FAFC'}} 
               onMouseLeave={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = 'white'}}
             >
-              {t('home.hero.cta', language)}
+              {t('ready.cta.primary', language)}
             </button>
-            <button 
-              className="border-2 border-white text-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors" 
-              onClick={handleSuccessStories}
-              onMouseEnter={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'white'; target.style.color = '#1E3A8A'}} 
-              onMouseLeave={(e) => {const target = e.target as HTMLButtonElement; target.style.backgroundColor = 'transparent'; target.style.color = 'white'}}
+            <Link
+              href={`/${language.toLowerCase()}/metodimme`}
+              className="border-2 border-white text-white hover:bg-white hover:text-brand-900 font-semibold py-3 px-10 rounded-lg text-lg transition-colors"
             >
-              {t('nav.stories', language)}
-            </button>
+              {t('ready.cta.secondary', language)}
+            </Link>
           </div>
           
           {/* Trust & No Pressure */}

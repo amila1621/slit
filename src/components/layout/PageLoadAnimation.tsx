@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { site } from '@/config/site';
 
 interface PageLoadAnimationProps {
   children: React.ReactNode;
@@ -39,20 +40,17 @@ export function PageLoadAnimation({
             {/* Inner spinning ring */}
             <div className="absolute top-0 left-0 w-20 h-20 border-4 border-transparent border-t-blue-800 rounded-full animate-spin"></div>
             {/* Center dot */}
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-blue-800 rounded-full animate-pulse"></div>
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-brand-800 rounded-full animate-pulse"></div>
           </div>
           
           {/* Loading text with typing effect */}
-          <div className="text-blue-800 font-semibold text-lg mb-2">
-            <span className="inline-block animate-pulse">Connect</span>
-          </div>
-          <div className="text-gray-600 text-sm">
-            <span className="inline-block animate-pulse animation-delay-200">Loading your story...</span>
+          <div className="text-brand-800 font-semibold text-lg mb-2">
+            <span className="inline-block animate-pulse">{site.name}</span>
           </div>
           
           {/* Progress indicator */}
           <div className="w-32 h-1 bg-gray-200 rounded-full mx-auto mt-6">
-            <div className="h-full bg-blue-800 rounded-full animate-loading-progress"></div>
+            <div className="h-full bg-brand-800 rounded-full animate-loading-progress"></div>
           </div>
         </div>
       </div>

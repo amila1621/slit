@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useCookieConsent } from '@/contexts/CookieConsentContext';
 import { CookieConsent, COOKIE_CATEGORIES, CookieCategory } from '@/types/cookies';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export function CookieSettingsModal() {
   const { 
@@ -16,8 +16,8 @@ export function CookieSettingsModal() {
     rejectAll 
   } = useCookieConsent();
   
-  const pathname = usePathname();
-  const language = pathname.split('/')[1] || 'en';
+  const { language, t } = useLanguage();
+  const langPrefix = language.toLowerCase();
   
   const [localConsent, setLocalConsent] = useState<CookieConsent>(consent);
 
@@ -63,7 +63,7 @@ export function CookieSettingsModal() {
           <div className="px-6 py-4 border-b border-gray-200">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-bold text-gray-900">
-                Cookie Preferences
+                {t('cookie.settings.title')}
               </h2>
               <button
                 onClick={closeSettings}
@@ -75,7 +75,7 @@ export function CookieSettingsModal() {
               </button>
             </div>
             <p className="text-gray-600 mt-2">
-              Manage your cookie preferences. You can enable or disable different types of cookies below.
+              {t('cookie.settings.intro')}
             </p>
           </div>
 
@@ -93,20 +93,20 @@ export function CookieSettingsModal() {
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
                           <h3 className="text-lg font-semibold text-gray-900">
-                            {info.name}
+                            {t(`cookie.cat.${category}.name`)}
                           </h3>
                           {isRequired && (
                             <span className="px-2 py-1 text-xs font-medium bg-gray-100 text-gray-700 rounded">
-                              Required
+                              {t('cookie.settings.required')}
                             </span>
                           )}
                         </div>
                         <p className="text-gray-600 mb-3">
-                          {info.description}
+                          {t(`cookie.cat.${category}.desc`)}
                         </p>
                         <div className="text-sm text-gray-500">
-                          <span className="font-medium">Examples: </span>
-                          {info.examples.join(', ')}
+                          <span className="font-medium">{t('cookie.settings.examples')} </span>
+                          {t(`cookie.cat.${category}.examples`)}
                         </div>
                       </div>
                       
@@ -114,9 +114,9 @@ export function CookieSettingsModal() {
                         <button
                           onClick={() => handleToggle(category)}
                           disabled={isRequired}
-                          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+                          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 ${
                             isEnabled 
-                              ? 'bg-blue-600' 
+                              ? 'bg-brand-600' 
                               : 'bg-gray-300'
                           } ${
                             isRequired 
@@ -138,26 +138,18 @@ export function CookieSettingsModal() {
             </div>
 
             {/* Additional Info */}
-            <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-              <h4 className="text-sm font-medium text-blue-900 mb-2">
-                Need more information?
+            <div className="mt-6 p-4 bg-brand-50 rounded-lg">
+              <h4 className="text-sm font-medium text-brand-900 mb-2">
+                {t('cookie.settings.more_info')}
               </h4>
-              <p className="text-sm text-blue-800">
-                Read our{' '}
-                <Link 
-                  href={`/${language}/cookies`}
-                  className="underline hover:no-underline"
-                >
-                  Cookie Policy
+              <p className="text-sm text-brand-800">
+                <Link href={`/${langPrefix}/cookies`} className="underline hover:no-underline">
+                  {t('footer.legal.cookies')}
                 </Link>
-                {' '}and{' '}
-                <Link 
-                  href={`/${language}/privacy`}
-                  className="underline hover:no-underline"
-                >
-                  Privacy Policy
+                {' · '}
+                <Link href={`/${langPrefix}/privacy`} className="underline hover:no-underline">
+                  {t('footer.legal.privacy')}
                 </Link>
-                {' '}for detailed information about our data practices.
               </p>
             </div>
           </div>
@@ -169,19 +161,19 @@ export function CookieSettingsModal() {
                 onClick={handleRejectAll}
                 className="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium"
               >
-                Reject All
+                {t('cookie.reject_all')}
               </button>
               <button
                 onClick={handleAcceptAll}
                 className="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium"
               >
-                Accept All
+                {t('cookie.accept_all')}
               </button>
               <button
                 onClick={handleSaveSettings}
-                className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
+                className="px-6 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors text-sm font-medium"
               >
-                Save Preferences
+                {t('cookie.settings.save')}
               </button>
             </div>
           </div>

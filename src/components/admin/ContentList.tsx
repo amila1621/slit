@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useSession, signOut } from 'next-auth/react';
 import Link from 'next/link';
+import { site } from '@/config/site';
 import { formatDate } from '@/lib/utils';
 
 interface ContentListProps {
@@ -77,7 +78,7 @@ export function ContentList({ contentType, title }: ContentListProps) {
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center">
               <Link href="/admin" className="text-2xl font-bold text-blue-600">
-                Connect
+                {site.name}
               </Link>
               <span className="ml-4 text-gray-500">Admin Panel</span>
               <span className="ml-2 text-gray-300">/</span>

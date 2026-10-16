@@ -5,6 +5,8 @@ import { useState, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { languages } from '@/lib/i18n';
+import { site } from '@/config/site';
+import { hasCaseStudies } from '@/data/caseStudies';
 
 export function Navigation() {
   const { language, t } = useLanguage();
@@ -33,7 +35,7 @@ export function Navigation() {
 
   const navigationItemsAfter = [
     { href: `/${currentLang}/metodimme`, label: t('nav.method') },
-    { href: `/${currentLang}/tarinat`, label: t('nav.stories') },
+    ...(hasCaseStudies ? [{ href: `/${currentLang}/tarinat`, label: t('nav.stories') }] : []),
     { href: `/${currentLang}/tietoa`, label: t('nav.about') },
     { href: `/${currentLang}/yhteystiedot`, label: t('nav.contact') },
   ];
@@ -41,8 +43,9 @@ export function Navigation() {
   const serviceItems = [
     { href: `/${currentLang}/verkkosivut`, label: t('nav.services.websites') },
     { href: `/${currentLang}/brandi`, label: t('nav.services.branding') },
-    { href: `/${currentLang}/digitaalinen-konsultointi`, label: t('nav.services.consulting') },
-    { href: `/${currentLang}/it-tuki`, label: t('nav.services.it_support') },
+    { href: `/${currentLang}/hakukoneoptimointi`, label: t('nav.services.seo') },
+    { href: `/${currentLang}/tekoaly`, label: t('nav.services.ai') },
+    { href: `/${currentLang}/muut-palvelut`, label: t('nav.services.other') },
   ];
 
   const isActivePath = (href: string) => {
@@ -56,8 +59,8 @@ export function Navigation() {
     <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
       <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
-        <Link href={`/${currentLang}`} className="text-2xl font-bold text-blue-600">
-          Silt Digital
+        <Link href={`/${currentLang}`} className="text-2xl font-bold text-brand-600">
+          {site.name}
         </Link>
 
         {/* Navigation Links */}
@@ -69,8 +72,8 @@ export function Navigation() {
               href={item.href}
               className={`transition-colors font-medium ${
                 isActivePath(item.href)
-                  ? 'text-blue-600 border-b-2 border-blue-600'
-                  : 'text-gray-700 hover:text-blue-600'
+                  ? 'text-brand-600 border-b-2 border-brand-600'
+                  : 'text-gray-700 hover:text-brand-600'
               }`}
             >
               {item.label}
@@ -83,7 +86,7 @@ export function Navigation() {
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            <button className="text-gray-700 hover:text-blue-600 transition-colors font-medium flex items-center py-2">
+            <button className="text-gray-700 hover:text-brand-600 transition-colors font-medium flex items-center py-2">
               {t('nav.services') || 'Services'}
               <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -101,7 +104,7 @@ export function Navigation() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                      className="block px-4 py-3 text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors"
                       onClick={() => setServicesDropdownOpen(false)}
                     >
                       {item.label}
@@ -119,8 +122,8 @@ export function Navigation() {
               href={item.href}
               className={`transition-colors font-medium ${
                 isActivePath(item.href)
-                  ? 'text-blue-600 border-b-2 border-blue-600'
-                  : 'text-gray-700 hover:text-blue-600'
+                  ? 'text-brand-600 border-b-2 border-brand-600'
+                  : 'text-gray-700 hover:text-brand-600'
               }`}
             >
               {item.label}
@@ -130,20 +133,23 @@ export function Navigation() {
 
         {/* Connect Button and Language Selector */}
         <div className="hidden md:flex items-center space-x-4">
-          <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors">
+          <Link
+            href={`/${currentLang}/yhteystiedot`}
+            className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors"
+          >
             {t('nav.connect')}
-          </button>
+          </Link>
           
           {/* Language Selector */}
           <div className="flex items-center space-x-2">
-            {Object.entries(languages).map(([code, name]) => (
+            {Object.keys(languages).map((code) => (
               <Link
                 key={code}
                 href={`/${code}`}
                 className={`px-2 py-1 rounded text-sm font-medium transition-colors ${
                   code.toUpperCase() === language
-                    ? 'bg-blue-600 text-white'
-                    : 'text-gray-600 hover:text-blue-600'
+                    ? 'bg-brand-600 text-white'
+                    : 'text-gray-600 hover:text-brand-600'
                 }`}
               >
                 {code.toUpperCase()}
@@ -181,8 +187,8 @@ export function Navigation() {
                   href={item.href}
                   className={`transition-colors font-medium ${
                     isActivePath(item.href)
-                      ? 'text-blue-600'
-                      : 'text-gray-700 hover:text-blue-600'
+                      ? 'text-brand-600'
+                      : 'text-gray-700 hover:text-brand-600'
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -199,8 +205,8 @@ export function Navigation() {
                     href={item.href}
                     className={`block py-2 pl-4 transition-colors ${
                       isActivePath(item.href)
-                        ? 'text-blue-600'
-                        : 'text-gray-600 hover:text-blue-600'
+                        ? 'text-brand-600'
+                        : 'text-gray-600 hover:text-brand-600'
                     }`}
                     onClick={() => setMobileMenuOpen(false)}
                   >
@@ -216,8 +222,8 @@ export function Navigation() {
                   href={item.href}
                   className={`transition-colors font-medium ${
                     isActivePath(item.href)
-                      ? 'text-blue-600'
-                      : 'text-gray-700 hover:text-blue-600'
+                      ? 'text-brand-600'
+                      : 'text-gray-700 hover:text-brand-600'
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -226,20 +232,24 @@ export function Navigation() {
               ))}
               
               {/* Mobile Connect Button */}
-              <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors text-center">
+              <Link
+                href={`/${currentLang}/yhteystiedot`}
+                className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors text-center"
+                onClick={() => setMobileMenuOpen(false)}
+              >
                 {t('nav.connect')}
-              </button>
+              </Link>
               
               {/* Mobile Language Selector */}
               <div className="flex items-center justify-center space-x-2 border-t pt-4">
-                {Object.entries(languages).map(([code, name]) => (
+                {Object.keys(languages).map((code) => (
                   <Link
                     key={code}
                     href={`/${code}`}
                     className={`px-3 py-2 rounded text-sm font-medium transition-colors ${
                       code.toUpperCase() === language
-                        ? 'bg-blue-600 text-white'
-                        : 'text-gray-600 hover:text-blue-600'
+                        ? 'bg-brand-600 text-white'
+                        : 'text-gray-600 hover:text-brand-600'
                     }`}
                     onClick={() => setMobileMenuOpen(false)}
                   >

@@ -11,7 +11,6 @@ interface UsePageLoadAnimationOptions {
 export function usePageLoadAnimation(options: UsePageLoadAnimationOptions = {}) {
   const {
     delay = 0,
-    staggerDelay = 200,
     duration = 800
   } = options;
 
@@ -82,9 +81,14 @@ export function useSequentialPageLoadAnimation() {
   };
 
   useEffect(() => {
-    // Start with first section
+    // Start with first section (same as triggerNextSection on mount, when currentSection is 0)
     const timer = setTimeout(() => {
-      triggerNextSection();
+      setSectionsLoaded(prev => {
+        const newState = [...prev];
+        newState[0] = true;
+        return newState;
+      });
+      setCurrentSection(prev => prev + 1);
     }, 300);
 
     return () => clearTimeout(timer);

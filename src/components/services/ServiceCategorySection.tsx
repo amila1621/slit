@@ -1,6 +1,6 @@
 'use client';
 
-import { ServiceCategory, ServicePackage } from '@/data/servicePackages';
+import { ServiceCategory, ServicePackage, categoryRoutes } from '@/data/servicePackages';
 import { ServicePackageCard } from './ServicePackageCard';
 import { ServiceIcon } from '@/components/ui/ServiceIcon';
 import { Language } from '@/types/database';
@@ -29,7 +29,7 @@ export function ServiceCategorySection({
         {/* Category Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
-            <div className="mr-4 text-blue-600">
+            <div className="mr-4 text-brand-600">
               <ServiceIcon iconSvg={category.icon} className="w-12 h-12" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
@@ -57,8 +57,8 @@ export function ServiceCategorySection({
         {hasMorePackages && (
           <div className="text-center">
             <Link
-              href={`/${language.toLowerCase()}/${category.slug === 'website-development' ? 'verkkosivut' : category.slug === 'brand-positioning' ? 'brandi' : 'digitaalinen-konsultointi'}`}
-              className="inline-flex items-center px-6 py-3 border border-blue-600 text-blue-600 hover:bg-blue-50 rounded-lg font-medium transition-colors"
+              href={`/${language.toLowerCase()}/${categoryRoutes[category.id] ?? 'muut-palvelut'}`}
+              className="inline-flex items-center px-6 py-3 border border-brand-600 text-brand-600 hover:bg-brand-50 rounded-lg font-medium transition-colors"
             >
               {t('category.view_all_packages', language).replace('{name}', t(`category.${category.id}.name`, language))}
               <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

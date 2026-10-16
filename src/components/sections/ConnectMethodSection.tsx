@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 
 import { Language } from '@/types/database';
@@ -28,8 +28,8 @@ const getPhases = (language: Language): Phase[] => [
     description: t('method.consult.description', language),
     details: t('method.consult.details', language),
     imageSrc: "/images/consult.png",
-    color: "bg-blue-800",
-    colorStyle: "#1E3A8A"
+    color: "bg-brand-800",
+    colorStyle: "#0327CD"
   },
   {
     id: 2,
@@ -37,17 +37,17 @@ const getPhases = (language: Language): Phase[] => [
     description: t('method.concept.description', language),
     details: t('method.concept.details', language),
     imageSrc: "/images/Concept.png",
-    color: "bg-orange-500",
-    colorStyle: "#F97316"
+    color: "bg-brand-500",
+    colorStyle: "#0C86D9"
   },
   {
     id: 3,
     title: t('method.create.title', language),
     description: t('method.create.description', language), 
     details: t('method.create.details', language),
-    imageSrc: "/images/create.png",
-    color: "bg-blue-800",
-    colorStyle: "#1E3A8A"
+    imageSrc: "/images/Create.png",
+    color: "bg-brand-800",
+    colorStyle: "#0327CD"
   },
   {
     id: 4,
@@ -55,8 +55,8 @@ const getPhases = (language: Language): Phase[] => [
     description: t('method.connect.description', language),
     details: t('method.connect.details', language),
     imageSrc: "/images/Connect.png",
-    color: "bg-orange-500",
-    colorStyle: "#F97316"
+    color: "bg-brand-500",
+    colorStyle: "#0C86D9"
   }
 ];
 
@@ -141,7 +141,7 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
              <span 
-              style={{color: '#1E3A8A'}} 
+              style={{color: '#0327CD'}} 
               className={`inline-block transition-all duration-800 ease-out delay-300 ${
                 headerVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
               }`}
@@ -159,7 +159,7 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
           <div className={`mt-8 max-w-4xl mx-auto transition-all duration-800 ease-out delay-800 ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
           }`}>
-            <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
+            <div className="bg-brand-50 p-6 rounded-lg">
               <p className="text-lg text-gray-800 italic leading-relaxed">
                 {t('method.story.intro', language)}
               </p>
@@ -188,7 +188,7 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
                   <div 
                     className={`p-6 rounded-lg shadow-lg bg-white border-2 transition-all duration-300 ${
                       activePhase === phase.id 
-                        ? 'shadow-2xl border-blue-400' 
+                        ? 'shadow-2xl border-brand-400' 
                         : hoveredPhase === phase.id
                         ? 'shadow-xl border-gray-300'
                         : 'border-gray-200 hover:border-gray-300'
@@ -214,7 +214,7 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
                       </div>
                     </div>
                     <h3 className={`text-xl font-bold text-gray-900 mb-2 transition-colors duration-300 ${
-                      activePhase === phase.id ? 'text-blue-800' : ''
+                      activePhase === phase.id ? 'text-brand-800' : ''
                     }`}>
                       {phase.title}
                     </h3>
@@ -291,13 +291,13 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
         }`}>
           <button 
             className="text-white font-semibold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:-translate-y-1 active:scale-95" 
-            style={{backgroundColor: '#1E3A8A'}} 
+            style={{backgroundColor: '#0327CD'}} 
             onMouseEnter={(e) => {
-              (e.target as HTMLButtonElement).style.backgroundColor = '#1E40AF';
+              (e.target as HTMLButtonElement).style.backgroundColor = '#053FD0';
               (e.target as HTMLButtonElement).style.boxShadow = '0 10px 25px rgba(30, 58, 138, 0.3)';
             }} 
             onMouseLeave={(e) => {
-              (e.target as HTMLButtonElement).style.backgroundColor = '#1E3A8A';
+              (e.target as HTMLButtonElement).style.backgroundColor = '#0327CD';
               (e.target as HTMLButtonElement).style.boxShadow = '';
             }}
           >

@@ -10,7 +10,6 @@ const ContentSecurityPolicy = [
 ].join('; ');
 
 const nextConfig: NextConfig = {
-  /* config options here */
   async headers() {
     return [
       {

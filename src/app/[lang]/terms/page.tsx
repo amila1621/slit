@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import { getLanguageFromCode } from '@/lib/i18n';
 import Link from 'next/link';
+import { site } from '@/config/site';
+import { LegalContact } from '@/components/legal/LegalContact';
 
 interface PageProps {
   params: Promise<{
@@ -8,15 +10,10 @@ interface PageProps {
   }>;
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  const language = getLanguageFromCode(lang);
-  
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: 'Terms of Service - Silt Digital',
-    description: 'Terms and conditions governing the use of Silt Digital services and website.',
+    title: `Terms of Service - ${site.name}`,
+    description: `Terms and conditions governing the use of ${site.name} services and website.`,
   };
 }
 
@@ -31,7 +28,7 @@ export default async function TermsOfServicePage({ params }: PageProps) {
         <div className="container mx-auto max-w-4xl">
           <div className="text-center">
             <nav className="flex items-center justify-center text-sm text-gray-600 mb-6">
-              <Link href={`/${language.toLowerCase()}`} className="hover:text-blue-600">
+              <Link href={`/${language.toLowerCase()}`} className="hover:text-brand-600">
                 Home
               </Link>
               <span className="mx-2">/</span>
@@ -56,12 +53,12 @@ export default async function TermsOfServicePage({ params }: PageProps) {
             
             <h2>1. Acceptance of Terms</h2>
             <p>
-              By accessing and using the Silt Digital website and services, you accept and agree to be bound by the terms 
+              By accessing and using the {site.name} website and services, you accept and agree to be bound by the terms 
               and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
             </p>
 
             <h2>2. Description of Service</h2>
-            <p>Silt Digital provides:</p>
+            <p>{site.name} provides:</p>
             <ul>
               <li>Digital strategy consulting and planning</li>
               <li>Website design and development</li>
@@ -127,7 +124,7 @@ export default async function TermsOfServicePage({ params }: PageProps) {
 
             <h2>9. Limitation of Liability</h2>
             <p>
-              Silt Digital's liability is limited to the total amount paid for services. We are not liable for indirect, 
+              {site.name}&apos;s liability is limited to the total amount paid for services. We are not liable for indirect, 
               consequential, or punitive damages arising from our services.
             </p>
 
@@ -165,11 +162,7 @@ export default async function TermsOfServicePage({ params }: PageProps) {
 
             <h2>15. Contact Information</h2>
             <p>For questions about these terms, please contact us:</p>
-            <div className="bg-gray-50 p-6 rounded-lg">
-              <p><strong>Email:</strong> legal@connect.fi</p>
-              <p><strong>Address:</strong> Silt Digital, Helsinki, Finland</p>
-              <p><strong>Phone:</strong> +358 (0) 10 123 4567</p>
-            </div>
+            <LegalContact langPrefix={language.toLowerCase()} />
 
           </div>
         </div>

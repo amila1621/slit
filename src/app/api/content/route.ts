@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { Prisma } from '@prisma/client';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/database';
@@ -24,7 +25,7 @@ export async function GET(request: NextRequest) {
     const language = searchParams.get('language') || 'FI';
     const status = searchParams.get('status');
     
-    const where: any = {
+    const where: Prisma.ContentWhereInput = {
       language: language.toUpperCase(),
     };
     
@@ -87,7 +88,7 @@ export async function POST(request: NextRequest) {
     
     if (!validation.success) {
       return NextResponse.json(
-        { error: 'Invalid data', details: validation.error.errors },
+        { error: 'Invalid data', details: validation.error.issues },
         { status: 400 }
       );
     }

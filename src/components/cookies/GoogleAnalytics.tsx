@@ -68,7 +68,7 @@ export function GoogleAnalytics() {
 }
 
 // Helper function to track events (only if consent given)
-export function trackEvent(eventName: string, parameters?: Record<string, any>) {
+export function trackEvent(eventName: string, parameters?: Record<string, unknown>) {
   if (typeof window !== 'undefined' && window.gtag) {
     // Get current consent from localStorage
     const consentData = localStorage.getItem('connect_cookie_consent');

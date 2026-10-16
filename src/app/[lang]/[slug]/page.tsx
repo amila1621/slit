@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getLanguageFromCode, t } from '@/lib/i18n';
+import { getLanguageFromCode } from '@/lib/i18n';
 import { prisma } from '@/lib/database';
 import { ContentRenderer } from '@/components/content/ContentRenderer';
 

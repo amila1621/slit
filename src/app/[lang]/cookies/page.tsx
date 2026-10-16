@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import { getLanguageFromCode } from '@/lib/i18n';
 import Link from 'next/link';
+import { site } from '@/config/site';
+import { LegalContact } from '@/components/legal/LegalContact';
 
 interface PageProps {
   params: Promise<{
@@ -8,15 +10,10 @@ interface PageProps {
   }>;
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  const language = getLanguageFromCode(lang);
-  
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: 'Cookie Policy - Silt Digital',
-    description: 'Learn about how Silt Digital uses cookies and similar technologies on our website.',
+    title: `Cookie Policy - ${site.name}`,
+    description: `Learn about how ${site.name} uses cookies and similar technologies on our website.`,
   };
 }
 
@@ -31,7 +28,7 @@ export default async function CookiePolicyPage({ params }: PageProps) {
         <div className="container mx-auto max-w-4xl">
           <div className="text-center">
             <nav className="flex items-center justify-center text-sm text-gray-600 mb-6">
-              <Link href={`/${language.toLowerCase()}`} className="hover:text-blue-600">
+              <Link href={`/${language.toLowerCase()}`} className="hover:text-brand-600">
                 Home
               </Link>
               <span className="mx-2">/</span>
@@ -61,7 +58,7 @@ export default async function CookiePolicyPage({ params }: PageProps) {
             </p>
 
             <h2>2. How We Use Cookies</h2>
-            <p>Silt Digital uses cookies for the following purposes:</p>
+            <p>{site.name} uses cookies for the following purposes:</p>
             <ul>
               <li>To ensure our website functions properly</li>
               <li>To remember your preferences and settings</li>
@@ -111,7 +108,7 @@ export default async function CookiePolicyPage({ params }: PageProps) {
               <h4>Google Analytics</h4>
               <p>We use Google Analytics to understand how visitors use our website. Google Analytics sets cookies to collect information anonymously.</p>
               <p><strong>Data collected:</strong> Page views, session duration, traffic sources, user demographics</p>
-              <p><strong>Privacy policy:</strong> <a href="https://policies.google.com/privacy" className="text-blue-600 hover:underline">Google Privacy Policy</a></p>
+              <p><strong>Privacy policy:</strong> <a href="https://policies.google.com/privacy" className="text-brand-600 hover:underline">Google Privacy Policy</a></p>
             </div>
 
             <div className="bg-gray-50 p-6 rounded-lg mb-6">
@@ -135,7 +132,7 @@ export default async function CookiePolicyPage({ params }: PageProps) {
             <p>You can control cookies through your browser settings:</p>
             <ul>
               <li><strong>Block all cookies:</strong> Prevent all cookies from being set</li>
-              <li><strong>Block third-party cookies:</strong> Allow only our website's cookies</li>
+              <li><strong>Block third-party cookies:</strong> Allow only our website&apos;s cookies</li>
               <li><strong>Delete existing cookies:</strong> Clear cookies already stored</li>
               <li><strong>Receive notifications:</strong> Get alerts when cookies are being set</li>
             </ul>
@@ -162,9 +159,9 @@ export default async function CookiePolicyPage({ params }: PageProps) {
 
             <h3>6.3 Opt-Out Links</h3>
             <ul>
-              <li><a href="https://tools.google.com/dlpage/gaoptout" className="text-blue-600 hover:underline">Google Analytics Opt-out</a></li>
-              <li><a href="https://www.aboutads.info/choices/" className="text-blue-600 hover:underline">Digital Advertising Alliance Opt-out</a></li>
-              <li><a href="https://www.youronlinechoices.com/" className="text-blue-600 hover:underline">European Interactive Digital Advertising Alliance</a></li>
+              <li><a href="https://tools.google.com/dlpage/gaoptout" className="text-brand-600 hover:underline">Google Analytics Opt-out</a></li>
+              <li><a href="https://www.aboutads.info/choices/" className="text-brand-600 hover:underline">Digital Advertising Alliance Opt-out</a></li>
+              <li><a href="https://www.youronlinechoices.com/" className="text-brand-600 hover:underline">European Interactive Digital Advertising Alliance</a></li>
             </ul>
 
             <h2>7. Impact of Disabling Cookies</h2>
@@ -192,11 +189,7 @@ export default async function CookiePolicyPage({ params }: PageProps) {
 
             <h2>10. Contact Us</h2>
             <p>If you have questions about our use of cookies, please contact us:</p>
-            <div className="bg-gray-50 p-6 rounded-lg">
-              <p><strong>Email:</strong> privacy@connect.fi</p>
-              <p><strong>Address:</strong> Silt Digital, Helsinki, Finland</p>
-              <p><strong>Phone:</strong> +358 (0) 10 123 4567</p>
-            </div>
+            <LegalContact langPrefix={language.toLowerCase()} />
 
           </div>
         </div>

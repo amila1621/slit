@@ -1,7 +1,8 @@
 'use client';
 
-import React, { createContext, useContext, ReactNode } from 'react';
-import { Language, t as translate } from '@/lib/i18n';
+import React, { createContext, useContext, useEffect, ReactNode } from 'react';
+import { t as translate } from '@/lib/i18n';
+import { Language } from '@/types/database';
 
 interface LanguageContextType {
   language: Language;
@@ -18,6 +19,11 @@ interface LanguageProviderProps {
 
 export function LanguageProvider({ children, language }: LanguageProviderProps) {
   const t = (key: string) => translate(key, language);
+
+  // The root layout renders <html lang="fi">; keep it in sync for /en and /sv (screen readers, translation tools).
+  useEffect(() => {
+    document.documentElement.lang = language.toLowerCase();
+  }, [language]);
 
   const value = {
     language,

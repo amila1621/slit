@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { LANGUAGES, STATUSES, ROLES, CLIENT_STATUSES, PROJECT_TYPES, INQUIRY_TYPES } from '@/types/database';
 
 // Content validation schemas
 export const contentSchema = z.object({

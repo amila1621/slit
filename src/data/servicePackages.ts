@@ -45,10 +45,10 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'seo-optimization',
-    name: 'SEO Optimization',
-    title: 'Search Excellence',
-    subtitle: 'Get Found by Customers',
-    description: 'Comprehensive SEO strategies that help businesses rank higher and attract qualified customers',
+    name: 'Local SEO',
+    title: 'Local Search',
+    subtitle: 'Get found nearby',
+    description: 'Help customers in your area find you on Google search and Google Maps',
     icon: '<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>',
     slug: 'seo-optimization'
   },
@@ -81,10 +81,10 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'ai-integration',
-    name: 'AI Integration',
-    title: 'Smart Automation',
-    subtitle: 'Future-Ready Solutions',
-    description: 'Intelligent automation and AI solutions that streamline operations and enhance customer experiences',
+    name: 'Business AI Integration',
+    title: 'Practical AI',
+    subtitle: 'Less routine work',
+    description: 'Practical AI tools that take routine work off small businesses, with clear rules on data and privacy',
     icon: '<svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>',
     slug: 'ai-integration'
   },
@@ -281,7 +281,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: 'local-seo-boost',
     category: 'seo-optimization',
-    name: 'Local SEO Boost Package',
+    name: 'Local SEO Start',
     investment: '€800 - €1,500',
     timeline: '2-3 weeks',
     perfectFor: 'Local businesses, service providers',
@@ -302,7 +302,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: 'professional-seo',
     category: 'seo-optimization',
-    name: 'Professional SEO Package',
+    name: 'Local SEO Growth',
     investment: '€1,500 - €3,500',
     timeline: '4-6 weeks',
     perfectFor: 'Businesses targeting broader markets',
@@ -325,7 +325,7 @@ export const servicePackages: ServicePackage[] = [
   {
     id: 'enterprise-seo',
     category: 'seo-optimization',
-    name: 'Enterprise SEO Package',
+    name: 'Multi-location and Online Store SEO',
     investment: '€3,500 - €7,000',
     timeline: '6-10 weeks',
     perfectFor: 'Large businesses, e-commerce, multiple locations',
@@ -562,23 +562,23 @@ export const servicePackages: ServicePackage[] = [
     priority: 3
   },
 
-  // AI Integration
+  // AI Integration (positioned for small businesses; prices to be confirmed by owner)
   {
     id: 'ai-quick-start',
     category: 'ai-integration',
-    name: 'AI Quick Start Package',
+    name: 'AI Customer Service Assistant',
     investment: '€1,500 - €3,500',
     timeline: '2-4 weeks',
-    perfectFor: 'Businesses new to AI, simple automation needs',
-    description: 'Introduction to AI automation with chatbots and basic tools.',
+    perfectFor: 'Businesses that answer the same customer questions every day',
+    description: 'A chat assistant on your website that answers customer questions from your own content and hands over to a person when it cannot help.',
     features: [
-      'AI needs assessment',
-      'Chatbot implementation',
-      'Basic automation setup',
-      'Email marketing AI integration',
-      'Simple data analysis tools',
-      'Staff training (4 hours)',
-      '1 month optimization support'
+      'Review of the questions your customers ask most',
+      'Assistant that answers from your own website and documents',
+      'Handover to email or phone when the assistant cannot answer',
+      'Works in Finnish, Swedish and English',
+      'Data processing agreement and GDPR review',
+      '2 hours of training for your staff',
+      '1 month of adjustments after launch'
     ],
     slug: 'ai-quick-start',
     priority: 1
@@ -586,21 +586,19 @@ export const servicePackages: ServicePackage[] = [
   {
     id: 'professional-ai-enhancement',
     category: 'ai-integration',
-    name: 'Professional AI Enhancement Package',
+    name: 'AI Automation for Routine Work',
     investment: '€3,500 - €8,000',
     timeline: '4-8 weeks',
-    perfectFor: 'Growing businesses, process optimization',
-    description: 'Advanced AI integration for workflow automation and analytics.',
+    perfectFor: 'Businesses where routine admin takes hours every week',
+    description: 'We automate one or two routine processes, such as sorting email, drafting quotes or confirming bookings, so that a person only checks and approves.',
     features: [
-      'Everything in Quick Start PLUS:',
-      'Advanced workflow automation',
-      'Predictive analytics setup',
-      'Custom AI model training',
-      'CRM AI integration',
-      'Advanced chatbot with learning',
-      'Data analysis and reporting',
-      '8 hours of staff training',
-      '3 months optimization support'
+      'Mapping of the process and the time it takes today',
+      'AI-drafted emails or quotes for a person to approve',
+      'Integration with the tools you already use (email, calendar, CRM, accounting)',
+      'Internal assistant that answers questions from your own documents',
+      'Clear rules on which data the AI may use',
+      '4 hours of training for your staff',
+      '3 months of support and adjustments'
     ],
     slug: 'professional-ai-enhancement',
     priority: 2
@@ -608,21 +606,17 @@ export const servicePackages: ServicePackage[] = [
   {
     id: 'enterprise-ai-transformation',
     category: 'ai-integration',
-    name: 'Enterprise AI Transformation Package',
-    investment: '€8,000 - €20,000+',
-    timeline: '8-16+ weeks',
-    perfectFor: 'Large businesses, comprehensive AI adoption',
-    description: 'Complete AI transformation with custom machine learning solutions.',
+    name: 'Custom AI Solution',
+    investment: 'Quote on request',
+    timeline: 'Agreed per project',
+    perfectFor: 'Needs that do not fit the packages above',
+    description: 'A solution designed for your business. We start with a short assessment so you know the cost and the benefit before committing.',
     features: [
-      'Everything in Professional PLUS:',
-      'Complete AI strategy development',
-      'Custom AI solution development',
-      'Machine learning model creation',
-      'Advanced analytics platform',
-      'AI-powered decision systems',
-      'Comprehensive staff training',
-      '6 months implementation support',
-      'Ongoing AI consulting partnership'
+      'Assessment of where AI saves the most time or money',
+      'Fixed-price proposal before any build work starts',
+      'Built on proven AI services instead of expensive custom models',
+      'Data protection impact assessment where needed',
+      'Ongoing support if you want it'
     ],
     slug: 'enterprise-ai-transformation',
     priority: 3
@@ -708,6 +702,34 @@ export const servicePackages: ServicePackage[] = [
     priority: 3
   }
 ];
+
+// The four services the site leads with. Everything else is listed on the "Other services" page.
+export const coreCategoryIds = [
+  'website-development',
+  'brand-positioning',
+  'seo-optimization',
+  'ai-integration',
+] as const;
+
+// Route segment (under /[lang]/) for each category that has its own page.
+export const categoryRoutes: Record<string, string> = {
+  'website-development': 'verkkosivut',
+  'brand-positioning': 'brandi',
+  'seo-optimization': 'hakukoneoptimointi',
+  'ai-integration': 'tekoaly',
+  'digital-consulting': 'digitaalinen-konsultointi',
+  'it-infrastructure': 'it-tuki',
+};
+
+/** Lowest one-off package price in a category, parsed from `investment` (monthly and quote-only packages are skipped). */
+export function getStartingPrice(categoryId: string): number | null {
+  const prices = servicePackages
+    .filter((pkg) => pkg.category === categoryId && !pkg.investment.includes('/month'))
+    .map((pkg) => pkg.investment.match(/€([\d,]+)/)?.[1])
+    .filter((price): price is string => Boolean(price))
+    .map((price) => Number(price.replace(/,/g, '')));
+  return prices.length > 0 ? Math.min(...prices) : null;
+}
 
 export function getServicePackagesByCategory(categorySlug: string): ServicePackage[] {
   return servicePackages.filter(pkg => pkg.category === categorySlug);

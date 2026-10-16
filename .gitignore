@@ -36,3 +36,5 @@ next-env.d.ts
 # Prisma
 *.db
 *.db-journal
+# Local Claude Code reports (security audits etc.) - keep out of the repo
+.claude/reports/

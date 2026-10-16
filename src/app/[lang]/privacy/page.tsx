@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import { getLanguageFromCode } from '@/lib/i18n';
 import Link from 'next/link';
+import { site } from '@/config/site';
+import { LegalContact } from '@/components/legal/LegalContact';
 
 interface PageProps {
   params: Promise<{
@@ -8,15 +10,10 @@ interface PageProps {
   }>;
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  const language = getLanguageFromCode(lang);
-  
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: 'Privacy Policy - Silt Digital',
-    description: 'Learn how Silt Digital collects, uses, and protects your personal information.',
+    title: `Privacy Policy - ${site.name}`,
+    description: `Learn how ${site.name} collects, uses, and protects your personal information.`,
   };
 }
 
@@ -31,7 +28,7 @@ export default async function PrivacyPolicyPage({ params }: PageProps) {
         <div className="container mx-auto max-w-4xl">
           <div className="text-center">
             <nav className="flex items-center justify-center text-sm text-gray-600 mb-6">
-              <Link href={`/${language.toLowerCase()}`} className="hover:text-blue-600">
+              <Link href={`/${language.toLowerCase()}`} className="hover:text-brand-600">
                 Home
               </Link>
               <span className="mx-2">/</span>
@@ -56,7 +53,7 @@ export default async function PrivacyPolicyPage({ params }: PageProps) {
             
             <h2>1. Introduction</h2>
             <p>
-              Silt Digital ("we," "our," or "us") respects your privacy and is committed to protecting your personal data. 
+              {site.name} (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) respects your privacy and is committed to protecting your personal data. 
               This privacy policy explains how we collect, use, and safeguard your information when you visit our website or use our services.
             </p>
 
@@ -136,16 +133,12 @@ export default async function PrivacyPolicyPage({ params }: PageProps) {
             <h2>10. Changes to This Policy</h2>
             <p>
               We may update this privacy policy from time to time. We will notify you of any material changes by posting the new policy on our website 
-              and updating the "Last updated" date.
+              and updating the &quot;Last updated&quot; date.
             </p>
 
             <h2>11. Contact Us</h2>
             <p>If you have questions about this privacy policy or our data practices, please contact us:</p>
-            <div className="bg-gray-50 p-6 rounded-lg">
-              <p><strong>Email:</strong> privacy@connect.fi</p>
-              <p><strong>Address:</strong> Silt Digital, Helsinki, Finland</p>
-              <p><strong>Phone:</strong> +358 (0) 10 123 4567</p>
-            </div>
+            <LegalContact langPrefix={language.toLowerCase()} />
 
           </div>
         </div>

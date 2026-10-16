@@ -2,6 +2,18 @@
 
 import { useEffect, useRef } from 'react';
 
+interface Point {
+  x: number;
+  y: number;
+}
+
+interface Connection {
+  from: Point;
+  to: Point;
+  distance: number;
+  animationDelay: number;
+}
+
 interface SimpleParticlesProps {
   className?: string;
   showLines?: boolean;
@@ -10,8 +22,8 @@ interface SimpleParticlesProps {
 export function SimpleParticles({ className = '', showLines = false }: SimpleParticlesProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>(0);
-  const particlesRef = useRef<any[]>([]);
-  const connectionsRef = useRef<any[]>([]);
+  const particlesRef = useRef<Point[]>([]);
+  const connectionsRef = useRef<Connection[]>([]);
   const animationStartTimeRef = useRef<number>(0);
 
   useEffect(() => {
@@ -38,7 +50,7 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    const particles: any[] = [];
+    const particles: Particle[] = [];
 
     // Particle class
     class Particle {
@@ -108,7 +120,7 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
 
     // Generate static connections between nearby particles
     function generateConnections() {
-      const connections: any[] = [];
+      const connections: Connection[] = [];
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -146,7 +158,7 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
       
       const timeSinceStart = currentTime - animationStartTimeRef.current;
       
-      connectionsRef.current.forEach((connection: any) => {
+      connectionsRef.current.forEach((connection) => {
         const animationStart = connection.animationDelay;
         const animationDuration = 1000; // 1 second to draw each line
         
