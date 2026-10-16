@@ -75,7 +75,7 @@ IT support, consulting, system design and apps are secondary, listed on `/[lang]
 
 These are deliberately left empty or unconfirmed — **do not invent them**.
 
-1. **Fill in `src/config/site.ts`:** domain → set `NEXT_PUBLIC_SITE_URL`, email, phone, **Y-tunnus** (legally required on a Finnish business site), social URLs (optional), team names + photos.
+1. **Fill in `src/config/site.ts`:** domain is `scandicdigital.fi` (set `NEXT_PUBLIC_SITE_URL=https://scandicdigital.fi` on the server); still missing: email, phone, **Y-tunnus** (legally required on a Finnish business site), social URLs (optional), team names + photos.
 2. **Confirm these promises in the new copy are true** (or edit them in `src/lib/i18n.ts`):
    - written fixed price before work starts
    - one contact person based in Finland
@@ -114,7 +114,7 @@ Requirements and lessons that apply to any server:
 - **Back up the live database first** (copy `prisma/prisma/dev.db` with a date suffix).
 - Build steps on the server: `npm ci`, `npx prisma generate`, `npm run build` (fails on lint/type errors by design), then restart the app.
 - On a small instance (1 GB RAM) build with `NODE_OPTIONS="--max-old-space-size=1536"` and swap enabled, or build elsewhere (e.g. in CI) and ship the result.
-- Env on the server: everything in `.env.example`, plus `NEXTAUTH_SECRET` (`openssl rand -base64 32`) and `NEXT_PUBLIC_SITE_URL` set **before** the build.
+- Env on the server: everything in `.env.example`, plus `NEXTAUTH_SECRET` (`openssl rand -base64 32`), `NEXTAUTH_URL=https://scandicdigital.fi` and `NEXT_PUBLIC_SITE_URL=https://scandicdigital.fi`, set **before** the build.
 - Use a static IP before pointing DNS at the server, and add HTTPS (e.g. certbot).
 
 **Reverse proxy requirement:** form rate limiting relies on the proxy appending the real client IP. With nginx the site config must contain:

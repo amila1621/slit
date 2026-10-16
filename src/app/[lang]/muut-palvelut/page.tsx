@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getLanguageFromCode, t } from '@/lib/i18n';
 import { serviceCategories, categoryRoutes } from '@/data/servicePackages';
 import { ServiceIcon } from '@/components/ui/ServiceIcon';
+import { localizedAlternates } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const language = getLanguageFromCode(lang);
 
   return {
+    alternates: localizedAlternates(lang, 'muut-palvelut'),
     title: t('other.meta.title', language),
     description: t('other.meta.description', language),
   };

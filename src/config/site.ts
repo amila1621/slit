@@ -14,8 +14,8 @@ export interface TeamMember {
 export const site = {
   name: 'Scandic Digital',
 
-  // Production origin without trailing slash, e.g. 'https://scandicdigital.fi'.
-  // TODO(owner): set NEXT_PUBLIC_SITE_URL once the domain is decided.
+  // Production origin without trailing slash: NEXT_PUBLIC_SITE_URL=https://scandicdigital.fi
+  // (must be set in the server env before `npm run build`).
   url: process.env.NEXT_PUBLIC_SITE_URL ?? null,
 
   // TODO(owner): real contact email once the domain is decided.

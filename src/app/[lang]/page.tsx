@@ -7,6 +7,7 @@ import { ConnectMethodSection } from '@/components/sections/ConnectMethodSection
 import { WhyChooseConnectSection } from '@/components/sections/WhyChooseConnectSection';
 import { ReadyToConnectSection } from '@/components/sections/ReadyToConnectSection';
 import { PageLoadAnimation, SectionLoadAnimation } from '@/components/layout/PageLoadAnimation';
+import { localizedAlternates } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const language = getLanguageFromCode(lang);
 
   return {
+    alternates: localizedAlternates(lang, ''),
     // Absolute so the home title is not suffixed by the layout template.
     title: { absolute: `${t('meta.home.title', language)}` },
     description: t('meta.description', language),

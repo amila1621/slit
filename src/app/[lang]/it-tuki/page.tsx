@@ -3,6 +3,7 @@ import { getLanguageFromCode } from '@/lib/i18n';
 import { serviceCategories, getServicePackagesByCategory } from '@/data/servicePackages';
 import { ServiceCategorySection } from '@/components/services/ServiceCategorySection';
 import Link from 'next/link';
+import { localizedAlternates } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{
@@ -10,8 +11,11 @@ interface PageProps {
   }>;
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { lang } = await params;
+
   return {
+    alternates: localizedAlternates(lang, 'it-tuki'),
     title: 'Tourism IT Support in Lapland',
     description: 'Specialized IT support for tourism businesses across Lapland. From booking systems to guest WiFi, we keep your technology running during your busiest seasons.',
   };

@@ -3,6 +3,7 @@ import { getLanguageFromCode, t } from '@/lib/i18n';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { ContactInfo } from '@/components/layout/ContactInfo';
 import { site } from '@/config/site';
+import { localizedAlternates } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{
@@ -17,6 +18,7 @@ export async function generateMetadata({
   const language = getLanguageFromCode(lang);
   
   return {
+    alternates: localizedAlternates(lang, 'yhteystiedot'),
     title: t('nav.contact', language),
     description: t('contact.page.description', language),
   };

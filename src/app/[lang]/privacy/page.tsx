@@ -3,6 +3,7 @@ import { getLanguageFromCode } from '@/lib/i18n';
 import Link from 'next/link';
 import { site } from '@/config/site';
 import { LegalContact } from '@/components/legal/LegalContact';
+import { localizedAlternates } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{
@@ -10,9 +11,12 @@ interface PageProps {
   }>;
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { lang } = await params;
+
   return {
-    title: `Privacy Policy - ${site.name}`,
+    alternates: localizedAlternates(lang, 'privacy'),
+    title: 'Privacy Policy',
     description: `Learn how ${site.name} collects, uses, and protects your personal information.`,
   };
 }

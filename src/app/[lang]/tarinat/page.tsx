@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getLanguageFromCode, t } from '@/lib/i18n';
 import { caseStudies, hasCaseStudies, localize } from '@/data/caseStudies';
+import { localizedAlternates } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const language = getLanguageFromCode(lang);
 
   return {
+    alternates: localizedAlternates(lang, 'tarinat'),
     title: t('stories.meta.title', language),
     description: t('stories.meta.description', language),
   };

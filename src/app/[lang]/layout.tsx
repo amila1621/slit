@@ -24,16 +24,11 @@ export async function generateMetadata({
       template: `%s | ${site.name}`,
     },
     description,
-    ...(site.url && {
-      alternates: {
-        canonical: `${site.url}/${lang}`,
-        languages: { fi: `${site.url}/fi`, en: `${site.url}/en`, sv: `${site.url}/sv` },
-      },
-    }),
+    // No canonical/hreflang or og:url here: the layout cannot know the current path.
+    // Each page sets them with localizedAlternates() from '@/lib/seo'.
     openGraph: {
       title,
       description,
-      ...(site.url && { url: `${site.url}/${lang}` }),
       siteName: site.name,
       locale: language === 'FI' ? 'fi_FI' : language === 'SV' ? 'sv_FI' : 'en_US',
       type: 'website',

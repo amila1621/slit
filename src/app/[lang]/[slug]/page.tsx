@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getLanguageFromCode } from '@/lib/i18n';
 import { prisma } from '@/lib/database';
 import { ContentRenderer } from '@/components/content/ContentRenderer';
+import { site } from '@/config/site';
 
 interface PageProps {
   params: Promise<{
@@ -48,6 +49,8 @@ export async function generateMetadata({
   return {
     title: content.title,
     description: content.data ? JSON.parse(content.data).excerpt || content.title : content.title,
+    // CMS content is authored per language, so there are no guaranteed translations to link.
+    ...(site.url && { alternates: { canonical: `${site.url}/${language.toLowerCase()}/${slug}` } }),
     openGraph: {
       title: content.title,
       description: content.data ? JSON.parse(content.data).excerpt || content.title : content.title,
