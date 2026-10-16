@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/database';
-import { checkRateLimit } from '@/lib/rateLimit';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 
 const tourismConsultationSchema = z.object({
   businessName: z.string().min(2, 'Business name must be at least 2 characters'),
@@ -18,7 +18,7 @@ const tourismConsultationSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
-    const ip = request.headers.get('x-forwarded-for') || 'unknown';
+    const ip = getClientIp(request);
 
     if (!checkRateLimit(ip, { limit: 5, windowMs: 60_000 })) {
       return NextResponse.json(
