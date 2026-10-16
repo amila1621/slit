@@ -15,28 +15,54 @@ const store = new Map<string, RateLimitEntry>();
 // Upper bound on tracked keys so a flood of distinct keys cannot grow memory without limit.
 const MAX_ENTRIES = 10_000;
 
-function evict(now: number) {
+// When the store is full of still-active entries, new keys share this bucket. Active
+// entries are never evicted, so flooding keys cannot reset an existing block (fail closed).
+const OVERFLOW_KEY = '__overflow__';
+
+function evictExpired(now: number) {
   for (const [key, entry] of store) {
     if (now >= entry.resetAt) store.delete(key);
   }
-  // Still full: drop the oldest entries (Map iterates in insertion order).
-  for (const key of store.keys()) {
-    if (store.size < MAX_ENTRIES) break;
-    store.delete(key);
-  }
+}
+
+function normalizeIpv4(ip: string): string | null {
+  const octets = ip.split('.');
+  if (octets.length !== 4) return null;
+  const numbers = octets.map((octet) => (/^\d{1,3}$/.test(octet) ? Number(octet) : NaN));
+  return numbers.every((n) => n <= 255) ? numbers.join('.') : null;
 }
 
 /**
- * Client IP for rate limiting. Production runs behind nginx with
+ * IPv6 clients usually control a whole /64 (billions of addresses), so the /64
+ * prefix is the rate-limit identity, e.g. '2001:db8:0:1::/64'.
+ */
+function ipv6Prefix64(ip: string): string | null {
+  const mapped = ip.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i);
+  if (mapped) return normalizeIpv4(mapped[1]);
+
+  const halves = ip.toLowerCase().split('::');
+  if (halves.length > 2) return null;
+  const head = halves[0] ? halves[0].split(':') : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(':') : [];
+  const missing = 8 - head.length - tail.length;
+  if (halves.length === 1 ? missing !== 0 : missing < 1) return null;
+
+  const groups = [...head, ...Array<string>(halves.length === 2 ? missing : 0).fill('0'), ...tail];
+  if (!groups.every((group) => /^[0-9a-f]{1,4}$/.test(group))) return null;
+  return `${groups.slice(0, 4).map((group) => parseInt(group, 16).toString(16)).join(':')}::/64`;
+}
+
+/**
+ * Client identity for rate limiting. Production runs behind nginx with
  * `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`, which appends the
  * real peer address as the LAST entry. Earlier entries are client-supplied and
- * must not be trusted, so only the right-most one is used.
+ * must not be trusted, so only the right-most one is used. IPv4 addresses are used
+ * as-is; IPv6 addresses are grouped by /64.
  */
 export function getClientIp(request: Request): string {
-  const forwardedFor = request.headers.get('x-forwarded-for');
-  const lastHop = forwardedFor?.split(',').pop()?.trim();
-  if (lastHop && /^[0-9a-fA-F.:]{2,45}$/.test(lastHop)) return lastHop;
-  return 'unknown';
+  const lastHop = request.headers.get('x-forwarded-for')?.split(',').pop()?.trim() ?? '';
+  const key = lastHop.includes(':') ? ipv6Prefix64(lastHop) : normalizeIpv4(lastHop);
+  return key ?? 'unknown';
 }
 
 export interface RateLimitOptions {
@@ -59,7 +85,10 @@ export function checkRateLimit(
   const windowMs = opts.windowMs ?? 60_000;
   const now = Date.now();
 
-  if (store.size >= MAX_ENTRIES) evict(now);
+  if (!store.has(key) && store.size >= MAX_ENTRIES) {
+    evictExpired(now);
+    if (store.size >= MAX_ENTRIES) key = OVERFLOW_KEY;
+  }
 
   const entry = store.get(key);
 
