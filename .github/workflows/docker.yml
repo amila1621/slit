@@ -22,6 +22,8 @@ jobs:
     name: Build and publish
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
 
     steps:
       - uses: actions/checkout@v7
@@ -43,7 +45,8 @@ jobs:
             type=sha
             type=ref,event=tag
 
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           platforms: linux/amd64
@@ -56,10 +59,11 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  # Deploys the image just built to the production server. The SSH key in the `production`
-  # environment only runs /opt/scandic-digital/deploy.sh (docker/deploy.sh in this repo), which
-  # backs up the DB, pulls this commit's image, health-checks it and rolls back on failure.
-  # The job's GITHUB_TOKEN (packages: read) goes over stdin for the GHCR pull and is logged out after.
+  # Deploys the image just built to the production server, pinned by digest so the server runs
+  # exactly these bytes. The SSH key in the `production` environment only runs
+  # /opt/scandic-digital/deploy.sh (docker/deploy.sh in this repo), which backs up the DB, pulls the
+  # image, health-checks it and rolls back on failure. The job's GITHUB_TOKEN (packages: read) goes
+  # over stdin for the GHCR pull and is logged out after.
   deploy:
     name: Deploy to production
     needs: image
@@ -77,22 +81,24 @@ jobs:
       packages: read
 
     steps:
-      - name: Deploy sha-${{ github.sha }}
+      - name: Deploy
         env:
+          DIGEST: ${{ needs.image.outputs.digest }}
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
+          printf '%s' "$DIGEST" | grep -Eq '^sha256:[0-9a-f]{64}$' || { echo "no image digest from the build job"; exit 1; }
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          tag="sha-$(printf '%s' "$GITHUB_SHA" | cut -c1-7)"
+          echo "Deploying ghcr.io/${GITHUB_REPOSITORY}@${DIGEST} (commit ${GITHUB_SHA})"
           printf '%s\n' "$GHCR_TOKEN" | ssh -i ~/.ssh/deploy_key \
             -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes \
-            "deploy@$DEPLOY_HOST" "$tag $GITHUB_ACTOR"
+            "deploy@$DEPLOY_HOST" "$DIGEST $GITHUB_ACTOR"
 
       - name: Check the live site
         run: curl -fsS -o /dev/null -m 15 --retry 3 --retry-delay 5 https://scandicdigital.fi/fi

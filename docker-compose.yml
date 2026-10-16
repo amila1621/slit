@@ -9,7 +9,9 @@
 
 services:
   app:
-    image: ghcr.io/amila1621/slit:${IMAGE_TAG:-latest}
+    # On the server, CD sets APP_IMAGE in .env to the exact digest it deployed
+    # (ghcr.io/amila1621/slit@sha256:…); see docker/deploy.sh.
+    image: ${APP_IMAGE:-ghcr.io/amila1621/slit:latest}
     build:
       context: .
       args:
