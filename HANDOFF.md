@@ -107,6 +107,29 @@ These are deliberately left empty or unconfirmed — **do not invent them**.
 
 **Server: to be decided.** The previous server's details were removed on 2026-10-16; add the new server's details (host, SSH user/key location, app directory, process manager, reverse proxy) here once it is set up. Never commit private keys or `.env*.local` files.
 
+**Docker (recommended).** The image is built by GitHub Actions (`.github/workflows/docker.yml`) on every push to `main` and published as `ghcr.io/amila1621/slit:latest` (plus a `sha-…` tag per commit), so the server never builds. On the server (Docker + compose plugin, nginx in front):
+
+```bash
+# once: copy docker-compose.yml to the server, create .env.production.local next to it with
+#   NEXTAUTH_URL=https://scandicdigital.fi
+#   NEXTAUTH_SECRET=<openssl rand -base64 32>
+#   RESEND_API_KEY=...  NOTIFY_EMAIL_TO=...  NOTIFY_EMAIL_FROM=...
+# and log in to the registry if the package is private:
+#   echo <token with read:packages> | docker login ghcr.io -u <github-user> --password-stdin
+
+docker compose pull && docker compose up -d          # deploy / update
+docker compose logs -f app                           # logs
+# first deploy only - create the admin (tools image is built on the server, or run the seed locally against a copied DB):
+docker compose run --rm -e SEED_ADMIN_PASSWORD='...' tools npx tsx prisma/seed.ts
+# back up the database (do this before every update)
+docker compose cp app:/app/data/app.db ./app.db.backup-$(date +%F)
+# roll back: IMAGE_TAG=sha-<commit> docker compose up -d
+```
+
+The database lives in the `site-data` volume, so redeploys never touch it. On start the container runs `prisma db push`; a schema change that would lose data makes it stop instead (back up, then resolve by hand). The `tools` service builds the full builder image, which needs ~2 GB RAM, so on a 1 GB server prefer running admin scripts elsewhere or add swap first. To move the existing data in, copy the old `dev.db` into the volume: `docker compose cp ./dev.db app:/app/data/app.db && docker compose restart app`.
+
+`NEXT_PUBLIC_SITE_URL` / `NEXT_PUBLIC_GA_MEASUREMENT_ID` are baked into the image: set them as GitHub repository **variables** (Settings → Secrets and variables → Actions → Variables) and re-run the workflow when they change.
+
 Requirements and lessons that apply to any server:
 
 - **Node 22**, a reverse proxy (e.g. nginx) in front of `npm run start`, and a process manager or container so the app restarts on reboot.

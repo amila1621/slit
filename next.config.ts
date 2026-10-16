@@ -10,6 +10,8 @@ const ContentSecurityPolicy = [
 ].join('; ');
 
 const nextConfig: NextConfig = {
+  // Self-contained server in .next/standalone, used by the Docker image.
+  output: 'standalone',
   async headers() {
     return [
       {

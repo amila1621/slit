@@ -19,6 +19,9 @@ npx prisma db push               # sync schema to SQLite (no migrations dir exis
 SEED_ADMIN_PASSWORD='…' npx tsx prisma/seed.ts   # seed admin user (admin@connect.fi) + content types
 ADMIN_NEW_PASSWORD='…' npx tsx scripts/rotate-admin-password.ts  # rotate admin password (ADMIN_EMAIL optional)
 npx tsc --noEmit                 # type-check without a full build
+
+docker compose up -d --build     # production container (needs .env.production.local)
+docker compose run --rm tools npx tsx prisma/seed.ts   # admin scripts against the container's DB
 ```
 
 Env (`.env.local`): `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`; `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` for form-submission email alerts (`src/lib/notify.ts`; skipped with a warning if unset); `SEED_ADMIN_PASSWORD` for seeding. See `.env.example`.
@@ -72,7 +75,7 @@ Env (`.env.local`): `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXT_PUB
 
 ## Deployment
 
-No server is configured yet; new server details will be added to `HANDOFF.md` §5, which also lists the server-independent deploy rules. Never overwrite the live SQLite database when deploying: exclude `*.db`, `*.db-journal`, `.env*.local`, `node_modules`, `.next` when syncing, and back the database up first.
+Production runs as a Docker container: `Dockerfile` (Next.js `output: 'standalone'`, Node 22, non-root, `docker/entrypoint.sh` runs `prisma db push` then `node server.js`) and `docker-compose.yml` (SQLite on the named volume `site-data` at `/app/data/app.db`, port bound to `127.0.0.1:3000` for nginx, runtime secrets from `.env.production.local`, a `tools` profile for seed/password scripts). `.github/workflows/docker.yml` publishes `ghcr.io/amila1621/slit` on pushes to `main`/tags; `NEXT_PUBLIC_*` values are build args (repo variables), so changing them needs a new image. No server is configured yet; its details go in `HANDOFF.md` §5, which also lists the deploy rules. Never overwrite the live SQLite database when deploying: exclude `*.db`, `*.db-journal`, `.env*.local`, `node_modules`, `.next` when syncing, and back the database up first.
 
 ## Reference docs
 
