@@ -26,6 +26,9 @@ export const translations = {
     'nav.about': 'Meistä',
     'nav.contact': 'Yhteystiedot',
     'nav.connect': 'Ota yhteyttä',
+    'nav.menu.open': 'Avaa valikko',
+    'nav.menu.close': 'Sulje valikko',
+    'nav.language': 'Kieli',
     
     // Common
     'common.loading': 'Ladataan...',
@@ -929,20 +932,6 @@ export const translations = {
     'about.mission.our_mission.p2': 'Mittaamme onnistumista sillä, saako yrityksesi lisää yhteydenottoja.',
     
     // Global Presence Section
-    'about.locations.title': 'Kaksi toimipistettä, yksi tiimi',
-    'about.locations.subtitle': 'Asiakaspalvelu ja projektinhallinta Suomessa, kehitystiimi Sri Lankassa.',
-    'about.locations.sri_lanka.title': 'Sri Lanka',
-    'about.locations.sri_lanka.role': 'Kehitystiimi',
-    'about.locations.sri_lanka.desc': 'Kokenut kehitystiimimme toteuttaa sivustot ja integraatiot. Aikaero tarkoittaa, että työ etenee myös iltaisin.',
-    'about.locations.sri_lanka.feature1': 'Ohjelmistokehitys',
-    'about.locations.sri_lanka.feature2': 'Testaus',
-    'about.locations.finland.title': 'Suomi',
-    'about.locations.finland.role': 'Asiakaspalvelu ja projektinhallinta',
-    'about.locations.finland.desc': 'Täällä tapaat meidät, sovimme tavoitteista ja hyväksyt suunnitelmat. Yhteyshenkilösi vastaa projektistasi alusta loppuun.',
-    'about.locations.finland.feature1': 'Yhteyshenkilösi',
-    'about.locations.finland.feature2': 'Suunnittelu ja laadunvarmistus',
-    'about.locations.finland.feature3': 'Sopimukset ja laskutus',
-    'about.locations.conclusion': 'Näin pystymme tarjoamaan huolellista työtä kohtuulliseen hintaan ilman, että sinun tarvitsee asioida kenenkään muun kuin oman yhteyshenkilösi kanssa.',
     
     // Values Section
     'about.values.title': 'Arvomme',
@@ -1167,6 +1156,9 @@ export const translations = {
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'nav.connect': 'Contact us',
+    'nav.menu.open': 'Open menu',
+    'nav.menu.close': 'Close menu',
+    'nav.language': 'Language',
     
     // Common
     'common.loading': 'Loading...',
@@ -2070,20 +2062,6 @@ export const translations = {
     'about.mission.our_mission.p2': 'We measure success by whether your business gets more enquiries.',
     
     // Global Presence Section
-    'about.locations.title': 'Two locations, one team',
-    'about.locations.subtitle': 'Client service and project management in Finland, development team in Sri Lanka.',
-    'about.locations.sri_lanka.title': 'Sri Lanka',
-    'about.locations.sri_lanka.role': 'Development team',
-    'about.locations.sri_lanka.desc': 'Our experienced development team builds the websites and integrations. The time difference means work also moves forward in the evenings.',
-    'about.locations.sri_lanka.feature1': 'Software development',
-    'about.locations.sri_lanka.feature2': 'Testing',
-    'about.locations.finland.title': 'Finland',
-    'about.locations.finland.role': 'Client service and project management',
-    'about.locations.finland.desc': 'This is where you meet us, agree on goals and approve plans. Your contact person is responsible for your project from start to finish.',
-    'about.locations.finland.feature1': 'Your contact person',
-    'about.locations.finland.feature2': 'Design and quality assurance',
-    'about.locations.finland.feature3': 'Contracts and invoicing',
-    'about.locations.conclusion': 'This lets us deliver careful work at a fair price, without you having to deal with anyone but your own contact person.',
     
     // Values Section
     'about.values.title': 'Our values',
@@ -2308,6 +2286,9 @@ export const translations = {
     'nav.about': 'Om oss',
     'nav.contact': 'Kontakt',
     'nav.connect': 'Kontakta oss',
+    'nav.menu.open': 'Öppna meny',
+    'nav.menu.close': 'Stäng meny',
+    'nav.language': 'Språk',
     
     // Common
     'common.loading': 'Laddar...',
@@ -3170,20 +3151,6 @@ export const translations = {
     'about.mission.our_mission.p2': 'Vi mäter framgång i om ditt företag får fler förfrågningar.',
     
     // Global Presence Section
-    'about.locations.title': 'Två kontor, ett team',
-    'about.locations.subtitle': 'Kundservice och projektledning i Finland, utvecklingsteam i Sri Lanka.',
-    'about.locations.sri_lanka.title': 'Sri Lanka',
-    'about.locations.sri_lanka.role': 'Utvecklingsteam',
-    'about.locations.sri_lanka.desc': 'Vårt erfarna utvecklingsteam bygger webbplatserna och integrationerna. Tidsskillnaden gör att arbetet går framåt även på kvällarna.',
-    'about.locations.sri_lanka.feature1': 'Mjukvaruutveckling',
-    'about.locations.sri_lanka.feature2': 'Testning',
-    'about.locations.finland.title': 'Finland',
-    'about.locations.finland.role': 'Kundservice och projektledning',
-    'about.locations.finland.desc': 'Här träffar du oss, vi kommer överens om mål och du godkänner planerna. Din kontaktperson ansvarar för projektet från början till slut.',
-    'about.locations.finland.feature1': 'Din kontaktperson',
-    'about.locations.finland.feature2': 'Design och kvalitetssäkring',
-    'about.locations.finland.feature3': 'Avtal och fakturering',
-    'about.locations.conclusion': 'Så kan vi leverera noggrant arbete till ett rimligt pris, utan att du behöver ha att göra med någon annan än din egen kontaktperson.',
     
     // Values Section
     'about.values.title': 'Våra värderingar',

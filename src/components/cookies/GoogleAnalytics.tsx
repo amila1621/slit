@@ -4,13 +4,15 @@ import { useEffect } from 'react';
 import Script from 'next/script';
 import { useCookieConsent } from '@/contexts/CookieConsentContext';
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-XXXXXXXXXX';
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? '';
+// Skip GA entirely until a real measurement ID is configured (not the G-XXXXXXXXXX placeholder).
+const GA_ENABLED = /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID) && !GA_MEASUREMENT_ID.includes('XXXX');
 
 export function GoogleAnalytics() {
   const { consent, hasConsented } = useCookieConsent();
 
   useEffect(() => {
-    if (hasConsented && typeof window !== 'undefined' && window.gtag) {
+    if (GA_ENABLED && hasConsented && typeof window !== 'undefined' && window.gtag) {
       // Configure Google Analytics based on consent
       window.gtag('consent', 'update', {
         analytics_storage: consent.analytics ? 'granted' : 'denied',
@@ -28,7 +30,7 @@ export function GoogleAnalytics() {
   }, [consent, hasConsented]);
 
   // Don't load Google Analytics at all if user hasn't consented
-  if (!hasConsented) {
+  if (!GA_ENABLED || !hasConsented) {
     return null;
   }
 

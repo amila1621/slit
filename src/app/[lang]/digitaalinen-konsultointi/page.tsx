@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import { getLanguageFromCode, t } from '@/lib/i18n';
 import { serviceCategories, getServicePackagesByCategory } from '@/data/servicePackages';
 import { ServiceCategorySection } from '@/components/services/ServiceCategorySection';
-import { ServiceIcon } from '@/components/ui/ServiceIcon';
 import Link from 'next/link';
 
 interface PageProps {
@@ -44,14 +43,9 @@ export default async function DigitalConsultingPage({ params }: PageProps) {
               <span className="text-gray-900">{t('consulting.hero.title', language)}</span>
             </nav>
 
-            <div className="flex items-center justify-center mb-6">
-              <div className="mr-4 text-brand-600">
-                <ServiceIcon iconSvg={category.icon} className="w-16 h-16" />
-              </div>
-              <h1 className="text-4xl md:text-6xl font-bold text-gray-900">
+            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
                 {t('consulting.hero.title', language)}
               </h1>
-            </div>
             
             <p className="text-xl md:text-2xl text-gray-700 mb-8 max-w-4xl mx-auto">
               {t('consulting.hero.subtitle', language)}

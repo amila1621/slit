@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { t } from '@/lib/i18n';
 import { serviceCategories, getServicePackagesByCategory } from '@/data/servicePackages';
 import { ServiceCategorySection } from '@/components/services/ServiceCategorySection';
-import { ServiceIcon } from '@/components/ui/ServiceIcon';
 import type { Language } from '@/types/database';
 
 interface ServiceLandingPageProps {
@@ -47,12 +46,7 @@ export function ServiceLandingPage({ language, categoryId, keyPrefix, contactSer
             <span className="text-gray-900">{k('hero.title')}</span>
           </nav>
 
-          <div className="flex items-center justify-center mb-6">
-            <div className="mr-4 text-brand-600">
-              <ServiceIcon iconSvg={category.icon} className="w-16 h-16" />
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900">{k('hero.title')}</h1>
-          </div>
+          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">{k('hero.title')}</h1>
 
           <p className="text-xl md:text-2xl text-gray-700 mb-8 max-w-4xl mx-auto">{k('hero.subtitle')}</p>
 

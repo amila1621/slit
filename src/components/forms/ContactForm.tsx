@@ -165,8 +165,7 @@ export function ContactForm({ language }: ContactFormProps) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-brand-800 hover:bg-brand-900 disabled:bg-brand-400 text-white font-medium py-3 px-6 rounded-md transition duration-200 flex items-center justify-center"
-        style={{backgroundColor: isSubmitting ? undefined : '#0327CD'}}
+        className="w-full bg-brand-600 hover:bg-brand-700 disabled:bg-brand-400 text-white font-medium py-3 px-6 rounded-md transition duration-200 flex items-center justify-center"
       >
         {isSubmitting ? (
           <>

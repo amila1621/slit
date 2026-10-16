@@ -26,7 +26,7 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
   };
 
   return (
-    <section className="py-20 px-4" style={{background: 'linear-gradient(to bottom right, #1E3A8A, #1E40AF)'}}>
+    <section className="py-20 px-4 bg-gradient-to-r from-brand-600 to-brand-800">
       <div ref={headerRef} className="container mx-auto max-w-4xl text-center">
         <div className="text-white">
           <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold mb-6 transition-all duration-800 ease-out ${
@@ -46,17 +46,14 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
             ctaVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
           }`}>
             <button 
-              className="bg-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors" 
-              style={{color: '#1E3A8A'}} 
+              className="bg-white text-brand-600 hover:bg-gray-100 font-semibold py-3 px-10 rounded-lg text-lg transition-colors"
               onClick={handleConnect}
-              onMouseEnter={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#F8FAFC'}} 
-              onMouseLeave={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = 'white'}}
             >
               {t('ready.cta.primary', language)}
             </button>
             <Link
               href={`/${language.toLowerCase()}/metodimme`}
-              className="border-2 border-white text-white hover:bg-white hover:text-brand-900 font-semibold py-3 px-10 rounded-lg text-lg transition-colors"
+              className="border-2 border-white text-white hover:bg-white hover:text-brand-600 font-semibold py-3 px-10 rounded-lg text-lg transition-colors"
             >
               {t('ready.cta.secondary', language)}
             </Link>
@@ -65,7 +62,7 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
           {/* Trust & No Pressure */}
           <div ref={trustRef} className={`pt-8 transition-all duration-800 ease-out ${
             trustVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
-          }`} style={{borderTop: '1px solid rgba(255, 255, 255, 0.2)'}}>
+          } border-t border-white/20`}>
             <div className={`grid md:grid-cols-3 gap-6 text-sm transition-all duration-800 ease-out delay-200 ${
               trustVisible ? 'opacity-90' : 'opacity-0'
             }`}>

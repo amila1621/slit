@@ -29,7 +29,7 @@ export default async function ContactPage({ params }: PageProps) {
   return (
     <main className="flex min-h-screen flex-col">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-brand-50 to-gray-100 py-20 px-4">
+      <section className="bg-gradient-to-br from-brand-50 to-brand-100 py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center">
             {/* Breadcrumb */}
@@ -85,7 +85,7 @@ export default async function ContactPage({ params }: PageProps) {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-bold text-brand-900">
+                  <h3 className="text-2xl font-bold text-brand-600">
                     {t('contact.consultation.title', language)}
                   </h3>
                 </div>

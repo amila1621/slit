@@ -321,7 +321,7 @@ export default async function ITSupportLandingPage({ params }: PageProps) {
 
 
       {/* Seasonal Readiness Section */}
-      <section className="py-20 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white">
+      <section className="py-20 bg-gradient-to-br from-brand-600 via-brand-700 to-brand-800 text-white">
         <div className="container mx-auto max-w-6xl px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-6">
@@ -509,7 +509,7 @@ export default async function ITSupportLandingPage({ params }: PageProps) {
       
 
       {/* Final CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white">
+      <section className="py-20 bg-gradient-to-br from-brand-600 via-brand-700 to-brand-800 text-white">
         <div className="container mx-auto max-w-4xl px-4 text-center">
           <h2 className="text-3xl md:text-5xl font-bold mb-6">
             Ready to Optimize Your Tourism Technology?

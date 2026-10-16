@@ -109,7 +109,7 @@ export function PageRenderer({ content, data, language }: PageRendererProps) {
       {/* Call to Action */}
       {data.cta && (
         <div className="mt-16 bg-brand-50 rounded-lg p-8 text-center">
-          <h3 className="text-2xl font-bold text-brand-900 mb-4">
+          <h3 className="text-2xl font-bold text-brand-600 mb-4">
             {data.cta.title}
           </h3>
           <p className="text-brand-800 mb-6">

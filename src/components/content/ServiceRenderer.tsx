@@ -133,7 +133,7 @@ export function ServiceRenderer({ content, data, language }: ServiceRendererProp
               <div className="bg-brand-50 rounded-lg p-8 text-center">
                 {data.pricing.type === 'custom' ? (
                   <div>
-                    <h3 className="text-2xl font-bold text-brand-900 mb-4">
+                    <h3 className="text-2xl font-bold text-brand-600 mb-4">
                       {t('service.custom_pricing', language) || 'Custom Pricing'}
                     </h3>
                     <p className="text-brand-800 mb-6">
@@ -142,7 +142,7 @@ export function ServiceRenderer({ content, data, language }: ServiceRendererProp
                   </div>
                 ) : (
                   <div>
-                    <div className="text-4xl font-bold text-brand-900 mb-2">
+                    <div className="text-4xl font-bold text-brand-600 mb-2">
                       {data.pricing.price}
                     </div>
                     <div className="text-brand-700 mb-4">

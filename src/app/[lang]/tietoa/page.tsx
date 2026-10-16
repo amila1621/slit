@@ -195,92 +195,13 @@ export default function AboutPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Global Presence */}
+      {/* FAQ */}
       <section ref={locationsRef} className="py-20 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
           <div className={`transition-all duration-1000 ease-out ${
             locationsVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
           }`}>
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                {t('about.locations.title', language)}
-              </h2>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                {t('about.locations.subtitle', language)}
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-              {/* Sri Lanka - Back Office */}
-              <div className="text-center p-8 bg-gradient-to-br from-brand-50 to-brand-50 rounded-2xl border border-brand-100">
-                <div className="w-20 h-20 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 7.172V5L8 4z" />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">{t('about.locations.sri_lanka.title', language)}</h3>
-                <p className="text-brand-600 font-semibold mb-4">{t('about.locations.sri_lanka.role', language)}</p>
-                <p className="text-gray-700 mb-4">
-                  {t('about.locations.sri_lanka.desc', language)}
-                </p>
-                <ul className="text-sm text-gray-600 space-y-2">
-                  <li className="flex items-center justify-center">
-                    <svg className="w-4 h-4 text-brand-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    {t('about.locations.sri_lanka.feature1', language)}
-                  </li>
-                  <li className="flex items-center justify-center">
-                    <svg className="w-4 h-4 text-brand-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    {t('about.locations.sri_lanka.feature2', language)}
-                  </li>
-                </ul>
-              </div>
-
-              {/* Finland - Command Center */}
-              <div className="text-center p-8 bg-gradient-to-br from-brand-50 to-brand-50 rounded-2xl border border-brand-100">
-                <div className="w-20 h-20 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">{t('about.locations.finland.title', language)}</h3>
-                <p className="text-brand-600 font-semibold mb-4">{t('about.locations.finland.role', language)}</p>
-                <p className="text-gray-700 mb-4">
-                  {t('about.locations.finland.desc', language)}
-                </p>
-                <ul className="text-sm text-gray-600 space-y-2">
-                  <li className="flex items-center justify-center">
-                    <svg className="w-4 h-4 text-brand-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    {t('about.locations.finland.feature1', language)}
-                  </li>
-                  <li className="flex items-center justify-center">
-                    <svg className="w-4 h-4 text-brand-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    {t('about.locations.finland.feature2', language)}
-                  </li>
-                  <li className="flex items-center justify-center">
-                    <svg className="w-4 h-4 text-brand-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    {t('about.locations.finland.feature3', language)}
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-12 text-center">
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                {t('about.locations.conclusion', language)}
-              </p>
-            </div>
-
-            <dl className="mt-12 max-w-3xl mx-auto space-y-8">
+            <dl className="max-w-3xl mx-auto space-y-8">
               {[1, 2, 3].map((n) => (
                 <div key={n}>
                   <dt className="text-lg font-semibold text-gray-900 mb-2">{t(`about.how.faq.${n}.q`, language)}</dt>

@@ -44,7 +44,7 @@ export function HeroSection({ language }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative bg-gradient-to-br from-brand-50 to-gray-100 min-h-[600px] pt-20 pb-20 flex items-center justify-center overflow-hidden">
+    <section className="relative bg-gradient-to-br from-brand-50 to-brand-100 min-h-[600px] pt-20 pb-20 flex items-center justify-center overflow-hidden">
       
       {/* Background Animation */}
       <SimpleParticles className="opacity-80 absolute inset-0" showLines={showConnections} />
@@ -138,8 +138,7 @@ export function HeroSection({ language }: HeroSectionProps) {
             isLoaded ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
           }`}>
             <button 
-              className="bg-brand-800 hover:bg-brand-900 text-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors" 
-              style={{backgroundColor: '#0327CD'}}
+              className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-10 rounded-lg text-lg transition-colors"
               onClick={handleConnect}
             >
               {showConnections ? t('home.hero.cta.connected', language) : t('home.hero.cta', language)}

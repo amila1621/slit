@@ -29,7 +29,7 @@ const getPhases = (language: Language): Phase[] => [
     details: t('method.consult.details', language),
     imageSrc: "/images/consult.png",
     color: "bg-brand-800",
-    colorStyle: "#0327CD"
+    colorStyle: "#0A6ED6"
   },
   {
     id: 2,
@@ -47,7 +47,7 @@ const getPhases = (language: Language): Phase[] => [
     details: t('method.create.details', language),
     imageSrc: "/images/Create.png",
     color: "bg-brand-800",
-    colorStyle: "#0327CD"
+    colorStyle: "#0A6ED6"
   },
   {
     id: 4,
@@ -141,7 +141,7 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
              <span 
-              style={{color: '#0327CD'}} 
+              style={{color: '#0A6ED6'}} 
               className={`inline-block transition-all duration-800 ease-out delay-300 ${
                 headerVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
               }`}
@@ -290,16 +290,7 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
           ctaVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
         }`}>
           <button 
-            className="text-white font-semibold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:-translate-y-1 active:scale-95" 
-            style={{backgroundColor: '#0327CD'}} 
-            onMouseEnter={(e) => {
-              (e.target as HTMLButtonElement).style.backgroundColor = '#053FD0';
-              (e.target as HTMLButtonElement).style.boxShadow = '0 10px 25px rgba(30, 58, 138, 0.3)';
-            }} 
-            onMouseLeave={(e) => {
-              (e.target as HTMLButtonElement).style.backgroundColor = '#0327CD';
-              (e.target as HTMLButtonElement).style.boxShadow = '';
-            }}
+            className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:-translate-y-1 active:scale-95"
           >
             {t('method.cta', language)}
           </button>

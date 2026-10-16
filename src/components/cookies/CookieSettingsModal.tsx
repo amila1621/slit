@@ -139,7 +139,7 @@ export function CookieSettingsModal() {
 
             {/* Additional Info */}
             <div className="mt-6 p-4 bg-brand-50 rounded-lg">
-              <h4 className="text-sm font-medium text-brand-900 mb-2">
+              <h4 className="text-sm font-medium text-brand-600 mb-2">
                 {t('cookie.settings.more_info')}
               </h4>
               <p className="text-sm text-brand-800">

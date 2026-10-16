@@ -85,7 +85,7 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
           }`}>
             {t('why.title', language)}{' '}
-            <span style={{color: '#0327CD'}}>{t('why.title.highlight', language)}</span>
+            <span style={{color: '#0A6ED6'}}>{t('why.title.highlight', language)}</span>
           </h2>
           <p className={`text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed transition-all duration-800 ease-out delay-300 ${
             headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
@@ -116,7 +116,7 @@ export function WhyChooseConnectSection({ language }: WhyChooseConnectSectionPro
               <ul className="space-y-3">
                 {advantage.detailKeys.map((detailKey, index) => (
                   <li key={index} className="flex items-start space-x-3">
-                    <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{backgroundColor: '#0327CD'}}></div>
+                    <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{backgroundColor: '#0A6ED6'}}></div>
                     <span className="text-gray-600">{t(detailKey, language)}</span>
                   </li>
                 ))}

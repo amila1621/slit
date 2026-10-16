@@ -125,7 +125,7 @@ export function ContactInfo({ language }: ContactInfoProps) {
             </div>
           </div>
           <div className="ml-4">
-            <h3 className="text-2xl font-bold text-brand-900 mb-3">
+            <h3 className="text-2xl font-bold text-brand-600 mb-3">
               {t('contact.response.title', language)}
             </h3>
             <p className="text-brand-800 text-lg">

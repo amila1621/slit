@@ -73,7 +73,7 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
         this.size = Math.random() * 3 + 1;
         this.opacity = Math.random() * 0.5 + 0.3;
         
-        const colors = ['#1E3A8A', '#3B82F6', '#60A5FA'];
+        const colors = ['#0A6ED6', '#0C86D9', '#4CC8E8']; // brand-600, brand-500, brand-300
         this.color = colors[Math.floor(Math.random() * colors.length)];
       }
 
@@ -153,7 +153,7 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
         animationStartTimeRef.current = currentTime;
       }
 
-      ctx.strokeStyle = '#2ecc71'; // Yellow connection lines
+      ctx.strokeStyle = '#10B6E0'; // brand-400 connection lines
       ctx.lineWidth = 1;
       
       const timeSinceStart = currentTime - animationStartTimeRef.current;
