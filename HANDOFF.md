@@ -105,7 +105,39 @@ These are deliberately left empty or unconfirmed — **do not invent them**.
 
 ## 5. Deploying to the live server
 
-**Server: to be decided.** The previous server's details were removed on 2026-10-16; add the new server's details (host, SSH user/key location, app directory, process manager, reverse proxy) here once it is set up. Never commit private keys or `.env*.local` files.
+**Server: a shared Hetzner VPS (chosen, not yet deployed to).** Checked on 2026-10-16. **Never commit IP addresses, hostnames, server IDs, SSH details, private keys, tokens or `.env*.local` files** (even though the repo is private). The server's address and access details are kept outside the repo; ask the owner.
+
+| | |
+|---|---|
+| Size | Hetzner `cpx12`: 1 vCPU, 2 GB RAM, 40 GB disk (~25 GB free), 2 GB swap (`/swapfile`, in `/etc/fstab`, `vm.swappiness=10`, added 2026-10-16) |
+| OS / runtime | Ubuntu, kernel 6.8, Docker 29.8 with compose |
+| App directory | `/opt/scandic-digital` (created, empty) |
+| Reverse proxy | **shared:** another project's nginx container owns ports 80/443; host nginx is inactive |
+
+The server is **shared with other projects** (9 containers, two Postgres databases, Redis). At the check about 1.1 GB RAM was used and ~740 MB available, CPU near idle. Port 3000 is free.
+
+Capacity verdict: **enough to run the site, not to build it.** The standalone Next.js server needs roughly 150–250 MB and SQLite adds no extra container. `docker compose up --build` and the `tools` service (builder image) need 1.5–2 GB+ and would likely run out of memory and take other projects' containers down. Rules for this server:
+
+- Only `docker compose pull && docker compose up -d`; never `--build` and never `npm run build` on the server.
+- Swap (2 GB) is in place; keep it. `docker-compose.yml` caps the `app` service at `mem_limit: 384m`.
+- Run seed/password scripts locally against a copy of the DB, or only with swap enabled.
+- HTTPS and the domain go through the existing nginx container: add a server block for `scandicdigital.fi` plus a certificate. A proxy inside a container cannot reach the compose file's `127.0.0.1:3000` binding (the host's loopback), and binding the Docker bridge address would let every container on it bypass nginx and spoof `X-Forwarded-For`. Instead, on the server only, create a `docker-compose.override.yml` next to `docker-compose.yml` (gitignored; compose loads it automatically) that joins `app` to the nginx container's network under an alias, then `proxy_pass http://scandic-digital:3000`:
+
+  ```yaml
+  services:
+    app:
+      networks:
+        default: {}
+        proxy:
+          aliases: [scandic-digital]
+  networks:
+    proxy:
+      external: true
+      name: <the nginx container's network>   # docker inspect <nginx container>
+  ```
+
+  Keep the `X-Forwarded-For` header below. That nginx belongs to another project, so test its config (`nginx -t`) before reloading — a mistake takes that project offline too.
+- Upgrade (e.g. to a 4 GB type) if traffic grows or available RAM stays under ~300 MB.
 
 **Docker (recommended).** The image is built by GitHub Actions (`.github/workflows/docker.yml`) on every push to `main` and published as `ghcr.io/amila1621/slit:latest` (plus a `sha-…` tag per commit), so the server never builds. On the server (Docker + compose plugin, nginx in front):
 
@@ -148,7 +180,7 @@ proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 
 Without it the limit can be bypassed.
 
-The limiter (`src/lib/rateLimit.ts`) is in-memory and per-process: 5 requests/minute per IPv4 address or IPv6 /64, capped at 10,000 tracked clients. When the store is full, the oldest entries that are not blocking anyone are dropped (blocked clients stay blocked); if every tracked client is blocked, new visitors are let through untracked rather than locked out. This is best-effort: someone with thousands of addresses can get past it. For real protection add an nginx limit in front of the form endpoints, for example `limit_req_zone $binary_remote_addr zone=forms:10m rate=10r/m;` and `location ~ ^/api/(contact|tourism-consultation) { limit_req zone=forms burst=5 nodelay; proxy_pass http://127.0.0.1:3000; ... }`, or move the limiter to a shared store such as Redis.
+The limiter (`src/lib/rateLimit.ts`) is in-memory and per-process: 5 requests/minute per IPv4 address or IPv6 /64, capped at 10,000 tracked clients. When the store is full, the oldest entries that are not blocking anyone are dropped (blocked clients stay blocked); if every tracked client is blocked, new visitors are let through untracked rather than locked out. This is best-effort: someone with thousands of addresses can get past it. For real protection add an nginx limit in front of the form endpoints, for example `limit_req_zone $binary_remote_addr zone=forms:10m rate=10r/m;` and `location ~ ^/api/(contact|tourism-consultation) { limit_req zone=forms burst=5 nodelay; proxy_pass http://scandic-digital:3000; ... }`, or move the limiter to a shared store such as Redis.
 
 ---
 

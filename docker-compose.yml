@@ -22,8 +22,13 @@ services:
       - site-data:/app/data
     # Only reachable from the host; nginx terminates HTTPS and proxies here
     # (it must send X-Forwarded-For, which the form rate limiter relies on).
+    # When nginx runs in another container, join its network with a
+    # server-only docker-compose.override.yml (see HANDOFF.md §5).
     ports:
       - "127.0.0.1:3000:3000"
+    # The production server is a shared 2 GB box; the standalone server
+    # needs ~150-250 MB.
+    mem_limit: 384m
     restart: unless-stopped
 
   # One-off admin tasks against the same database, e.g.:
