@@ -1,0 +1,142 @@
+# Handoff — Scandic Digital website (`connect`)
+
+Status as of 2026-10-16. Read `CLAUDE.md` first for commands and architecture; this file covers **where the work stands and what is left**.
+
+---
+
+## 1. Where things stand
+
+| Item | State |
+|---|---|
+| Branch | `amila` (14 commits ahead of `main`), **not pushed**, no upstream set |
+| Remote | `origin` → `https://github.com/amila1621/slit.git` |
+| Working tree | clean |
+| Checks | `npm run lint`, `npx tsc --noEmit`, `npm run build` all pass (build now fails on lint/type errors) |
+| Live server | **not deployed** — production still runs the old Silt Digital version |
+
+### Commits from this round of work
+| Commit | Summary |
+|---|---|
+| `5729fff2` | Earlier uncommitted July work: admin `middleware.ts`, `scripts/rotate-admin-password.ts`, tourism-consultation API, brand colour palette |
+| `b578d4aa` | Rebrand to **Scandic Digital**, Finnish-first copy, 4 core services, trust cleanup, all lint/type fixes |
+| `3b2a590e` | Form rate limiting uses the trusted client IP; limiter memory capped |
+| `19537d96` | Rate limiter groups IPv6 by /64 and never evicts active entries; new keys share an overflow bucket when full |
+
+---
+
+## 2. What changed (summary)
+
+**Positioning.** Target client is **Finnish small businesses**. Four core services, each with its own page:
+
+| Service | Route | Category id |
+|---|---|---|
+| Websites | `/[lang]/verkkosivut` | `website-development` |
+| Brand & story | `/[lang]/brandi` | `brand-positioning` |
+| Local SEO | `/[lang]/hakukoneoptimointi` (new) | `seo-optimization` |
+| Business AI | `/[lang]/tekoaly` (new) | `ai-integration` |
+
+IT support, consulting, system design and apps are secondary, listed on `/[lang]/muut-palvelut` (new). `it-tuki` and `digitaalinen-konsultointi` still exist but are out of the main nav.
+
+**Trust.** All invented testimonials, case studies, metrics and "50+ businesses" claims were removed. Placeholder phone numbers, dead social links and the dead newsletter are gone. The admin login page no longer shows test credentials.
+
+**Key files to know.**
+- `src/config/site.ts` — every company detail (name, URL, email, phone, Y-tunnus, social, team). `null` = not shown. **Never put placeholder values here.**
+- `src/data/caseStudies.ts` — real client stories only. Empty ⇒ `/tarinat` returns 404 and is hidden; adding one entry brings it back.
+- `src/lib/i18n.ts` — all copy, FI/EN/SV. Finnish is the default (`/` → `/fi`). Missing keys fall back to English.
+- `src/data/servicePackages.ts` — packages, `coreCategoryIds`, `categoryRoutes`, `getStartingPrice`.
+- `src/lib/formatPackage.ts` — localizes package prices/timelines (`2 500–4 500 €`, `3–4 viikkoa`).
+- `src/components/services/ServiceLandingPage.tsx` — shared layout for the SEO and AI pages (`seo.*` / `ai.*` keys).
+
+---
+
+## 3. Owner TODOs before launch (blocking)
+
+These are deliberately left empty or unconfirmed — **do not invent them**.
+
+1. **Fill in `src/config/site.ts`:** domain → set `NEXT_PUBLIC_SITE_URL`, email, phone, **Y-tunnus** (legally required on a Finnish business site), social URLs (optional), team names + photos.
+2. **Confirm these promises in the new copy are true** (or edit them in `src/lib/i18n.ts`):
+   - written fixed price before work starts
+   - one contact person based in Finland
+   - client owns the site and content
+   - reply within one business day
+   - sites and client data hosted in the EU
+   - data processing agreement offered, and **EU standard contractual clauses** used for data handled in Sri Lanka
+3. **Confirm AI package prices:** €1,500–3,500 (customer service assistant) and €3,500–8,000 (automation).
+4. **Native-speaker proofread** of the Finnish and Swedish copy (drafted, not reviewed).
+
+---
+
+## 4. Known gaps (not blocking, not yet done)
+
+- **Legal pages** (`privacy`, `terms`, `cookies`) are English-only hard-coded text and need review + Finnish/Swedish versions.
+- **`/it-tuki`** body is English-only hard-coded text and promises a "Seasonal Readiness Guarantee", 24/7 support and a 30-minute response. Keep only if actually offered. The `it_support.*` i18n keys are unused.
+- **Swedish IT-support packages** have no translations (37 keys); they fall back to English.
+- **`?service=` query param** on contact links is ignored by the contact form (pre-existing).
+- **`ContentEditor`** (admin) can only create content; edit mode is not implemented.
+- **`src/components/forms/TourismConsultationForm.tsx`** is not rendered anywhere (its API route exists).
+- Seeded admin account is still `admin@connect.fi` (changing it would lock out the live admin). Optional follow-up.
+- If the admin password was ever `admin123` on the live server, **rotate it** (`scripts/rotate-admin-password.ts`).
+
+---
+
+## 5. Deploying to the live server
+
+Server details and rules are in `../.claude/handoff.md` (AWS Lightsail `dev-aps`, `ubuntu@52.59.209.240`, key `~/.ssh/dev-aps-key.pem`). The app runs from `/home/ubuntu/connect` under PM2 as `connect` on port 3000 behind nginx.
+
+> ⚠️ **Do not reuse the rsync command from `../.claude/handoff.md` as-is.** It excludes env files but **not the SQLite database**. With `--delete` it would overwrite the live `prisma/prisma/dev.db` (real contact submissions and the admin account) with the local copy. Add `--exclude '*.db' --exclude '*.db-journal'`.
+
+```bash
+KEY=~/.ssh/dev-aps-key.pem; IP=52.59.209.240
+
+# 0. Back up the live database first
+ssh -i "$KEY" ubuntu@$IP 'cp /home/ubuntu/connect/prisma/prisma/dev.db ~/dev.db.backup-$(date +%F)'
+
+# 1. Sync code (note the database excludes)
+rsync -az --delete \
+  --exclude 'node_modules/' --exclude '.next/' --exclude '.git/' \
+  --exclude '.env' --exclude '.env*.local' \
+  --exclude '*.db' --exclude '*.db-journal' \
+  -e "ssh -i $KEY" ./ ubuntu@$IP:/home/ubuntu/connect/
+
+# 2. Build and restart on the server
+ssh -i "$KEY" ubuntu@$IP
+cd /home/ubuntu/connect
+# add NEXT_PUBLIC_SITE_URL to .env.local once the domain exists
+export NODE_OPTIONS="--max-old-space-size=1536"
+npm install --no-audit --no-fund
+npx prisma generate
+npm run build            # fails on lint/type errors by design
+pm2 restart connect && pm2 list
+```
+
+**Check on the server before or after deploying:** form rate limiting relies on nginx appending the real client IP:
+
+```bash
+sudo grep -i forwarded /etc/nginx/sites-enabled/connect
+# expected: proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+```
+
+If that line is missing, add it, then `sudo nginx -t && sudo systemctl reload nginx`. Without it the limit can be bypassed.
+
+The limiter (`src/lib/rateLimit.ts`) is in-memory and per-process: 5 requests/minute per IPv4 address or IPv6 /64, capped at 10,000 tracked clients. During a flood of distinct addresses, new visitors share one overflow bucket, so legitimate first-time senders may be briefly rate-limited. A shared store such as Redis would be needed if the app ever runs on more than one process.
+
+---
+
+## 6. Verifying a change
+
+```bash
+npm run lint && npx tsc --noEmit && npm run build
+npx next start -p 3005     # then open http://localhost:3005
+```
+
+Expected: `/` → `/fi`; nav shows Websites, Brand, Local SEO, Business AI, Other services; `/fi/tarinat` is 404 (until a case study is added); no "Silt Digital", `connect.fi` or `123 4567` anywhere in rendered pages; prices render as `alkaen 2 500 €` on `/fi`.
+
+---
+
+## 7. Suggested next steps
+
+1. Owner fills in §3 items.
+2. Push `amila` and open a PR into `main`.
+3. Deploy per §5, after backing up the database and checking nginx.
+4. Translate and review the legal pages; decide what to keep on `/it-tuki`.
+5. Add the first real case study to `src/data/caseStudies.ts` when a client agrees.
