@@ -8,19 +8,21 @@ Status as of 2026-10-16. Read `CLAUDE.md` first for commands and architecture; t
 
 | Item | State |
 |---|---|
-| Branch | `amila` (14 commits ahead of `main`), **not pushed**, no upstream set |
+| Branch | `amila`, pushed to `origin/amila`; pull request open into `main` |
 | Remote | `origin` → `https://github.com/amila1621/slit.git` |
 | Working tree | clean |
 | Checks | `npm run lint`, `npx tsc --noEmit`, `npm run build` all pass (build now fails on lint/type errors) |
 | Live server | **not deployed** — production still runs the old Silt Digital version |
+| Known limitation | The in-memory rate limiter cannot both resist lock-out and resist bypass once 10,000 clients are tracked. Add nginx `limit_req` (or Redis) for real protection — see §5 |
 
 ### Commits from this round of work
 | Commit | Summary |
 |---|---|
-| `5729fff2` | Earlier uncommitted July work: admin `middleware.ts`, `scripts/rotate-admin-password.ts`, tourism-consultation API, brand colour palette |
-| `b578d4aa` | Rebrand to **Scandic Digital**, Finnish-first copy, 4 core services, trust cleanup, all lint/type fixes |
-| `3b2a590e` | Form rate limiting uses the trusted client IP; limiter memory capped |
-| `19537d96` | Rate limiter groups IPv6 by /64 and never evicts active entries; new keys share an overflow bucket when full |
+| `c7be2462` | Earlier uncommitted July work: admin `middleware.ts`, `scripts/rotate-admin-password.ts`, tourism-consultation API, brand colour palette |
+| `53284bcb` | Rebrand to **Scandic Digital**, Finnish-first copy, 4 core services, trust cleanup, all lint/type fixes |
+| `1ab18f40` | Form rate limiting uses the trusted client IP; limiter memory capped |
+| `0ecb7ed3` | Rate limiter groups IPv6 by /64 and never evicts active entries |
+| `5001bc13` | When the limiter is full, evict non-blocking entries and let new clients through (replaces the shared overflow bucket) |
 
 ---
 
@@ -118,7 +120,7 @@ sudo grep -i forwarded /etc/nginx/sites-enabled/connect
 
 If that line is missing, add it, then `sudo nginx -t && sudo systemctl reload nginx`. Without it the limit can be bypassed.
 
-The limiter (`src/lib/rateLimit.ts`) is in-memory and per-process: 5 requests/minute per IPv4 address or IPv6 /64, capped at 10,000 tracked clients. When the store is full, the oldest entries that are not blocking anyone are dropped (blocked clients stay blocked); if every tracked client is blocked, new visitors are let through untracked rather than locked out. A shared store such as Redis would be needed if the app ever runs on more than one process.
+The limiter (`src/lib/rateLimit.ts`) is in-memory and per-process: 5 requests/minute per IPv4 address or IPv6 /64, capped at 10,000 tracked clients. When the store is full, the oldest entries that are not blocking anyone are dropped (blocked clients stay blocked); if every tracked client is blocked, new visitors are let through untracked rather than locked out. This is best-effort: someone with thousands of addresses can get past it. For real protection add an nginx limit in front of the form endpoints, for example `limit_req_zone $binary_remote_addr zone=forms:10m rate=10r/m;` and `location ~ ^/api/(contact|tourism-consultation) { limit_req zone=forms burst=5 nodelay; proxy_pass http://127.0.0.1:3000; ... }`, or move the limiter to a shared store such as Redis.
 
 ---
 
@@ -136,7 +138,7 @@ Expected: `/` → `/fi`; nav shows Websites, Brand, Local SEO, Business AI, Othe
 ## 7. Suggested next steps
 
 1. Owner fills in §3 items.
-2. Push `amila` and open a PR into `main`.
+2. Review and merge the open PR (`amila` → `main`).
 3. Deploy per §5, after backing up the database and checking nginx.
 4. Translate and review the legal pages; decide what to keep on `/it-tuki`.
 5. Add the first real case study to `src/data/caseStudies.ts` when a client agrees.
