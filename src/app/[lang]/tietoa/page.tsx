@@ -1,0 +1,284 @@
+'use client';
+
+import React, { useState } from 'react';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { ContactModal } from '@/components/forms/SlidingContactForm';
+import { getLanguageFromCode } from '@/lib/i18n';
+import { t } from '@/lib/i18n';
+import Link from 'next/link';
+import Image from 'next/image';
+import { site } from '@/config/site';
+
+interface PageProps {
+  params: Promise<{
+    lang: string;
+  }>;
+}
+
+export default function AboutPage({ params }: PageProps) {
+  const { lang } = React.use(params);
+  const language = getLanguageFromCode(lang);
+  const [showContactForm, setShowContactForm] = useState(false);
+
+  const { elementRef: heroRef } = useScrollAnimation({ threshold: 0.2 });
+  const { elementRef: storyRef, isVisible: storyVisible } = useScrollAnimation({ threshold: 0.3 });
+  const { elementRef: missionRef, isVisible: missionVisible } = useScrollAnimation({ threshold: 0.3 });
+  const { elementRef: locationsRef, isVisible: locationsVisible } = useScrollAnimation({ threshold: 0.3 });
+  const { elementRef: valuesRef, isVisible: valuesVisible } = useScrollAnimation({ threshold: 0.3 });
+  const { elementRef: ctaRef, isVisible: ctaVisible } = useScrollAnimation({ threshold: 0.3 });
+
+  const handleConnect = () => {
+    setShowContactForm(true);
+  };
+
+  const handleCloseContactForm = () => {
+    setShowContactForm(false);
+  };
+
+  return (
+    <main className="flex min-h-screen flex-col">
+      {/* Hero Section */}
+      <section ref={heroRef} className="bg-gradient-to-br from-brand-50 to-brand-100 py-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center">
+            <nav className="flex items-center justify-center text-sm text-gray-600 mb-6">
+              <Link href={`/${language.toLowerCase()}`} className="hover:text-brand-600">
+                {t('nav.home', language)}
+              </Link>
+              <span className="mx-2">/</span>
+              <span className="text-gray-900">{t('nav.about', language)}</span>
+            </nav>
+
+            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+              {t('nav.about', language)}
+            </h1>
+            
+            <p className="text-xl md:text-2xl text-gray-700 mb-8 max-w-4xl mx-auto">
+              {t('about.hero.subtitle', language)}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Story Section */}
+      <section ref={storyRef} className="py-20 px-4 bg-white">
+        <div className="container mx-auto max-w-6xl">
+          <div className={`transition-all duration-1000 ease-out ${
+            storyVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`}>
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                {t('about.story.title', language)}
+              </h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                {t('about.story.subtitle', language)}
+              </p>
+            </div>
+
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">{t('about.story.beginning.title', language)}</h3>
+                <p className="text-gray-700 mb-6 leading-relaxed">
+                  {t('about.story.beginning.p1', language)}
+                </p>
+                <p className="text-gray-700 mb-6 leading-relaxed">
+                  {t('about.story.beginning.p2', language)}
+                </p>
+                <p className="text-gray-700 leading-relaxed">
+                  {t('about.story.beginning.p3', language)}
+                </p>
+              </div>
+              
+              <div className="bg-brand-50 rounded-2xl p-8 border border-brand-100">
+                <h3 className="text-xl font-bold text-gray-900 mb-6">{t('about.expect.title', language)}</h3>
+                <ul className="space-y-4">
+                  {[1, 2, 3, 4].map((n) => (
+                    <li key={n} className="flex items-start text-gray-800">
+                      <svg className="w-5 h-5 text-brand-500 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                      {t(`about.expect.${n}`, language)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Team — rendered only when real people are listed in src/config/site.ts */}
+      {site.team.length > 0 && (
+        <section className="py-20 px-4 bg-white border-t border-gray-100">
+          <div className="container mx-auto max-w-6xl">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
+              {t('about.team.title', language)}
+            </h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {site.team.map((member) => (
+                <div key={member.name} className="text-center">
+                  {member.photo && (
+                    <Image
+                      src={member.photo}
+                      alt={member.name}
+                      width={160}
+                      height={160}
+                      className="w-40 h-40 rounded-full object-cover mx-auto mb-4"
+                    />
+                  )}
+                  <p className="text-lg font-semibold text-gray-900">{member.name}</p>
+                  <p className="text-gray-600">{member.role}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Mission & What We Do */}
+      <section ref={missionRef} className="py-20 px-4 bg-gray-50">
+        <div className="container mx-auto max-w-6xl">
+          <div className={`transition-all duration-1000 ease-out ${
+            missionVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`}>
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                {t('about.mission.title', language)}
+              </h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                {t('about.mission.subtitle', language)}
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+              <div className="text-center p-6 bg-white rounded-lg shadow-sm border border-gray-100">
+                <div className="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">{t('about.mission.connect_businesses.title', language)}</h3>
+                <p className="text-gray-600">{t('about.mission.connect_businesses.desc', language)}</p>
+              </div>
+
+              <div className="text-center p-6 bg-white rounded-lg shadow-sm border border-gray-100">
+                <div className="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">{t('about.mission.connect_people.title', language)}</h3>
+                <p className="text-gray-600">{t('about.mission.connect_people.desc', language)}</p>
+              </div>
+
+              <div className="text-center p-6 bg-white rounded-lg shadow-sm border border-gray-100">
+                <div className="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">{t('about.mission.connect_opportunities.title', language)}</h3>
+                <p className="text-gray-600">{t('about.mission.connect_opportunities.desc', language)}</p>
+              </div>
+            </div>
+
+            <div className="bg-brand-600 rounded-2xl p-8 md:p-12 text-white text-center">
+              <h3 className="text-2xl md:text-3xl font-bold mb-4">{t('about.mission.our_mission.title', language)}</h3>
+              <p className="text-xl mb-6 opacity-90">
+                {t('about.mission.our_mission.p1', language)}
+              </p>
+              <p className="text-lg opacity-80">
+                {t('about.mission.our_mission.p2', language)}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section ref={locationsRef} className="py-20 px-4 bg-white">
+        <div className="container mx-auto max-w-6xl">
+          <div className={`transition-all duration-1000 ease-out ${
+            locationsVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`}>
+            <dl className="max-w-3xl mx-auto space-y-8">
+              {[1, 2, 3].map((n) => (
+                <div key={n}>
+                  <dt className="text-lg font-semibold text-gray-900 mb-2">{t(`about.how.faq.${n}.q`, language)}</dt>
+                  <dd className="text-gray-700 leading-relaxed">{t(`about.how.faq.${n}.a`, language)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Values */}
+      <section ref={valuesRef} className="py-20 px-4 bg-gray-50">
+        <div className="container mx-auto max-w-6xl">
+          <div className={`transition-all duration-1000 ease-out ${
+            valuesVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`}>
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                {t('about.values.title', language)}
+              </h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                {t('about.values.subtitle', language)}
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {[1, 2, 3].map((n) => (
+                <div key={n} className="bg-white rounded-lg shadow-sm border border-gray-100 p-8 text-center">
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">{t(`about.values.${n}.title`, language)}</h3>
+                  <p className="text-gray-600">{t(`about.values.${n}.desc`, language)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section ref={ctaRef} className="bg-gray-900 text-white py-20 px-4">
+        <div className="container mx-auto max-w-4xl text-center">
+          <div className={`transition-all duration-1000 ease-out ${
+            ctaVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
+          }`}>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              {t('about.cta.title', language)}
+            </h2>
+            
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              {t('about.cta.subtitle', language)}
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button 
+                onClick={handleConnect}
+                className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
+              >
+                {t('about.cta.primary_button', language)}
+              </button>
+              
+              <Link
+                href={`/${language.toLowerCase()}/metodimme`}
+                className="border border-white text-white hover:bg-white hover:text-gray-900 font-semibold py-3 px-8 rounded-lg transition-colors"
+              >
+                {t('about.cta.secondary_button', language)}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Modal */}
+      <ContactModal
+        isOpen={showContactForm}
+        onClose={handleCloseContactForm}
+        language={language}
+      />
+    </main>
+  );
+}

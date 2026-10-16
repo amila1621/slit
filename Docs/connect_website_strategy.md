@@ -113,7 +113,7 @@ Home
 **Purpose**: Establish the importance of authentic business storytelling
 
 **Content Structure:**
-- **Headline**: "Every Finnish Business Has a Story Worth Sharing"
+- **Headline**: "Every Business Has a Story Worth Sharing"
 - **Problem Statement**: "Too many great businesses remain invisible online because generic websites don't capture what makes them special"
 - **Solution Preview**: "We uncover your authentic story and build the digital foundation to share it with the customers who need to hear it"
 - **Visual**: Before/after comparison of generic vs. story-driven business presentation

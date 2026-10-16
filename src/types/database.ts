@@ -25,15 +25,84 @@ export const INDUSTRIES: Industry[] = ['RESTAURANT', 'RETAIL', 'CONSULTING', 'HE
 export const FOLLOWUP_TYPES: FollowUpType[] = ['EMAIL', 'PHONE', 'MEETING', 'PROPOSAL', 'CONTRACT'];
 
 // Content types
-export interface ContentData {
-  [key: string]: any;
+
+// Shape of the parsed `Content.data` JSON. Every field is optional because each
+// content type (page, blog, service) uses a different subset, and the JSON is
+// authored in the admin, so renderers must guard each field.
+export interface ContentSection {
+  heading?: string;
+  content?: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+export interface ContentFeature {
+  title?: string;
+  description?: string;
+  icon?: string;
+}
+
+export interface ContentProcessStep {
+  title?: string;
+  description?: string;
+}
+
+export interface ContentCta {
+  title?: string;
+  description?: string;
+  link?: string;
+  buttonText?: string;
+  secondaryButton?: {
+    link: string;
+    text: string;
+  };
+}
+
+export interface ContentFields {
+  // Shared
+  body?: string;
+  content?: string;
+  excerpt?: string;
+  cta?: ContentCta;
+
+  // Blog
+  category?: string;
+  readTime?: string | number;
+  tags?: string[];
+  featuredImage?: string;
+  featuredImageAlt?: string;
+  featuredImageCaption?: string;
+
+  // Page
+  heroImage?: string;
+  heroImageAlt?: string;
+  sections?: ContentSection[];
+
+  // Service
+  subtitle?: string;
+  heroDescription?: string;
+  overview?: {
+    title?: string;
+    content: string;
+  };
+  features?: ContentFeature[];
+  featuresTitle?: string;
+  process?: ContentProcessStep[];
+  processTitle?: string;
+  pricing?: {
+    type?: string;
+    price?: string | number;
+    period?: string;
+    description?: string;
+  };
+  pricingTitle?: string;
 }
 
 export interface ContentWithAuthor {
   id: string;
   slug: string;
   title: string;
-  data: ContentData;
+  data: ContentFields;
   language: Language;
   status: Status;
   publishedAt: Date | null;

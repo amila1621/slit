@@ -52,7 +52,7 @@ export function ContactForm({ language }: ContactFormProps) {
 
       setIsSubmitted(true);
       reset();
-    } catch (error) {
+    } catch {
       setSubmitError(t('contact.form.error', language));
     }
   };
@@ -60,8 +60,8 @@ export function ContactForm({ language }: ContactFormProps) {
   if (isSubmitted) {
     return (
       <div className="text-center py-8">
-        <div className="inline-flex items-center justify-center w-12 h-12 bg-green-100 rounded-full mb-4">
-          <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="inline-flex items-center justify-center w-12 h-12 bg-brand-100 rounded-full mb-4">
+          <svg className="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
@@ -70,7 +70,7 @@ export function ContactForm({ language }: ContactFormProps) {
         </h3>
         <button
           onClick={() => setIsSubmitted(false)}
-          className="text-blue-600 hover:text-blue-700 text-sm"
+          className="text-brand-600 hover:text-brand-700 text-sm"
         >
           {t('contact.form.send_another', language) || 'Send another message'}
         </button>
@@ -79,98 +79,107 @@ export function ContactForm({ language }: ContactFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      {submitError && (
-        <div className="bg-red-50 border border-red-200 rounded-md p-4">
-          <p className="text-red-600 text-sm">{submitError}</p>
+    <div className="relative">
+      {isSubmitting && (
+        <div className="absolute inset-0 bg-white/70 backdrop-blur-sm z-10 flex items-center justify-center rounded-lg">
+          <div className="flex flex-col items-center">
+            <svg className="animate-spin h-8 w-8 text-brand-800 mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <p className="text-brand-800 font-medium">{t('common.loading', language)}...</p>
+          </div>
         </div>
       )}
+      
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
+        {submitError && (
+          <div className="bg-brand-50 border border-brand-200 rounded-md p-4">
+            <p className="text-brand-700 text-sm">{submitError}</p>
+          </div>
+        )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="space-y-4 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-4">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-            {t('form.name', language)} *
-          </label>
           <input
             {...register('name')}
             type="text"
             id="name"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder={t('form.name', language)}
+            className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-800 focus:border-transparent text-brand-800 transition-all duration-300 hover:border-brand-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
+            placeholder={`${t('form.name', language)} *`}
           />
           {errors.name && (
-            <p className="text-red-600 text-sm mt-1">{errors.name.message}</p>
+            <p className="text-brand-700 text-sm mt-1">{errors.name.message}</p>
           )}
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-            {t('form.email', language)} *
-          </label>
           <input
             {...register('email')}
             type="email"
             id="email"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder={t('form.email', language)}
+            className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-800 focus:border-transparent text-brand-800 transition-all duration-300 hover:border-brand-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
+            placeholder={`${t('form.email', language)} *`}
           />
           {errors.email && (
-            <p className="text-red-600 text-sm mt-1">{errors.email.message}</p>
+            <p className="text-brand-700 text-sm mt-1">{errors.email.message}</p>
           )}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="space-y-4 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-4">
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-            {t('form.phone', language)}
-          </label>
           <input
             {...register('phone')}
             type="tel"
             id="phone"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-800 focus:border-transparent text-brand-800 transition-all duration-300 hover:border-brand-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
             placeholder={t('form.phone', language)}
           />
         </div>
 
         <div>
-          <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
-            {t('form.company', language)}
-          </label>
           <input
             {...register('company')}
             type="text"
             id="company"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-800 focus:border-transparent text-brand-800 transition-all duration-300 hover:border-brand-400 transform hover:scale-[1.02] focus:scale-[1.02] hover:shadow-md focus:shadow-lg"
             placeholder={t('form.company', language)}
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-          {t('form.message', language)} *
-        </label>
         <textarea
           {...register('message')}
           id="message"
           rows={6}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          placeholder={`${t('form.message', language)}...`}
+          className="w-full px-3 py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-800 focus:border-transparent text-brand-800 transition-all duration-300 hover:border-brand-400 transform hover:scale-[1.02] focus:scale-[1.02] resize-none hover:shadow-md focus:shadow-lg"
+          placeholder={`${t('form.message', language)} *`}
         />
         {errors.message && (
-          <p className="text-red-600 text-sm mt-1">{errors.message.message}</p>
+          <p className="text-brand-700 text-sm mt-1">{errors.message.message}</p>
         )}
       </div>
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium py-3 px-6 rounded-md transition duration-200"
+        className="w-full bg-brand-600 hover:bg-brand-700 disabled:bg-brand-400 text-white font-medium py-3 px-6 rounded-md transition duration-200 flex items-center justify-center"
       >
-        {isSubmitting ? t('common.loading', language) : t('form.submit', language)}
+        {isSubmitting ? (
+          <>
+            <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            {t('common.loading', language)}
+          </>
+        ) : (
+          t('form.submit', language)
+        )}
       </button>
     </form>
+    </div>
   );
 }

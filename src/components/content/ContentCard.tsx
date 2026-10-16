@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Language } from '@/types/database';
+import { Language, ContentFields } from '@/types/database';
 import { formatDate } from '@/lib/utils';
 import { t } from '@/lib/i18n';
 
@@ -32,20 +32,19 @@ interface ContentCardProps {
 
 export function ContentCard({ content, language }: ContentCardProps) {
   // Parse the JSON data
-  let parsedData = {};
+  let data: ContentFields;
   try {
-    parsedData = JSON.parse(content.data);
-  } catch (error) {
-    parsedData = { excerpt: content.data.substring(0, 150) + '...' };
+    data = JSON.parse(content.data);
+  } catch {
+    data = { excerpt: content.data.substring(0, 150) + '...' };
   }
-
-  const data = parsedData as any;
 
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
       {/* Featured Image */}
       {data.featuredImage && (
         <div className="h-48 w-full overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element -- CMS image URLs can point at any host, so next/image remotePatterns cannot cover them */}
           <img
             src={data.featuredImage}
             alt={data.featuredImageAlt || content.title}
@@ -57,7 +56,7 @@ export function ContentCard({ content, language }: ContentCardProps) {
       <div className="p-6">
         {/* Content Type Badge */}
         <div className="mb-3">
-          <span className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium capitalize">
+          <span className="inline-block bg-brand-100 text-brand-800 px-3 py-1 rounded-full text-sm font-medium capitalize">
             {content.type.name}
           </span>
         </div>
@@ -66,7 +65,7 @@ export function ContentCard({ content, language }: ContentCardProps) {
         <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
           <Link 
             href={`/${language.toLowerCase()}/${content.slug}`}
-            className="hover:text-blue-600 transition-colors"
+            className="hover:text-brand-600 transition-colors"
           >
             {content.title}
           </Link>
@@ -101,7 +100,7 @@ export function ContentCard({ content, language }: ContentCardProps) {
         {/* Read More Link */}
         <Link
           href={`/${language.toLowerCase()}/${content.slug}`}
-          className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium transition-colors"
+          className="inline-flex items-center text-brand-600 hover:text-brand-700 font-medium transition-colors"
         >
           {content.type.name === 'service' 
             ? t('content.learn_more', language) || 'Learn More'
@@ -119,9 +118,9 @@ export function ContentCard({ content, language }: ContentCardProps) {
               {t('service.key_features', language) || 'Key Features'}:
             </h4>
             <ul className="text-sm text-gray-600 space-y-1">
-              {data.features.slice(0, 3).map((feature: any, index: number) => (
+              {data.features.slice(0, 3).map((feature, index) => (
                 <li key={index} className="flex items-center">
-                  <svg className="w-3 h-3 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="w-3 h-3 text-brand-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
                   {feature.title}

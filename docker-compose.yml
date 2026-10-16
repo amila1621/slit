@@ -1,0 +1,44 @@
+# Production stack for the Scandic Digital site.
+#
+#   docker compose pull && docker compose up -d     # run the published image
+#   docker compose up -d --build                    # or build locally (needs ~2 GB RAM)
+#
+# Runtime secrets go in .env.production.local next to this file (gitignored):
+#   NEXTAUTH_URL, NEXTAUTH_SECRET, RESEND_API_KEY, NOTIFY_EMAIL_TO, NOTIFY_EMAIL_FROM
+# NEXT_PUBLIC_* values are baked in at build time (build args below / CI workflow).
+
+services:
+  app:
+    image: ghcr.io/amila1621/slit:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://scandicdigital.fi}
+        NEXT_PUBLIC_GA_MEASUREMENT_ID: ${NEXT_PUBLIC_GA_MEASUREMENT_ID:-}
+    env_file: .env.production.local
+    environment:
+      DATABASE_URL: file:/app/data/app.db
+    volumes:
+      - site-data:/app/data
+    # Only reachable from the host; nginx terminates HTTPS and proxies here
+    # (it must send X-Forwarded-For, which the form rate limiter relies on).
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+  # One-off admin tasks against the same database, e.g.:
+  #   docker compose run --rm tools npx tsx prisma/seed.ts
+  #   docker compose run --rm -e ADMIN_NEW_PASSWORD='...' tools npx tsx scripts/rotate-admin-password.ts
+  tools:
+    profiles: [tools]
+    build:
+      context: .
+      target: builder
+    env_file: .env.production.local
+    environment:
+      DATABASE_URL: file:/app/data/app.db
+    volumes:
+      - site-data:/app/data
+
+volumes:
+  site-data:

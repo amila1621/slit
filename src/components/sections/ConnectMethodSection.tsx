@@ -1,9 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
+
+import { Language } from '@/types/database';
+import { t } from '@/lib/i18n';
+import { useScrollAnimation, useStaggeredScrollAnimation } from '@/hooks/useScrollAnimation';
 
 interface ConnectMethodSectionProps {
-  language?: any;
+  language: Language;
 }
 
 interface Phase {
@@ -11,134 +16,287 @@ interface Phase {
   title: string;
   description: string;
   details: string;
-  icon: React.ReactNode;
+  imageSrc: string;
   color: string;
   colorStyle: string;
 }
 
-const phases: Phase[] = [
+const getPhases = (language: Language): Phase[] => [
   {
     id: 1,
-    title: "Discover",
-    description: "Uncover your authentic business story and market position",
-    details: "We conduct deep interviews to understand your heritage, values, and unique approach. Through market analysis and brand audit, we identify what makes your business truly special.",
-    icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>,
-    color: "bg-blue-800",
-    colorStyle: "#1E3A8A"
+    title: t('method.consult.title', language),
+    description: t('method.consult.description', language),
+    details: t('method.consult.details', language),
+    imageSrc: "/images/consult.png",
+    color: "bg-brand-800",
+    colorStyle: "#0A6ED6"
   },
   {
     id: 2,
-    title: "Design", 
-    description: "Craft your digital narrative and technical architecture",
-    details: "We develop your brand messaging framework and create website wireframes that tell your story. Our SEO strategy ensures your authentic narrative reaches the right audience.",
-    icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>,
-    color: "bg-green-600",
-    colorStyle: "#059669"
+    title: t('method.concept.title', language), 
+    description: t('method.concept.description', language),
+    details: t('method.concept.details', language),
+    imageSrc: "/images/Concept.png",
+    color: "bg-brand-500",
+    colorStyle: "#0C86D9"
   },
   {
     id: 3,
-    title: "Deploy",
-    description: "Build and launch your complete digital solution", 
-    details: "Custom development brings your story to life with responsive design and performance optimization. We create content and integrate all necessary marketing tools.",
-    icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>,
-    color: "bg-orange-500",
-    colorStyle: "#F97316"
+    title: t('method.create.title', language),
+    description: t('method.create.description', language), 
+    details: t('method.create.details', language),
+    imageSrc: "/images/Create.png",
+    color: "bg-brand-800",
+    colorStyle: "#0A6ED6"
   },
   {
     id: 4,
-    title: "Develop",
-    description: "Continuous optimization and growth",
-    details: "Monthly performance reviews and strategic consultations keep your digital presence growing. We provide ongoing content updates and technical maintenance.",
-    icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>,
-    color: "bg-yellow-600",
-    colorStyle: "#D97706"
+    title: t('method.connect.title', language),
+    description: t('method.connect.description', language),
+    details: t('method.connect.details', language),
+    imageSrc: "/images/Connect.png",
+    color: "bg-brand-500",
+    colorStyle: "#0C86D9"
   }
 ];
 
 export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
   const [activePhase, setActivePhase] = useState<number>(1);
+  const [hoveredPhase, setHoveredPhase] = useState<number | null>(null);
+  const phases = getPhases(language);
+  
+  const { elementRef: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.2 });
+  const { containerRef: phasesRef, visibleItems: phaseVisibility } = useStaggeredScrollAnimation(4, { 
+    threshold: 0.1, 
+    staggerDelay: 200, 
+    delay: 300 
+  });
+  const { elementRef: detailsRef, isVisible: detailsVisible } = useScrollAnimation({ 
+    threshold: 0.3, 
+    delay: 800 
+  });
+  const { elementRef: ctaRef, isVisible: ctaVisible } = useScrollAnimation({ 
+    threshold: 0.5, 
+    delay: 1000 
+  });
 
   return (
-    <section className="py-20 px-4 bg-gray-50">
+    <>
+      <style jsx>{`
+        @keyframes fadeInScale {
+          from {
+            opacity: 0;
+            transform: scale(0.9);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+        
+        @keyframes bounceIn {
+          0% {
+            opacity: 0;
+            transform: scale(0.3) rotate(-180deg);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.05) rotate(-90deg);
+          }
+          70% {
+            transform: scale(0.95) rotate(-45deg);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+          }
+        }
+        
+        @keyframes slideInFromLeft {
+          from {
+            opacity: 0;
+            transform: translateX(-30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        
+        @keyframes slideInFromRight {
+          from {
+            opacity: 0;
+            transform: translateX(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+      `}</style>
+      <section className="py-20 px-4 bg-gray-50">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-            The <span style={{color: '#1E3A8A'}}>Connect Method</span>
+        <div ref={headerRef} className="text-center mb-16">
+          <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 transition-all duration-800 ease-out ${
+            headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-12'
+          }`}>
+             <span 
+              style={{color: '#0A6ED6'}} 
+              className={`inline-block transition-all duration-800 ease-out delay-300 ${
+                headerVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
+              }`}
+            >
+              {t('method.title', language)}
+            </span>
           </h2>
-          <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
-            Our proven 4-phase process transforms businesses from invisible to irresistible
+          <p className={`text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed transition-all duration-800 ease-out delay-600 ${
+            headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`}>
+            {t('method.subtitle', language)}
           </p>
+          
+          {/* Story Introduction */}
+          <div className={`mt-8 max-w-4xl mx-auto transition-all duration-800 ease-out delay-800 ${
+            headerVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
+          }`}>
+            <div className="bg-brand-50 p-6 rounded-lg">
+              <p className="text-lg text-gray-800 italic leading-relaxed">
+                {t('method.story.intro', language)}
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Phase Timeline */}
-        <div className="mb-12">
+        <div ref={phasesRef} className="mb-12">
           <div className="flex flex-col md:flex-row justify-between items-center md:items-start space-y-8 md:space-y-0 md:space-x-4">
             {phases.map((phase, index) => (
               <div key={phase.id} className="relative flex-1">
                 {/* Phase Card */}
                 <div 
-                  className={`cursor-pointer transition-all duration-300 ${
+                  className={`cursor-pointer transition-all duration-700 ease-out ${
+                    phaseVisibility[index] ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-16 scale-95'
+                  } ${
                     activePhase === phase.id 
-                      ? 'transform scale-105' 
-                      : 'hover:transform hover:scale-102'
+                      ? 'transform scale-105 -translate-y-2' 
+                      : 'hover:transform hover:scale-102 hover:-translate-y-1'
                   }`}
                   onClick={() => setActivePhase(phase.id)}
+                  onMouseEnter={() => setHoveredPhase(phase.id)}
+                  onMouseLeave={() => setHoveredPhase(null)}
                 >
                   <div 
-                    className={`p-6 rounded-lg shadow-lg bg-white border-2 ${
+                    className={`p-6 rounded-lg shadow-lg bg-white border-2 transition-all duration-300 ${
                       activePhase === phase.id 
-                        ? 'shadow-xl' 
+                        ? 'shadow-2xl border-brand-400' 
+                        : hoveredPhase === phase.id
+                        ? 'shadow-xl border-gray-300'
                         : 'border-gray-200 hover:border-gray-300'
                     }`}
-                    style={activePhase === phase.id ? {borderColor: '#0891B2', borderWidth: '2px'} : {}}
+                    style={activePhase === phase.id ? {borderColor: phase.colorStyle, borderWidth: '2px'} : {}}
                   >
-                    <div className={`w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-white`} style={{backgroundColor: phase.colorStyle}}>
-                      {phase.icon}
+                    <div 
+                      className={`w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden transition-all duration-300 ${
+                        activePhase === phase.id ? 'animate-pulse' : ''
+                      } ${
+                        hoveredPhase === phase.id ? 'transform scale-110' : ''
+                      }`} 
+                      style={{backgroundColor: phase.colorStyle}}
+                    >
+                      <div className={`transition-transform duration-300 ${hoveredPhase === phase.id ? 'scale-110' : ''}`}>
+                        <Image
+                          src={phase.imageSrc}
+                          alt={phase.title}
+                          width={40}
+                          height={40}
+                          className="object-contain"
+                        />
+                      </div>
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
-                      Phase {phase.id}: {phase.title}
+                    <h3 className={`text-xl font-bold text-gray-900 mb-2 transition-colors duration-300 ${
+                      activePhase === phase.id ? 'text-brand-800' : ''
+                    }`}>
+                      {phase.title}
                     </h3>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-gray-600 text-sm transition-colors duration-300">
                       {phase.description}
                     </p>
                   </div>
                 </div>
 
-                {/* Connector Line */}
-                {index < phases.length - 1 && (
-                  <div className="hidden md:block absolute top-8 -right-2 w-4 h-0.5 bg-gray-300 z-10"></div>
-                )}
               </div>
             ))}
           </div>
         </div>
 
         {/* Active Phase Details */}
-        <div className="bg-white rounded-lg shadow-lg p-8">
+        <div ref={detailsRef} className={`bg-white rounded-lg shadow-lg p-8 transition-all duration-800 ease-out ${
+          detailsVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-12 scale-95'
+        }`}>
           {phases.map((phase) => (
             activePhase === phase.id && (
-              <div key={phase.id} className="text-center">
-                <div className={`w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center text-white`} style={{backgroundColor: phase.colorStyle}}>
-                  {phase.icon}
+              <div 
+                key={phase.id} 
+                className="grid grid-cols-1 md:grid-cols-5 gap-8 items-center transition-all duration-500 ease-in-out transform"
+                style={{
+                  animation: 'fadeInScale 0.6s ease-out'
+                }}
+              >
+                {/* Text Section - Left */}
+                <div className="space-y-4 md:col-span-3">
+                  <h3 
+                    className="text-3xl font-bold text-gray-900 transition-all duration-500"
+                    style={{
+                      color: phase.colorStyle,
+                      animation: 'slideInFromLeft 0.6s ease-out 0.2s both'
+                    }}
+                  >
+                    {phase.title}
+                  </h3>
+                  <p 
+                    className="text-lg text-gray-700 leading-relaxed transition-all duration-500"
+                    style={{
+                      animation: 'slideInFromLeft 0.6s ease-out 0.4s both'
+                    }}
+                  >
+                    {phase.details}
+                  </p>
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                  Phase {phase.id}: {phase.title}
-                </h3>
-                <p className="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
-                  {phase.details}
-                </p>
+
+                {/* Image Section - Right */}
+                <div 
+                  className="flex justify-center md:justify-end transition-all duration-500 md:col-span-2"
+                  style={{
+                    animation: 'slideInFromRight 0.6s ease-out 0.3s both'
+                  }}
+                >
+                  <div className="transition-transform duration-300 hover:scale-105">
+                    <Image
+                      src={phase.imageSrc}
+                      alt={phase.title}
+                      width={200}
+                      height={200}
+                      className="object-contain"
+                    />
+                  </div>
+                </div>
               </div>
             )
           ))}
         </div>
 
         {/* CTA */}
-        <div className="text-center mt-12">
-          <button className="text-white font-semibold py-4 px-8 rounded-lg text-lg transition-colors" style={{backgroundColor: '#1E3A8A'}} onMouseEnter={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#1E40AF'}} onMouseLeave={(e) => {(e.target as HTMLButtonElement).style.backgroundColor = '#1E3A8A'}}>
-            Learn More About Our Method
+        <div ref={ctaRef} className={`text-center mt-12 transition-all duration-800 ease-out ${
+          ctaVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-8 scale-95'
+        }`}>
+          <button 
+            className="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:-translate-y-1 active:scale-95"
+          >
+            {t('method.cta', language)}
           </button>
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

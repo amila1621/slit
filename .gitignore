@@ -34,5 +34,7 @@ yarn-error.log*
 next-env.d.ts
 
 # Prisma
-/prisma/dev.db
-/prisma/dev.db-journal
+*.db
+*.db-journal
+# Local Claude Code reports (security audits etc.) - keep out of the repo
+.claude/reports/

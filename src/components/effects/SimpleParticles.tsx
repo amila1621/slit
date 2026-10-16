@@ -2,6 +2,18 @@
 
 import { useEffect, useRef } from 'react';
 
+interface Point {
+  x: number;
+  y: number;
+}
+
+interface Connection {
+  from: Point;
+  to: Point;
+  distance: number;
+  animationDelay: number;
+}
+
 interface SimpleParticlesProps {
   className?: string;
   showLines?: boolean;
@@ -9,9 +21,9 @@ interface SimpleParticlesProps {
 
 export function SimpleParticles({ className = '', showLines = false }: SimpleParticlesProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>();
-  const particlesRef = useRef<any[]>([]);
-  const connectionsRef = useRef<any[]>([]);
+  const animationRef = useRef<number>(0);
+  const particlesRef = useRef<Point[]>([]);
+  const connectionsRef = useRef<Connection[]>([]);
   const animationStartTimeRef = useRef<number>(0);
 
   useEffect(() => {
@@ -24,14 +36,21 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
     // Set canvas size
     const resizeCanvas = () => {
       const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
+      const dpr = window.devicePixelRatio || 1;
+      
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+      
+      ctx.scale(dpr, dpr);
     };
 
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    const particles: any[] = [];
+    const particles: Particle[] = [];
 
     // Particle class
     class Particle {
@@ -44,14 +63,17 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
       color: string;
 
       constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
+        const canvasWidth = canvas?.style.width ? parseInt(canvas.style.width) : (canvas?.width || 800);
+        const canvasHeight = canvas?.style.height ? parseInt(canvas.style.height) : (canvas?.height || 600);
+        
+        this.x = Math.random() * canvasWidth;
+        this.y = Math.random() * canvasHeight;
         this.vx = (Math.random() - 0.5) * 0.5;
         this.vy = (Math.random() - 0.5) * 0.5;
         this.size = Math.random() * 3 + 1;
         this.opacity = Math.random() * 0.5 + 0.3;
         
-        const colors = ['#1E3A8A', '#3B82F6', '#60A5FA'];
+        const colors = ['#0A6ED6', '#0C86D9', '#4CC8E8']; // brand-600, brand-500, brand-300
         this.color = colors[Math.floor(Math.random() * colors.length)];
       }
 
@@ -60,16 +82,19 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
         this.y += this.vy;
 
         // Bounce off edges
-        if (this.x < 0 || this.x > canvas.width) {
+        const canvasWidth = canvas?.style.width ? parseInt(canvas.style.width) : (canvas?.width || 800);
+        const canvasHeight = canvas?.style.height ? parseInt(canvas.style.height) : (canvas?.height || 600);
+        
+        if (this.x < 0 || this.x > canvasWidth) {
           this.vx = -this.vx;
         }
-        if (this.y < 0 || this.y > canvas.height) {
+        if (this.y < 0 || this.y > canvasHeight) {
           this.vy = -this.vy;
         }
 
         // Keep within bounds
-        this.x = Math.max(0, Math.min(canvas.width, this.x));
-        this.y = Math.max(0, Math.min(canvas.height, this.y));
+        this.x = Math.max(0, Math.min(canvasWidth, this.x));
+        this.y = Math.max(0, Math.min(canvasHeight, this.y));
       }
 
       draw() {
@@ -85,8 +110,9 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
       }
     }
 
-    // Initialize particles
-    for (let i = 0; i < 100; i++) {
+    // Initialize particles - reduce count on mobile for performance
+    const particleCount = window.innerWidth < 768 ? 50 : 100;
+    for (let i = 0; i < particleCount; i++) {
       particles.push(new Particle());
     }
 
@@ -94,14 +120,14 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
 
     // Generate static connections between nearby particles
     function generateConnections() {
-      const connections: any[] = [];
+      const connections: Connection[] = [];
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const distance = Math.sqrt(dx * dx + dy * dy);
           
-          if (distance < 100) {
+          if (distance < 200) {
             connections.push({
               from: particles[i],
               to: particles[j],
@@ -126,13 +152,13 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
         connectionsRef.current = generateConnections();
         animationStartTimeRef.current = currentTime;
       }
-      
-      ctx.strokeStyle = '#3B82F6'; // Blue connection lines
+
+      ctx.strokeStyle = '#10B6E0'; // brand-400 connection lines
       ctx.lineWidth = 1;
       
       const timeSinceStart = currentTime - animationStartTimeRef.current;
       
-      connectionsRef.current.forEach((connection: any) => {
+      connectionsRef.current.forEach((connection) => {
         const animationStart = connection.animationDelay;
         const animationDuration = 1000; // 1 second to draw each line
         
@@ -145,7 +171,7 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
           const currentEndX = connection.from.x + (dx * animationProgress);
           const currentEndY = connection.from.y + (dy * animationProgress);
           
-          const opacity = (1 - (connection.distance / 100)) * 0.7;
+          const opacity = (1 - (connection.distance / 200)) * 0.3 * animationProgress; // Fade in based on distance and progress
           ctx.save();
           ctx.globalAlpha = opacity;
           ctx.beginPath();
@@ -162,7 +188,9 @@ export function SimpleParticles({ className = '', showLines = false }: SimplePar
       if (!ctx) return;
 
       // Clear canvas
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
 
       // Update and draw particles
       particles.forEach(particle => {

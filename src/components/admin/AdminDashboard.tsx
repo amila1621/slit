@@ -2,6 +2,7 @@
 
 import { useSession, signOut } from 'next-auth/react';
 import Link from 'next/link';
+import { site } from '@/config/site';
 
 export function AdminDashboard() {
   const { data: session } = useSession();
@@ -17,7 +18,7 @@ export function AdminDashboard() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center">
-              <h1 className="text-2xl font-bold text-blue-600">Connect</h1>
+              <h1 className="text-2xl font-bold text-blue-600">{site.name}</h1>
               <span className="ml-4 text-gray-500">Admin Panel</span>
             </div>
             

@@ -5,8 +5,10 @@ import { useRouter } from 'next/navigation';
 import { useSession, signOut } from 'next-auth/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
+import { site } from '@/config/site';
 import { generateSlug } from '@/lib/utils';
 import { contentSchema, type ContentFormData } from '@/lib/validations';
 
@@ -20,7 +22,7 @@ interface ContentType {
   id: string;
   name: string;
   description: string;
-  fields: Record<string, any>;
+  fields: Record<string, unknown>;
 }
 
 async function fetchContentTypes(): Promise<ContentType[]> {
@@ -31,7 +33,7 @@ async function fetchContentTypes(): Promise<ContentType[]> {
   return response.json();
 }
 
-async function createContent(data: any) {
+async function createContent(data: ContentFormData) {
   const response = await fetch('/api/content', {
     method: 'POST',
     headers: {
@@ -48,7 +50,7 @@ async function createContent(data: any) {
   return response.json();
 }
 
-export function ContentEditor({ contentType, mode, contentId }: ContentEditorProps) {
+export function ContentEditor({ contentType, mode }: ContentEditorProps) {
   const { data: session } = useSession();
   const router = useRouter();
   const [isPreview, setIsPreview] = useState(false);
@@ -66,7 +68,7 @@ export function ContentEditor({ contentType, mode, contentId }: ContentEditorPro
     watch,
     setValue,
     formState: { errors, isSubmitting }
-  } = useForm<ContentFormData>({
+  } = useForm<z.input<typeof contentSchema>, unknown, ContentFormData>({
     resolver: zodResolver(contentSchema),
     defaultValues: {
       language: 'EN',
@@ -76,7 +78,6 @@ export function ContentEditor({ contentType, mode, contentId }: ContentEditorPro
   });
   
   const watchTitle = watch('title');
-  const watchSlug = watch('slug');
   
   // Auto-generate slug from title
   useEffect(() => {
@@ -135,7 +136,7 @@ export function ContentEditor({ contentType, mode, contentId }: ContentEditorPro
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center">
               <Link href="/admin" className="text-2xl font-bold text-blue-600">
-                Connect
+                {site.name}
               </Link>
               <span className="ml-4 text-gray-500">Admin Panel</span>
               <span className="ml-2 text-gray-300">/</span>
