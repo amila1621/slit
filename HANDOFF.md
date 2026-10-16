@@ -144,8 +144,9 @@ Capacity verdict: **enough to run the site, not to build it.** The standalone Ne
 - [x] 2 GB swap added; `/opt/scandic-digital` created (empty).
 - [x] `docker-compose.yml`: `mem_limit: 384m`, port on `127.0.0.1:3000`.
 - [x] **GHCR login on the server (2026-10-16).** The `ghcr.io/amila1621/slit` package is **private**. The server is logged in with a **classic** PAT named `scandic-server-ghcr-pull` (`read:packages` only, 90-day expiry, so it expires around 2027-01-14), stored in `/root/.docker/config.json`. `docker pull ghcr.io/amila1621/slit:latest` works. It was logged in from the owner's Mac without showing the token: `pbpaste | ssh <server> 'docker login ghcr.io -u amila1621 --password-stdin'`. Once CD logs in per run with `GITHUB_TOKEN`, revoke this token on GitHub and run `docker logout ghcr.io` on the server.
-- [ ] Create `/opt/scandic-digital/.env.production.local` (`NEXTAUTH_URL`, `NEXTAUTH_SECRET`, Resend values — see §3.6) and copy `docker-compose.yml` there.
-- [ ] Create the server-only `docker-compose.override.yml` (above), then run the first `docker compose up -d` and check the site from inside the nginx container.
+- [x] `/opt/scandic-digital/` has `docker-compose.yml` and `.env.production.local` (mode 600). `NEXTAUTH_URL` is set, and `NEXTAUTH_SECRET` was generated on the server and has never left it.
+- [ ] Fill `RESEND_API_KEY`, `NOTIFY_EMAIL_TO` and `NOTIFY_EMAIL_FROM` in that env file (owner, see §3.6). The sender domain must be verified in Resend. Until then form submissions are still saved, but no email alert is sent.
+- [x] The server-only `docker-compose.override.yml` joins the shared nginx network with the alias `scandic-digital`. First `docker compose up -d app` done on 2026-10-16: the container is healthy, `/fi` returns 200 from inside the nginx container (`http://scandic-digital:3000`), and it uses about 135 MB of RAM.
 - [ ] Create the admin user. The owner types the password, and it never goes in chat or the repo.
 - [ ] Point the `scandicdigital.fi` DNS at the server (owner, at the registrar), then add the nginx server block and certificate.
 - [ ] Set up CD (job, deploy user/key, GitHub secrets) and remove the manual GHCR token.
