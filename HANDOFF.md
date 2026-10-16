@@ -118,7 +118,7 @@ sudo grep -i forwarded /etc/nginx/sites-enabled/connect
 
 If that line is missing, add it, then `sudo nginx -t && sudo systemctl reload nginx`. Without it the limit can be bypassed.
 
-The limiter (`src/lib/rateLimit.ts`) is in-memory and per-process: 5 requests/minute per IPv4 address or IPv6 /64, capped at 10,000 tracked clients. During a flood of distinct addresses, new visitors share one overflow bucket, so legitimate first-time senders may be briefly rate-limited. A shared store such as Redis would be needed if the app ever runs on more than one process.
+The limiter (`src/lib/rateLimit.ts`) is in-memory and per-process: 5 requests/minute per IPv4 address or IPv6 /64, capped at 10,000 tracked clients. When the store is full, the oldest entries that are not blocking anyone are dropped (blocked clients stay blocked); if every tracked client is blocked, new visitors are let through untracked rather than locked out. A shared store such as Redis would be needed if the app ever runs on more than one process.
 
 ---
 

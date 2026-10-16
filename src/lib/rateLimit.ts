@@ -8,6 +8,7 @@
 interface RateLimitEntry {
   count: number;
   resetAt: number;
+  limit: number;
 }
 
 const store = new Map<string, RateLimitEntry>();
@@ -15,13 +16,18 @@ const store = new Map<string, RateLimitEntry>();
 // Upper bound on tracked keys so a flood of distinct keys cannot grow memory without limit.
 const MAX_ENTRIES = 10_000;
 
-// When the store is full of still-active entries, new keys share this bucket. Active
-// entries are never evicted, so flooding keys cannot reset an existing block (fail closed).
-const OVERFLOW_KEY = '__overflow__';
-
-function evictExpired(now: number) {
+/**
+ * Frees space when the store is full. Expired entries go first, then the oldest
+ * entries that are not blocking anyone. Blocked entries are never evicted, so
+ * flooding new keys cannot lift an existing block.
+ */
+function makeRoom(now: number) {
   for (const [key, entry] of store) {
     if (now >= entry.resetAt) store.delete(key);
+  }
+  for (const [key, entry] of store) {
+    if (store.size < MAX_ENTRIES) break;
+    if (entry.count < entry.limit) store.delete(key);
   }
 }
 
@@ -86,15 +92,18 @@ export function checkRateLimit(
   const now = Date.now();
 
   if (!store.has(key) && store.size >= MAX_ENTRIES) {
-    evictExpired(now);
-    if (store.size >= MAX_ENTRIES) key = OVERFLOW_KEY;
+    makeRoom(now);
+    // Every tracked client is currently blocked. Let this new client through untracked
+    // rather than pooling all new visitors into one bucket that an attacker could exhaust.
+    // (Anyone able to fill the store already controls enough addresses to sidestep per-IP limits.)
+    if (store.size >= MAX_ENTRIES) return true;
   }
 
   const entry = store.get(key);
 
   if (!entry || now >= entry.resetAt) {
     // No entry yet, or the previous window has expired — start a new window.
-    store.set(key, { count: 1, resetAt: now + windowMs });
+    store.set(key, { count: 1, resetAt: now + windowMs, limit });
     return true;
   }
 
