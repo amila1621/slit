@@ -10,6 +10,19 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Brand palette derived from the site's blue-to-cyan banding image */
+  --color-brand-50: #E7F8FC;
+  --color-brand-100: #BCEBF6;
+  --color-brand-200: #88DAF0;
+  --color-brand-300: #4CC8E8;
+  --color-brand-400: #10B6E0;
+  --color-brand-500: #0C86D9;
+  --color-brand-600: #0A6ED6;
+  --color-brand-700: #0856D3;
+  --color-brand-800: #053FD0;
+  --color-brand-900: #0327CD;
+  --color-brand-950: #021985;
 }
 
 @media (prefers-color-scheme: dark) {
