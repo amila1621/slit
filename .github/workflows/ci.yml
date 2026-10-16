@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main, amila]
+  pull_request:
+  workflow_dispatch:
+
+# Cancel an older run on the same branch/PR when a newer commit arrives.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, type-check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      # Build-time values only; no real secrets are needed to compile the site.
+      DATABASE_URL: file:./ci.db
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ci-only-not-a-real-secret
+      NEXT_TELEMETRY_DISABLED: 1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # matches the Lightsail server
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      - name: Audit production dependencies (critical only)
+        # Known, reviewed advisories remain (see HANDOFF.md §2b), so this reports but does not fail the run.
+        run: npm audit --omit=dev --audit-level=critical
+        continue-on-error: true

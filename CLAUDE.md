@@ -59,6 +59,7 @@ Env (`.env.local`): `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXT_PUB
 
 ### Cross-cutting
 - Security headers and CSP are set in `next.config.ts`; adding a new third-party script/origin requires updating the CSP there.
+- CI (`.github/workflows/ci.yml`, GitHub Actions, Node 22) runs `npm ci`, `prisma generate`, lint, `tsc --noEmit` and `npm run build` on pushes to `main`/`amila` and on pull requests, with dummy env values and no `.env.local`, so the build must not depend on real secrets.
 - `npm run build` runs ESLint and the type-checker and fails on errors, so keep `npm run lint` and `npx tsc --noEmit` clean before deploying. Lint currently passes with zero warnings; keep it that way.
 - Use `next/image` for local/known images. The CMS renderers (`components/content/*`) intentionally keep `<img>` with an `eslint-disable-next-line @next/next/no-img-element` comment, because editors can enter image URLs from any host and `next/image` would need each host in `remotePatterns`.
 - In JSX text, write quotes and apostrophes as `&quot;` / `&apos;` (`react/no-unescaped-entities` is an error).
