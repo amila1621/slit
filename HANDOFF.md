@@ -12,7 +12,7 @@ Status as of 2026-10-16. Read `CLAUDE.md` first for commands and architecture; t
 | Remote | `origin` → `https://github.com/amila1621/slit.git` |
 | Working tree | clean |
 | Checks | `npm run lint`, `npx tsc --noEmit`, `npm run build` all pass (build now fails on lint/type errors) |
-| Live server | **not deployed** — production still runs the old Silt Digital version |
+| Live server | **none configured** — new server details to be added (see §5) |
 | Known limitation | The in-memory rate limiter cannot both resist lock-out and resist bypass once 10,000 clients are tracked. Add nginx `limit_req` (or Redis) for real protection — see §5 |
 
 ### Commits from this round of work
@@ -105,42 +105,25 @@ These are deliberately left empty or unconfirmed — **do not invent them**.
 
 ## 5. Deploying to the live server
 
-Server details and rules are in `../.claude/handoff.md` (AWS Lightsail `dev-aps`, `ubuntu@52.59.209.240`, key `~/.ssh/dev-aps-key.pem`). The app runs from `/home/ubuntu/connect` under PM2 as `connect` on port 3000 behind nginx.
+**Server: to be decided.** The previous server's details were removed on 2026-10-16; add the new server's details (host, SSH user/key location, app directory, process manager, reverse proxy) here once it is set up. Never commit private keys or `.env*.local` files.
 
-> ⚠️ **Do not reuse the rsync command from `../.claude/handoff.md` as-is.** It excludes env files but **not the SQLite database**. With `--delete` it would overwrite the live `prisma/prisma/dev.db` (real contact submissions and the admin account) with the local copy. Add `--exclude '*.db' --exclude '*.db-journal'`.
+Requirements and lessons that apply to any server:
 
-```bash
-KEY=~/.ssh/dev-aps-key.pem; IP=52.59.209.240
+- **Node 22**, a reverse proxy (e.g. nginx) in front of `npm run start`, and a process manager or container so the app restarts on reboot.
+- **Never overwrite the live SQLite database.** When syncing code, exclude `*.db`, `*.db-journal`, `.env`, `.env*.local`, `node_modules/`, `.next/`, `.git/`. A blind `rsync --delete` would replace the live `prisma/prisma/dev.db` (real contact submissions and the admin account) with the local copy.
+- **Back up the live database first** (copy `prisma/prisma/dev.db` with a date suffix).
+- Build steps on the server: `npm ci`, `npx prisma generate`, `npm run build` (fails on lint/type errors by design), then restart the app.
+- On a small instance (1 GB RAM) build with `NODE_OPTIONS="--max-old-space-size=1536"` and swap enabled, or build elsewhere (e.g. in CI) and ship the result.
+- Env on the server: everything in `.env.example`, plus `NEXTAUTH_SECRET` (`openssl rand -base64 32`) and `NEXT_PUBLIC_SITE_URL` set **before** the build.
+- Use a static IP before pointing DNS at the server, and add HTTPS (e.g. certbot).
 
-# 0. Back up the live database first
-ssh -i "$KEY" ubuntu@$IP 'cp /home/ubuntu/connect/prisma/prisma/dev.db ~/dev.db.backup-$(date +%F)'
+**Reverse proxy requirement:** form rate limiting relies on the proxy appending the real client IP. With nginx the site config must contain:
 
-# 1. Sync code (note the database excludes)
-rsync -az --delete \
-  --exclude 'node_modules/' --exclude '.next/' --exclude '.git/' \
-  --exclude '.env' --exclude '.env*.local' \
-  --exclude '*.db' --exclude '*.db-journal' \
-  -e "ssh -i $KEY" ./ ubuntu@$IP:/home/ubuntu/connect/
-
-# 2. Build and restart on the server
-ssh -i "$KEY" ubuntu@$IP
-cd /home/ubuntu/connect
-# add NEXT_PUBLIC_SITE_URL to .env.local once the domain exists
-export NODE_OPTIONS="--max-old-space-size=1536"
-npm install --no-audit --no-fund
-npx prisma generate
-npm run build            # fails on lint/type errors by design
-pm2 restart connect && pm2 list
+```nginx
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 ```
 
-**Check on the server before or after deploying:** form rate limiting relies on nginx appending the real client IP:
-
-```bash
-sudo grep -i forwarded /etc/nginx/sites-enabled/connect
-# expected: proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-```
-
-If that line is missing, add it, then `sudo nginx -t && sudo systemctl reload nginx`. Without it the limit can be bypassed.
+Without it the limit can be bypassed.
 
 The limiter (`src/lib/rateLimit.ts`) is in-memory and per-process: 5 requests/minute per IPv4 address or IPv6 /64, capped at 10,000 tracked clients. When the store is full, the oldest entries that are not blocking anyone are dropped (blocked clients stay blocked); if every tracked client is blocked, new visitors are let through untracked rather than locked out. This is best-effort: someone with thousands of addresses can get past it. For real protection add an nginx limit in front of the form endpoints, for example `limit_req_zone $binary_remote_addr zone=forms:10m rate=10r/m;` and `location ~ ^/api/(contact|tourism-consultation) { limit_req zone=forms burst=5 nodelay; proxy_pass http://127.0.0.1:3000; ... }`, or move the limiter to a shared store such as Redis.
 
@@ -161,6 +144,6 @@ Expected: `/` → `/fi`; nav shows Websites, Brand, Local SEO, Business AI, Othe
 
 1. Owner fills in §3 items.
 2. Review and merge the open PR (`amila` → `main`).
-3. Deploy per §5, after backing up the database and checking nginx.
+3. Set up the new server, record its details in §5, and deploy (back up the database and check the proxy config first).
 4. Translate and review the legal pages; decide what to keep on `/it-tuki`.
 5. Add the first real case study to `src/data/caseStudies.ts` when a client agrees.

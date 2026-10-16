@@ -71,7 +71,7 @@ Env (`.env.local`): `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXT_PUB
 
 ## Deployment
 
-Runs on an AWS Lightsail Ubuntu box (1 GB RAM) under PM2 as process `connect` on port 3000 behind nginx, from `/home/ubuntu/connect`. Full details (and rules for deploying other apps alongside it) are in `../.claude/handoff.md`. Build on the server with `NODE_OPTIONS="--max-old-space-size=1536"` to avoid OOM, and exclude `.env*.local`, `node_modules`, `.next` when syncing.
+No server is configured yet; new server details will be added to `HANDOFF.md` §5, which also lists the server-independent deploy rules. Never overwrite the live SQLite database when deploying: exclude `*.db`, `*.db-journal`, `.env*.local`, `node_modules`, `.next` when syncing, and back the database up first.
 
 ## Reference docs
 
