@@ -23,6 +23,7 @@ Status as of 2026-10-16. Read `CLAUDE.md` first for commands and architecture; t
 | `1ab18f40` | Form rate limiting uses the trusted client IP; limiter memory capped |
 | `0ecb7ed3` | Rate limiter groups IPv6 by /64 and never evicts active entries |
 | `5001bc13` | When the limiter is full, evict non-blocking entries and let new clients through (replaces the shared overflow bucket) |
+| `09067b26` | Mobile menu redesign, brand colour cleanup, GA CSP fix, About page "Two locations" section removed, service hero icons removed (see §2a) |
 
 ---
 
@@ -49,6 +50,25 @@ IT support, consulting, system design and apps are secondary, listed on `/[lang]
 - `src/lib/formatPackage.ts` — localizes package prices/timelines (`2 500–4 500 €`, `3–4 viikkoa`).
 - `src/components/services/ServiceLandingPage.tsx` — shared layout for the SEO and AI pages (`seo.*` / `ai.*` keys).
 
+### 2a. Latest round (`09067b26`)
+
+- **About page (`/tietoa`):** the "Two locations, one team" section (Finland / Sri Lanka cards) was removed because it read as untrustworthy; all `about.locations.*` keys are gone. The 3-question FAQ below it stays. Its answers still mention "the development team" and data processing outside the EU — honest and GDPR-relevant, but reword if the owner wants no hint of it.
+- **Colour rules** (keep new code to these):
+  - Primary button: `bg-brand-600 hover:bg-brand-700 text-white`. No inline `style={{backgroundColor}}` (it silently disables Tailwind hover).
+  - Page hero: `bg-gradient-to-br from-brand-50 to-brand-100`. Closing CTA: `bg-gray-900` or `bg-gradient-to-r from-brand-600 to-brand-800` with a white `text-brand-600` button.
+  - **Do not use brand-900 (`#0327CD`)** — the owner rejected it as the wrong colour. brand-800 (`#053FD0`) is close to it and still used in ~40 places (text, gradient ends); the owner has not yet decided whether to replace it too.
+  - No Tailwind `blue-*` / hard-coded non-brand hex on the public site (admin still uses blue/purple/orange status colours — fine).
+- **Google Analytics:** CSP `connect-src` now allows `*.google-analytics.com`, `*.analytics.google.com`, `*.googletagmanager.com` (GA4 regional endpoints). `GoogleAnalytics.tsx` does not load at all while `NEXT_PUBLIC_GA_MEASUREMENT_ID` is missing or the `G-XXXXXXXXXX` placeholder.
+- **Mobile menu (`Navigation.tsx`):** full-height sheet under the header; large links with active state; Services opens as a two-column card grid with Heroicons (`icon` field on `serviceItems`; the 5th card spans both columns); pinned contact button + FI/EN/SV pill switcher; animated hamburger; scroll lock, Escape and resize-to-desktop close it. New i18n keys: `nav.menu.open`, `nav.menu.close`, `nav.language`. Desktop nav unchanged.
+- **Service page heroes** (Websites, Brand, Consulting, SEO/AI landing): the icon beside the H1 was removed. Icons remain in the package section headers, homepage service cards, `/muut-palvelut`, and the `/it-tuki` hero badge.
+- **Dev tip:** after structural JSX changes Turbopack's dev server sometimes keeps serving old SSR HTML ("Hydration failed" in console). Restart `npm run dev`.
+
+### 2b. Launch prep
+
+- **Email alerts:** `src/lib/notify.ts` emails each new contact / tourism-consultation submission via the Resend API (reply-to = the visitor). Needs `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` (sender on a Resend-verified domain); without them alerts are skipped with a warning and submissions are still saved.
+- **SEO files:** `/robots.txt` (`src/app/robots.ts`), `/sitemap.xml` (`src/app/sitemap.ts`, FI/EN/SV with hreflang + published CMS content, revalidated hourly) and `/llms.txt` (`src/app/llms.txt/route.ts`, built from i18n + service data + `site.ts`). All need `NEXT_PUBLIC_SITE_URL` at build time; the sitemap is empty without it.
+- **Dependencies:** `npm audit fix` (Next 15.5.28, next-auth 4.24.15, patched sharp/dompurify/undici etc.); unused `@auth/prisma-adapter` removed. Remaining production advisories: next-auth's bundled `@auth/core` (email-provider and v5 token code, not used here), `prisma` CLI (needs v7 major upgrade), `cookie` (low). Run `npm ci` on the server after syncing.
+
 ---
 
 ## 3. Owner TODOs before launch (blocking)
@@ -65,6 +85,8 @@ These are deliberately left empty or unconfirmed — **do not invent them**.
    - data processing agreement offered, and **EU standard contractual clauses** used for data handled in Sri Lanka
 3. **Confirm AI package prices:** €1,500–3,500 (customer service assistant) and €3,500–8,000 (automation).
 4. **Native-speaker proofread** of the Finnish and Swedish copy (drafted, not reviewed).
+5. **GA4 measurement ID:** set the real `NEXT_PUBLIC_GA_MEASUREMENT_ID` in `.env.local` (dev) and on the server, then rebuild — it is baked in at build time. Until then analytics is off.
+6. **Resend:** verify the domain in Resend and set `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` on the server, or nobody is notified of new inquiries (see §2b).
 
 ---
 

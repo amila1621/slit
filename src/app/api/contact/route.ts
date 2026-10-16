@@ -4,6 +4,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/database';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
+import { notifyNewSubmission } from '@/lib/notify';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -42,12 +43,18 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // TODO: Add email notification logic here
-    // This could integrate with services like:
-    // - Nodemailer for SMTP
-    // - SendGrid, Mailgun, or similar services
-    // - Slack webhook for instant notifications
-    
+    await notifyNewSubmission({
+      subject: `New inquiry: ${contact.name}${contact.company ? ` (${contact.company})` : ''}`,
+      replyTo: contact.email,
+      fields: {
+        Name: contact.name,
+        Email: contact.email,
+        Phone: contact.phone,
+        Company: contact.company,
+        Message: contact.message,
+      },
+    });
+
     console.log('New contact submission:', {
       id: contact.id,
       name: contact.name,

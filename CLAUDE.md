@@ -21,7 +21,7 @@ ADMIN_NEW_PASSWORD='…' npx tsx scripts/rotate-admin-password.ts  # rotate admi
 npx tsc --noEmit                 # type-check without a full build
 ```
 
-Env (`.env.local`): `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`; `SEED_ADMIN_PASSWORD` for seeding. See `.env.example`.
+Env (`.env.local`): `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`; `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` for form-submission email alerts (`src/lib/notify.ts`; skipped with a warning if unset); `SEED_ADMIN_PASSWORD` for seeding. See `.env.example`.
 
 ## Architecture
 
@@ -65,6 +65,7 @@ Env (`.env.local`): `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXT_PUB
 - Image paths are case-sensitive in production (Linux), e.g. `/images/Create.png`.
 - The privacy/terms/cookie pages and the `it-tuki` page body are English-only hard-coded text; the `it_support.*` i18n keys are unused.
 - Cookie consent (`contexts/CookieConsentContext.tsx`, `components/cookies/*`) gates Google Analytics loading.
+- `src/app/robots.ts`, `src/app/sitemap.ts` and `src/app/llms.txt/route.ts` need `NEXT_PUBLIC_SITE_URL` for absolute URLs (the sitemap is empty without it). When adding a public route under `[lang]/`, add it to `staticRoutes` in `sitemap.ts` (and to `llms.txt` if it matters).
 - Path alias `@/*` → `src/*`.
 
 ## Deployment

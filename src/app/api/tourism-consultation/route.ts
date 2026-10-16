@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/database';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
+import { notifyNewSubmission } from '@/lib/notify';
 
 const tourismConsultationSchema = z.object({
   businessName: z.string().min(2, 'Business name must be at least 2 characters'),
@@ -38,6 +39,22 @@ export async function POST(request: NextRequest) {
         ip,
         userAgent: request.headers.get('user-agent') || null,
         source: source || 'tourism-landing',
+      },
+    });
+
+    await notifyNewSubmission({
+      subject: `New tourism IT consultation: ${data.businessName}`,
+      replyTo: data.email,
+      fields: {
+        Business: data.businessName,
+        'Contact person': data.contactPerson,
+        Email: data.email,
+        Phone: data.phone,
+        Location: data.primaryLocation,
+        Employees: data.employees,
+        'Tourism activities': data.tourismActivities,
+        'IT challenges': data.itChallenges,
+        'Heard about us': data.hearAboutUs,
       },
     });
 
