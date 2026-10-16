@@ -139,6 +139,17 @@ Capacity verdict: **enough to run the site, not to build it.** The standalone Ne
   Keep the `X-Forwarded-For` header below. That nginx belongs to another project, so test its config (`nginx -t`) before reloading — a mistake takes that project offline too.
 - Upgrade (e.g. to a 4 GB type) if traffic grows or available RAM stays under ~300 MB.
 
+**Deployment status (2026-10-16): first deploy is manual, then CD.** Every update after the first deploy is meant to go through a CD job in `docker.yml`. That job would back up the DB, then `IMAGE_TAG=sha-<commit> docker compose pull app && up -d app`, then run a health check with automatic rollback. It would use a dedicated deploy user and key, a GitHub `production` environment, and the workflow's `GITHUB_TOKEN` for the GHCR login on each run.
+
+- [x] 2 GB swap added; `/opt/scandic-digital` created (empty).
+- [x] `docker-compose.yml`: `mem_limit: 384m`, port on `127.0.0.1:3000`.
+- [x] **GHCR login on the server (2026-10-16).** The `ghcr.io/amila1621/slit` package is **private**. The server is logged in with a **classic** PAT named `scandic-server-ghcr-pull` (`read:packages` only, 90-day expiry, so it expires around 2027-01-14), stored in `/root/.docker/config.json`. `docker pull ghcr.io/amila1621/slit:latest` works. It was logged in from the owner's Mac without showing the token: `pbpaste | ssh <server> 'docker login ghcr.io -u amila1621 --password-stdin'`. Once CD logs in per run with `GITHUB_TOKEN`, revoke this token on GitHub and run `docker logout ghcr.io` on the server.
+- [ ] Create `/opt/scandic-digital/.env.production.local` (`NEXTAUTH_URL`, `NEXTAUTH_SECRET`, Resend values — see §3.6) and copy `docker-compose.yml` there.
+- [ ] Create the server-only `docker-compose.override.yml` (above), then run the first `docker compose up -d` and check the site from inside the nginx container.
+- [ ] Create the admin user. The owner types the password, and it never goes in chat or the repo.
+- [ ] Point the `scandicdigital.fi` DNS at the server (owner, at the registrar), then add the nginx server block and certificate.
+- [ ] Set up CD (job, deploy user/key, GitHub secrets) and remove the manual GHCR token.
+
 **Docker (recommended).** The image is built by GitHub Actions (`.github/workflows/docker.yml`) on every push to `main` and published as `ghcr.io/amila1621/slit:latest` (plus a `sha-…` tag per commit), so the server never builds. On the server (Docker + compose plugin, nginx in front):
 
 ```bash
