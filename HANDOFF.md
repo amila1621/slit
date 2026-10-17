@@ -105,7 +105,57 @@ These are deliberately left empty or unconfirmed — **do not invent them**.
 
 ## 5. Deploying to the live server
 
-**Server: to be decided.** The previous server's details were removed on 2026-10-16; add the new server's details (host, SSH user/key location, app directory, process manager, reverse proxy) here once it is set up. Never commit private keys or `.env*.local` files.
+**Server: a shared Hetzner VPS (chosen, not yet deployed to).** Checked on 2026-10-16. **Never commit IP addresses, hostnames, server IDs, SSH details, private keys, tokens or `.env*.local` files** (even though the repo is private). The server's address and access details are kept outside the repo; ask the owner.
+
+| | |
+|---|---|
+| Size | Hetzner `cpx12`: 1 vCPU, 2 GB RAM, 40 GB disk (~25 GB free), 2 GB swap (`/swapfile`, in `/etc/fstab`, `vm.swappiness=10`, added 2026-10-16) |
+| OS / runtime | Ubuntu, kernel 6.8, Docker 29.8 with compose |
+| App directory | `/opt/scandic-digital` (created, empty) |
+| Reverse proxy | **shared:** another project's nginx container owns ports 80/443; host nginx is inactive |
+
+The server is **shared with other projects** (9 containers, two Postgres databases, Redis). At the check about 1.1 GB RAM was used and ~740 MB available, CPU near idle. Port 3000 is free.
+
+Capacity verdict: **enough to run the site, not to build it.** The standalone Next.js server needs roughly 150–250 MB and SQLite adds no extra container. `docker compose up --build` and the `tools` service (builder image) need 1.5–2 GB+ and would likely run out of memory and take other projects' containers down. Rules for this server:
+
+- Only `docker compose pull && docker compose up -d`; never `--build` and never `npm run build` on the server.
+- Swap (2 GB) is in place; keep it. `docker-compose.yml` caps the `app` service at `mem_limit: 384m`.
+- Run seed/password scripts locally against a copy of the DB, or only with swap enabled.
+- HTTPS and the domain go through the existing nginx container: add a server block for `scandicdigital.fi` plus a certificate. A proxy inside a container cannot reach the compose file's `127.0.0.1:3000` binding (the host's loopback), and binding the Docker bridge address would let every container on it bypass nginx and spoof `X-Forwarded-For`. Instead, on the server only, create a `docker-compose.override.yml` next to `docker-compose.yml` (gitignored; compose loads it automatically) that joins `app` to the nginx container's network under an alias, then `proxy_pass http://scandic-digital:3000`:
+
+  ```yaml
+  services:
+    app:
+      networks:
+        default: {}
+        proxy:
+          aliases: [scandic-digital]
+  networks:
+    proxy:
+      external: true
+      name: <the nginx container's network>   # docker inspect <nginx container>
+  ```
+
+  Keep the `X-Forwarded-For` header below. That nginx belongs to another project, so test its config (`nginx -t`) before reloading — a mistake takes that project offline too.
+- Upgrade (e.g. to a 4 GB type) if traffic grows or available RAM stays under ~300 MB.
+
+**Deployment status (2026-10-16): first deploy is manual, then CD.** Every update after the first deploy is meant to go through a CD job in `docker.yml`. That job backs up the DB, pulls the image by digest, restarts it, and runs a health check with automatic rollback (see the CD item below). It would use a dedicated deploy user and key, a GitHub `production` environment, and the workflow's `GITHUB_TOKEN` for the GHCR login on each run.
+
+- [x] 2 GB swap added; `/opt/scandic-digital` created (empty).
+- [x] `docker-compose.yml`: `mem_limit: 384m`, port on `127.0.0.1:3000`.
+- [x] **GHCR login on the server (2026-10-16).** The `ghcr.io/amila1621/slit` package is **private**. The server is logged in with a **classic** PAT named `scandic-server-ghcr-pull` (`read:packages` only, 90-day expiry, so it expires around 2027-01-14), stored in `/root/.docker/config.json`. `docker pull ghcr.io/amila1621/slit:latest` works. It was logged in from the owner's Mac without showing the token: `pbpaste | ssh <server> 'docker login ghcr.io -u amila1621 --password-stdin'`. Once CD logs in per run with `GITHUB_TOKEN`, revoke this token on GitHub and run `docker logout ghcr.io` on the server.
+- [x] `/opt/scandic-digital/` has `docker-compose.yml` and `.env.production.local` (mode 600). `NEXTAUTH_URL` is set, and `NEXTAUTH_SECRET` was generated on the server and has never left it.
+- [ ] Fill `RESEND_API_KEY`, `NOTIFY_EMAIL_TO` and `NOTIFY_EMAIL_FROM` in that env file (owner, see §3.6). The sender domain must be verified in Resend. Until then form submissions are still saved, but no email alert is sent.
+- [x] The server-only `docker-compose.override.yml` joins the shared nginx network with the alias `scandic-digital`. First `docker compose up -d app` done on 2026-10-16: the container is healthy, `/fi` returns 200 from inside the nginx container (`http://scandic-digital:3000`), and it uses about 135 MB of RAM.
+- [ ] Create the admin user. The owner types the password, and it never goes in chat or the repo.
+- [x] **Live on 2026-10-16.** DNS is at Zoner: the A records for `@` and `www` now point to the server, and MX/SPF are unchanged (mail stays at Zoner). Blocks marked `# BEGIN/END scandicdigital.fi` were added to the shared `nginx.conf`. They proxy to `http://scandic-digital:3000` through a variable with `resolver 127.0.0.11`, so nginx still starts when our container is down. Backups are saved as `nginx.conf.bak-scandic-*`. The Let's Encrypt certificate is ECDSA (webroot `/var/www/certbot`) and renews through the host's `certbot.timer`, with a reload hook. HSTS is currently sent twice (app and nginx); drop the nginx `add_header` next time that file is edited.
+- [x] **CD set up on 2026-10-16.** Pushes to `main` build the image and then run the `deploy` job (`docker.yml`). That job runs in the GitHub environment `production`, which allows only the `main` branch, with secrets `DEPLOY_HOST`, `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS`.
+  - It connects to the server as user `deploy`, which is in the `docker` group, has its password locked, and whose key is in `authorized_keys` as `restrict,command="/opt/scandic-digital/deploy.sh"`. So the key can only run that script.
+  - `docker/deploy.sh` takes `sha256:<digest> <actor>`, where the digest is the build job's `steps.build.outputs.digest`, so the server runs exactly the image CI built. It also takes the job's `GITHUB_TOKEN` on stdin. It backs up the DB with `VACUUM INTO` to `/opt/scandic-digital/backups/` (keeps the last 14), logs in to GHCR, pulls `ghcr.io/amila1621/slit@sha256:…`, logs out, and writes `APP_IMAGE=<that reference>` to `.env`. The `image:` line in `docker-compose.yml` reads it. Then it runs `up -d` and health-checks `/robots.txt` and `/fi`, both directly and through nginx. On failure it saves the last 100 app log lines to `backups/deploy-failure-*.log` on the server (only the path goes to CI, since logs can hold form data), restarts the previous image (tagged `:rollback`), and exits non-zero. The DB is not restored automatically; the backup path is printed in the log.
+  - `/opt/scandic-digital` is root-owned. `deploy` owns only `.env`, `.env.production.local`, `.deploy.lock` and `backups/`.
+  - **When `docker/deploy.sh` changes, copy it to the server by hand** (`scp` it, then `chown root:root` and `chmod 755`). CD does not update the script it runs.
+  - **Manual deploy or rollback** as root in `/opt/scandic-digital`: set `APP_IMAGE=ghcr.io/amila1621/slit@sha256:<digest>` (or `:sha-<commit>`, `:rollback`) in `.env`, then run `docker compose pull app && docker compose up -d app`. The digest of each run is printed in the Actions log.
+- [ ] After the first successful CD run, revoke the `scandic-server-ghcr-pull` PAT on GitHub and run `docker logout ghcr.io` as root on the server.
 
 **Docker (recommended).** The image is built by GitHub Actions (`.github/workflows/docker.yml`) on every push to `main` and published as `ghcr.io/amila1621/slit:latest` (plus a `sha-…` tag per commit), so the server never builds. On the server (Docker + compose plugin, nginx in front):
 
@@ -123,7 +173,7 @@ docker compose logs -f app                           # logs
 docker compose run --rm -e SEED_ADMIN_PASSWORD='...' tools npx tsx prisma/seed.ts
 # back up the database (do this before every update)
 docker compose cp app:/app/data/app.db ./app.db.backup-$(date +%F)
-# roll back: IMAGE_TAG=sha-<commit> docker compose up -d
+# roll back: APP_IMAGE=ghcr.io/amila1621/slit:sha-<commit> docker compose up -d
 ```
 
 The database lives in the `site-data` volume, so redeploys never touch it. On start the container runs `prisma db push`; a schema change that would lose data makes it stop instead (back up, then resolve by hand). The `tools` service builds the full builder image, which needs ~2 GB RAM, so on a 1 GB server prefer running admin scripts elsewhere or add swap first. To move the existing data in, copy the old `dev.db` into the volume: `docker compose cp ./dev.db app:/app/data/app.db && docker compose restart app`.
@@ -148,7 +198,7 @@ proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 
 Without it the limit can be bypassed.
 
-The limiter (`src/lib/rateLimit.ts`) is in-memory and per-process: 5 requests/minute per IPv4 address or IPv6 /64, capped at 10,000 tracked clients. When the store is full, the oldest entries that are not blocking anyone are dropped (blocked clients stay blocked); if every tracked client is blocked, new visitors are let through untracked rather than locked out. This is best-effort: someone with thousands of addresses can get past it. For real protection add an nginx limit in front of the form endpoints, for example `limit_req_zone $binary_remote_addr zone=forms:10m rate=10r/m;` and `location ~ ^/api/(contact|tourism-consultation) { limit_req zone=forms burst=5 nodelay; proxy_pass http://127.0.0.1:3000; ... }`, or move the limiter to a shared store such as Redis.
+The limiter (`src/lib/rateLimit.ts`) is in-memory and per-process: 5 requests/minute per IPv4 address or IPv6 /64, capped at 10,000 tracked clients. When the store is full, the oldest entries that are not blocking anyone are dropped (blocked clients stay blocked); if every tracked client is blocked, new visitors are let through untracked rather than locked out. This is best-effort: someone with thousands of addresses can get past it. For real protection add an nginx limit in front of the form endpoints, for example `limit_req_zone $binary_remote_addr zone=forms:10m rate=10r/m;` and `location ~ ^/api/(contact|tourism-consultation) { limit_req zone=forms burst=5 nodelay; proxy_pass http://scandic-digital:3000; ... }`, or move the limiter to a shared store such as Redis.
 
 ---
 

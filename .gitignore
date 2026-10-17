@@ -38,3 +38,6 @@ next-env.d.ts
 *.db-journal
 # Local Claude Code reports (security audits etc.) - keep out of the repo
 .claude/reports/
+
+# server-specific compose overrides (never committed)
+docker-compose.override.yml
