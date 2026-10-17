@@ -137,7 +137,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Established businesses, professional services',
     description: 'Advanced website solution with custom functionality and enhanced features for growing businesses.',
     features: [
-      'Everything in Essential PLUS:',
+      'Everything in Essential',
       '10-15 pages with advanced functionality',
       'Custom animations and interactions',
       'Advanced SEO optimization',
@@ -167,7 +167,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Growing companies, complex business needs',
     description: 'Comprehensive enterprise solution with unlimited features and advanced integrations.',
     features: [
-      'Everything in Professional PLUS:',
+      'Everything in Professional',
       'Unlimited pages and custom functionality',
       'E-commerce integration (if needed)',
       'Advanced user authentication',
@@ -226,7 +226,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Established businesses, market expansion',
     description: 'Comprehensive brand strategy for businesses ready to scale and expand their market presence.',
     features: [
-      'Everything in Foundation PLUS:',
+      'Everything in Foundation',
       'Extended story discovery',
       'Customer journey mapping',
       'Brand voice and tone guidelines',
@@ -255,7 +255,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Companies undergoing major changes, market leaders',
     description: 'Complete brand transformation for organizations ready to lead their market.',
     features: [
-      'Everything in Complete PLUS:',
+      'Everything in Complete',
       'Full market analysis and insights',
       'Brand architecture development',
       'Stakeholder interview process',
@@ -308,7 +308,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Businesses targeting broader markets',
     description: 'Comprehensive SEO strategy to improve rankings and organic traffic.',
     features: [
-      'Everything in Local PLUS:',
+      'Everything in Local',
       'Comprehensive SEO audit',
       'Technical SEO optimization',
       'Content optimization strategy',
@@ -331,7 +331,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Large businesses, e-commerce, multiple locations',
     description: 'Advanced SEO solution for complex websites and enterprise needs.',
     features: [
-      'Everything in Professional PLUS:',
+      'Everything in Professional',
       'Multi-location SEO setup',
       'E-commerce SEO optimization',
       'International SEO strategy',
@@ -384,7 +384,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Complex business needs, enterprise-level planning',
     description: 'Comprehensive system design for complex enterprise requirements.',
     features: [
-      'Everything in Architecture Planning PLUS:',
+      'Everything in Architecture Planning',
       'Database design and optimization',
       'API design and documentation',
       'User experience flow mapping',
@@ -437,7 +437,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Established tourism businesses (10-50 employees)',
     description: 'Comprehensive IT management designed for growing tourism operations with seasonal demands.',
     features: [
-      'Everything in Starter PLUS:',
+      'Everything in Starter',
       '24/7 priority support during peak season',
       'Property management system integration',
       'Advanced guest data security',
@@ -459,7 +459,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Large tourism enterprises (50+ employees)',
     description: 'Enterprise-grade IT solutions for major tourism operations with complex multi-location needs.',
     features: [
-      'Everything in Professional PLUS:',
+      'Everything in Professional',
       'Dedicated tourism IT specialist',
       'Multi-location system management',
       'Advanced analytics and reporting',
@@ -510,7 +510,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Complex business apps, customer-facing solutions',
     description: 'Advanced mobile application with custom features and integrations.',
     features: [
-      'Everything in Simple PLUS:',
+      'Everything in Simple',
       '15-25 advanced features',
       'Custom backend development',
       'Advanced user management',
@@ -540,7 +540,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Complex enterprise solutions, market-leading apps',
     description: 'Enterprise-grade mobile application with unlimited features and scalability.',
     features: [
-      'Everything in Professional PLUS:',
+      'Everything in Professional',
       'Unlimited features and complexity',
       'Multi-platform development',
       'Advanced integrations',
@@ -660,7 +660,7 @@ export const servicePackages: ServicePackage[] = [
     perfectFor: 'Businesses ready for comprehensive digital change',
     description: 'Complete digital transformation strategy with change management and implementation planning.',
     features: [
-      'Everything in Assessment PLUS:',
+      'Everything in Assessment',
       'Detailed transformation roadmap',
       'Change management strategy',
       'Staff training plans',

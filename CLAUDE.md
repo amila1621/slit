@@ -67,7 +67,7 @@ Env (`.env.local`): `DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `NEXT_PUB
 - Use `next/image` for local/known images. The CMS renderers (`components/content/*`) intentionally keep `<img>` with an `eslint-disable-next-line @next/next/no-img-element` comment, because editors can enter image URLs from any host and `next/image` would need each host in `remotePatterns`.
 - In JSX text, write quotes and apostrophes as `&quot;` / `&apos;` (`react/no-unescaped-entities` is an error).
 - Image paths are case-sensitive in production (Linux), e.g. `/images/Create.png`.
-- The privacy/terms/cookie pages and the `it-tuki` page body are English-only hard-coded text; the `it_support.*` i18n keys are unused.
+- The privacy/terms/cookie pages use `legal.*` i18n keys (shared hero in `components/legal/LegalHero.tsx`) and the `it-tuki` page uses `itpage.*` keys; `{name}` in those strings is replaced with `site.name`.
 - Cookie consent (`contexts/CookieConsentContext.tsx`, `components/cookies/*`) gates Google Analytics loading.
 - Every page under `[lang]/` must set `alternates: localizedAlternates(lang, '<route>')` (`src/lib/seo.ts`) in its own `generateMetadata` (client-component pages do it in a sibling `layout.tsx`, see `metodimme`/`tietoa`). The `[lang]` layout deliberately sets no canonical: it cannot know the path, and a layout canonical would point every page at the home page. Titles get `| Scandic Digital` from the layout template, so don't add the site name to page titles.
 - `src/app/robots.ts`, `src/app/sitemap.ts` and `src/app/llms.txt/route.ts` need `NEXT_PUBLIC_SITE_URL` for absolute URLs (the sitemap is empty without it). When adding a public route under `[lang]/`, add it to `staticRoutes` in `sitemap.ts` (and to `llms.txt` if it matters).
