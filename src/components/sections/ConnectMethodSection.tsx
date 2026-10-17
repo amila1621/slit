@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 
 import { Language } from '@/types/database';
@@ -171,15 +171,15 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
         <div ref={phasesRef} className="mb-12">
           <div className="flex flex-col md:flex-row justify-between items-center md:items-start space-y-8 md:space-y-0 md:space-x-4">
             {phases.map((phase, index) => (
-              <div key={phase.id} className="relative flex-1">
+              <div key={phase.id} className="relative flex-1 w-full">
                 {/* Phase Card */}
                 <div 
-                  className={`cursor-pointer transition-all duration-700 ease-out ${
+                  className={`md:cursor-pointer transition-all duration-700 ease-out ${
                     phaseVisibility[index] ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-16 scale-95'
                   } ${
                     activePhase === phase.id 
-                      ? 'transform scale-105 -translate-y-2' 
-                      : 'hover:transform hover:scale-102 hover:-translate-y-1'
+                      ? 'md:scale-105 md:-translate-y-2'
+                      : 'md:hover:scale-102 md:hover:-translate-y-1'
                   }`}
                   onClick={() => setActivePhase(phase.id)}
                   onMouseEnter={() => setHoveredPhase(phase.id)}
@@ -187,17 +187,17 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
                 >
                   <div 
                     className={`p-6 rounded-lg shadow-lg bg-white border-2 transition-all duration-300 ${
-                      activePhase === phase.id 
-                        ? 'shadow-2xl border-brand-400' 
+                      activePhase === phase.id
+                        ? 'border-gray-200 md:shadow-2xl md:border-(--phase-color)'
                         : hoveredPhase === phase.id
-                        ? 'shadow-xl border-gray-300'
-                        : 'border-gray-200 hover:border-gray-300'
+                        ? 'border-gray-200 md:shadow-xl md:border-gray-300'
+                        : 'border-gray-200 md:hover:border-gray-300'
                     }`}
-                    style={activePhase === phase.id ? {borderColor: phase.colorStyle, borderWidth: '2px'} : {}}
+                    style={{ '--phase-color': phase.colorStyle } as CSSProperties}
                   >
                     <div 
-                      className={`w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden transition-all duration-300 ${
-                        activePhase === phase.id ? 'animate-pulse' : ''
+                      className={`hidden md:flex w-16 h-16 rounded-full mx-auto mb-4 items-center justify-center overflow-hidden transition-all duration-300 ${
+                        activePhase === phase.id ? 'md:animate-pulse' : ''
                       } ${
                         hoveredPhase === phase.id ? 'transform scale-110' : ''
                       }`} 
@@ -214,13 +214,28 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
                       </div>
                     </div>
                     <h3 className={`text-xl font-bold text-gray-900 mb-2 transition-colors duration-300 ${
-                      activePhase === phase.id ? 'text-brand-800' : ''
+                      activePhase === phase.id ? 'md:text-brand-800' : ''
                     }`}>
                       {phase.title}
                     </h3>
                     <p className="text-gray-600 text-sm transition-colors duration-300">
                       {phase.description}
                     </p>
+                    {/* Mobile has no details panel, so show the full text in the card */}
+                    <div className="md:hidden mt-4 pt-4 border-t border-gray-100">
+                      <p className="text-gray-700 leading-relaxed">
+                        {phase.details}
+                      </p>
+                      <div className="flex justify-center mt-6">
+                        <Image
+                          src={phase.imageSrc}
+                          alt={phase.title}
+                          width={160}
+                          height={160}
+                          className="object-contain"
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -230,7 +245,7 @@ export function ConnectMethodSection({ language }: ConnectMethodSectionProps) {
         </div>
 
         {/* Active Phase Details */}
-        <div ref={detailsRef} className={`bg-white rounded-lg shadow-lg p-8 transition-all duration-800 ease-out ${
+        <div ref={detailsRef} className={`hidden md:block bg-white rounded-lg shadow-lg p-8 transition-all duration-800 ease-out ${
           detailsVisible ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-12 scale-95'
         }`}>
           {phases.map((phase) => (

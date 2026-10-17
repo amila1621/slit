@@ -30,6 +30,7 @@ export default async function LocalSeoPage({ params }: PageProps) {
       categoryId="seo-optimization"
       keyPrefix="seo"
       contactService="seo"
+      showOffer
     />
   );
 }

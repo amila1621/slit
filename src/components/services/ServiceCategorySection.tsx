@@ -24,12 +24,12 @@ export function ServiceCategorySection({
   const hasMorePackages = packages.length > 3 && !showAll;
 
   return (
-    <section className="py-16 border-b border-gray-100 last:border-b-0">
+    <section className="pt-6 pb-16 md:pt-16 border-b border-gray-100 last:border-b-0">
       <div className="container mx-auto max-w-7xl px-4">
         {/* Category Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
-            <div className="mr-4 text-brand-600">
+            <div className="hidden md:block mr-4 text-brand-600">
               <ServiceIcon iconSvg={category.icon} className="w-12 h-12" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
