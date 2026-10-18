@@ -117,20 +117,8 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Website Packages */}
-      <section className="py-16 px-4 bg-gray-50">
-        <div className="container mx-auto max-w-7xl">
-          <ServiceCategorySection
-            category={category}
-            packages={packages}
-            language={language}
-            showAll={true}
-          />
-        </div>
-      </section>
-
       {/* Technical Excellence */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-20 px-4 bg-gray-50">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
@@ -202,6 +190,18 @@ export default async function WebsiteDevelopmentPage({ params }: PageProps) {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Website Packages */}
+      <section className="pt-8 pb-16 md:pt-16 px-4 bg-white">
+        <div className="container mx-auto max-w-7xl">
+          <ServiceCategorySection
+            category={category}
+            packages={packages}
+            language={language}
+            showAll={true}
+          />
         </div>
       </section>
 

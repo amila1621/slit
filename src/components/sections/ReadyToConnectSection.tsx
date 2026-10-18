@@ -63,23 +63,23 @@ export function ReadyToConnectSection({ language }: ReadyToConnectSectionProps) 
           <div ref={trustRef} className={`pt-8 transition-all duration-800 ease-out ${
             trustVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-8'
           } border-t border-white/20`}>
-            <div className={`grid md:grid-cols-3 gap-6 text-sm transition-all duration-800 ease-out delay-200 ${
+            <div className={`grid grid-cols-3 gap-3 md:gap-6 text-xs sm:text-sm transition-all duration-800 ease-out delay-200 ${
               trustVisible ? 'opacity-90' : 'opacity-0'
             }`}>
-              <div className="flex items-center justify-center space-x-2">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="flex flex-col md:flex-row items-center justify-center gap-2 text-center md:text-left">
+                <svg className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636" />
                 </svg>
                 <span>{t('ready.trust.no_pitch', language)}</span>
               </div>
-              <div className="flex items-center justify-center space-x-2">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="flex flex-col md:flex-row items-center justify-center gap-2 text-center md:text-left">
+                <svg className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
                 <span>{t('ready.trust.insights', language)}</span>
               </div>
-              <div className="flex items-center justify-center space-x-2">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="flex flex-col md:flex-row items-center justify-center gap-2 text-center md:text-left">
+                <svg className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                 </svg>
                 <span>{t('ready.trust.actionable', language)}</span>

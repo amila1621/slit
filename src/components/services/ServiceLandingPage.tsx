@@ -15,6 +15,8 @@ interface ServiceLandingPageProps {
   keyPrefix: string;
   /** Value passed to the contact form as ?service= */
   contactService: string;
+  /** Show a free-offer callout under the hero, read from `${prefix}.offer.badge|title|desc|cta`. */
+  showOffer?: boolean;
 }
 
 const benefitIcons = [
@@ -24,7 +26,7 @@ const benefitIcons = [
 ];
 
 // Shared layout for a single-service page: hero, three benefits, packages, FAQ and a closing CTA.
-export function ServiceLandingPage({ language, categoryId, keyPrefix, contactService }: ServiceLandingPageProps) {
+export function ServiceLandingPage({ language, categoryId, keyPrefix, contactService, showOffer = false }: ServiceLandingPageProps) {
   const category = serviceCategories.find((cat) => cat.id === categoryId);
   if (!category) throw new Error(`Unknown service category: ${categoryId}`);
 
@@ -66,6 +68,34 @@ export function ServiceLandingPage({ language, categoryId, keyPrefix, contactSer
           </div>
         </div>
       </section>
+
+      {/* Free offer */}
+      {showOffer && (
+        <section className="px-4 py-12 md:py-16 bg-white">
+          <div className="container mx-auto max-w-5xl">
+            <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10 rounded-2xl border-2 border-brand-200 bg-brand-50 p-6 md:p-10 text-center md:text-left">
+              <div className="w-16 h-16 md:w-20 md:h-20 shrink-0 bg-brand-600 rounded-2xl flex items-center justify-center">
+                <svg className="w-8 h-8 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <div className="flex-1">
+                <span className="inline-block px-3 py-1 mb-3 bg-brand-600 text-white rounded-full text-xs font-semibold uppercase tracking-wide">
+                  {k('offer.badge')}
+                </span>
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">{k('offer.title')}</h2>
+                <p className="text-gray-700 leading-relaxed">{k('offer.desc')}</p>
+              </div>
+              <Link
+                href={contactHref}
+                className="shrink-0 bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors"
+              >
+                {k('offer.cta')}
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Benefits */}
       <section className="py-20 px-4 bg-white">

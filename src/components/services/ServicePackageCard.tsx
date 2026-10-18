@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ServicePackage } from '@/data/servicePackages';
 import { Language } from '@/types/database';
 import { t } from '@/lib/i18n';
-import { formatInvestment, formatOngoingOption, formatTimeline } from '@/lib/formatPackage';
+import { formatInvestment, formatOngoingOption } from '@/lib/formatPackage';
 
 interface ServicePackageCardProps {
   package: ServicePackage;
@@ -57,10 +57,6 @@ export function ServicePackageCard({ package: pkg, language }: ServicePackageCar
           <div className="flex items-center text-sm text-gray-600">
             <span className="font-medium text-brand-600">{t('package.investment', language)}</span>
             <span className="ml-2">{formatInvestment(pkg.investment, language)}</span>
-          </div>
-          <div className="flex items-center text-sm text-gray-600">
-            <span className="font-medium text-brand-600">{t('package.timeline', language)}</span>
-            <span className="ml-2">{formatTimeline(pkg.timeline, language)}</span>
           </div>
           <div className="flex items-center text-sm text-gray-600">
             <span className="font-medium text-brand-600">{t('package.perfect_for', language)}</span>
